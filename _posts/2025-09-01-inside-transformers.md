@@ -173,7 +173,7 @@ $$\begin{equation}
     <figcaption> Different gating formulations {% cite yang2024gated %} </figcaption>
 </figure>
 
-This gated memory update also recovers a classical connection to residual networks: conceptually,
+This gated memory update also recovers a classical connection to **residual networks**: conceptually,
 
 $$\mathrm{LSTM \approx ResNet + 90^\circ\ rotation + weight\ sharing + learnable\ gating}.$$ 
 
