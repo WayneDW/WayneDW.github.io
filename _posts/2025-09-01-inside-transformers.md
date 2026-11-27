@@ -173,6 +173,17 @@ $$\begin{equation}
     <figcaption> Different gating formulations {% cite yang2024gated %} </figcaption>
 </figure>
 
+This gated memory update also recovers a classical connection to residual networks: conceptually,
+
+$$\mathrm{LSTM \approx ResNet + 90^\circ\ rotation + weight\ sharing + learnable\ gating}.$$ 
+
+A ResNet keeps an unconditional information highway along depth, $$\mathrm{h_{\ell+1}=}{\color{#2e7d32}{\mathrm{1\odot h_\ell + F_{\theta_\ell}(h_\ell)}}},$$ whereas an LSTM rotates that residual stream onto the time axis, reuses a shared parameter set $$\mathrm{\theta}$$ at every step, and replaces the identity shortcut with selective forget/input gates, $$\mathrm{c_t=}{\color{#c45c26}{\mathrm{f_t\odot c_{t-1}+i_t\odot g_t}}}.$$
+
+<figure style="text-align: center;">
+    <img src="/images/lstm_resnet_analogy.png" width="680" />
+    <figcaption> LSTM as a depth-to-time rotation of ResNet with shared parameters and gated shortcuts. </figcaption>
+</figure>
+
 
 * **2. Sliding Window Attention** Each token only attends to a local window of **nearby** tokens instead of the full sequence {% cite jiang2023mistral %} to preverse local context information and scale to long sequences.
 
