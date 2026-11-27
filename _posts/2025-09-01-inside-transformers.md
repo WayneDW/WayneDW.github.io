@@ -181,7 +181,7 @@ A ResNet keeps an unconditional information highway along depth, $$\mathrm{h_{\e
 
 <figure style="text-align: center;">
     <img src="/images/lstm_resnet_analogy.png" width="680" />
-    <figcaption> LSTM as a depth-to-time rotation of ResNet with shared parameters and gated shortcuts. </figcaption>
+    <figcaption> LSTM as a depth-to-time rotation of ResNet with shared parameters and gated shortcuts. Credit: GPT. </figcaption>
 </figure>
 
 
