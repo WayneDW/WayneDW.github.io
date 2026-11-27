@@ -1,0 +1,209 @@
+<html>
+<head>
+    <title>Finetuning with Sampling</title>
+    <meta charset='UTF-8'>
+    <meta content='width=device-width, initial-scale=1' name='viewport'/>
+
+    <meta name='description' content='Wei Deng is a machine learning researcher and applied mathematician.'>
+    <meta name='keywords' content=''>
+    <meta name='author' content='Wei Deng'>
+
+    <link href='/css/blog.css' rel='stylesheet'/>
+    <link href='/css/trac.css' rel='stylesheet'/>
+    <link href='/css/markdown.css' rel='stylesheet'/>
+
+    
+<script>
+  MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [ ['$$', '$$'], ["\\[","\\]"]],
+      tags: 'ams',
+      displayAlign: "center"
+    }
+  };
+  </script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+  </script>
+
+</head>
+<body>
+<div class='content'>
+    <div class='nav'>
+    <ul class='wrap'>
+        <li><a href='/'>Home</a></li>
+        <li><a href='/blog/'>Blog</a></li>
+        <li><a href='/publications/'>Publications</a></li>
+        <li><a href='/news/'>News</a></li>
+    </ul>
+</div>
+
+    <div class='front-matter'>
+        <div class='wrap'>
+            <h1>Finetuning with Sampling</h1>
+            <h4>MCMC avoids catastrophic forgetting in SFT</h4>
+            <div class='bylines'>
+                <div class='byline'>
+                    <!-- <h3>Published</h3> -->
+                    <p>31 October 2026</p>
+                </div>
+            </div>
+            <div class='clear'></div>
+        </div>
+    </div>
+    <div class='wrap article'>
+        <p>Supervised Fine-Tuning (SFT) equips LLMs with new knowledge and reasoning capabilities. However, off-policy expert demonstrations may have low likelihood under the base model, requiring substantial distributional shifts that can cause catastrophic forgetting. While techniques, such as experience replay, LoRA, and regularization help mitigate this issue, principled solutions remain elusive.</p>
+
+<h3 id="from-off-policy-demonstrations-to-on-policy-data-via-mcmc-karan-et-al-2026">From Off-Policy Demonstrations to On-Policy Data via MCMC <a class="citation" href="#karan2026finetuning">(Karan et al., 2026)</a></h3>
+
+<p>Let \(\mathrm{p(x)}\) denote the base model distribution over trajectories for a given question, and let \(\mathrm{C}\) denote the set of correct trajectories that preserve the expert’s information. Ideally, we want to sample trajectories that satisfy the correctness constraints while remaining as close as possible to the base model:</p>
+
+\[\mathrm{\arg\min_{\pi:\,supp(\pi)\subseteq C}\, D_{KL}(\pi|p)}.\]
+
+<p>Interestingly, the optimal distribution has a simple closed-form solution:</p>
+
+\[\mathrm{p^*(x)=\frac{p(x)\,\mathbf{1}[x\in C]}{\sum_{x'}p(x')\,\mathbf{1}[x'\in C]}.}\]
+
+<p>In other words, the ideal training distribution is the base model distribution conditioned on generating correct, information-preserving solutions \(\mathrm{p^*(x)=p_{base}(x\mid x\in C)}\).</p>
+
+<p>Consider a simple example where the base model assigns probabilities</p>
+
+\[\mathrm{p(a)=0.02,\quad p(b)=0.06,\quad p(c)=0.12,\quad p(d)=0.80,}\]
+
+<p>where \(\mathrm{a,b,c}\) are correct trajectories in \(\mathrm{C}\) and \(\mathrm{d}\) is incorrect.</p>
+
+<p>Conditioning on the set of correct trajectories \(\mathrm{C}\) gives</p>
+
+\[\mathrm{p_C(a)=0.1,\quad p_C(b)=0.3,\quad p_C(c)=0.6.}\]
+
+<p>Instead of directly imitating an arbitrary expert trajectory, the projected distribution favors correct trajectories that are already more natural for the base model.</p>
+
+<h3 id="sampling-expert-guided-trajectories">Sampling Expert-Guided Trajectories</h3>
+
+<p>Directly sampling correct trajectories can be extremely inefficient when the model struggles with difficult problems. To address this issue, the authors introduce Projection Sampling, which uses expert demonstrations to guide the generation of new training trajectories.</p>
+
+<p>The solusion is fairly simple. Given a current trajectory \(\mathrm{x}\), an expert solution \(\mathrm{\tau}\), and a base model \(\mathrm{p}\).</p>
+
+<p><strong>Algorithm (Projection Sampling step).</strong></p>
+<ol>
+  <li>Sample a cut index \(\mathrm{m}\) uniformly from the positions of \(\mathrm{x}\).</li>
+  <li>Preserve the prefix \(\mathrm{x_{&lt;m}}\) and discard the suffix \(\mathrm{x_{\ge m}}\).</li>
+  <li>Form a proposal prompt that includes the question, the expert solution \(\mathrm{\tau}\), and the prefix \(\mathrm{x_{&lt;m}}\).</li>
+  <li>Sample a continuation from the base model in its own reasoning style:
+\(\mathrm{x'_t \sim p_{proposal}(x_t \mid x'_{&lt;t}, \tau),\qquad m \le t \le T.}\)</li>
+  <li>Accept the candidate \(\mathrm{x'}\) with probability
+\(\mathrm{A(x',x)=\min\left\{1,\;\frac{p(x')}{p(x)}\frac{\kappa_C(x\mid x',\tau)}{\kappa_C(x'\mid x,\tau)}\right\},}\)
+and otherwise keep \(\mathrm{x}\); then repeat.</li>
+</ol>
+
+<p>The third step is particularly important. Without expert guidance, the base model may struggle to complete a difficult reasoning problem <strong>correctly</strong>. By providing the expert solution as in-context information, the model can use knowledge it may not otherwise possess, while generating the continuation in its own words.</p>
+
+<p>After several sampling iterations, the generated trajectories become more compatible with the base model while retaining the information contained in the expert demonstrations.</p>
+
+<p>The resulting trajectories are then used for standard SFT, without changing the training objective.</p>
+
+<h3 id="reasoning-performance">Reasoning Performance</h3>
+
+<p>Empirically, Projection Sampling improves over standard SFT. On chemistry (Qwen2.5-7B-Instruct), Sampling SFT reaches 66.0% vs. 61.8% for vanilla SFT, while retaining MMLU (69.2% vs. 58.6%). On harder math (Qwen2.5-3B), the gap is larger:</p>
+
+<style>
+.perf-tables {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 0.6rem 0 0.8rem;
+}
+.perf-tables > div { flex: 1; min-width: 0; }
+.perf-tables .caption {
+  font-size: 0.85em;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+  text-align: center;
+}
+.perf-tables table {
+  display: table !important;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82em;
+  line-height: 1.35;
+  margin: 0 !important;
+}
+.perf-tables th,
+.perf-tables td {
+  padding: 0.28rem 0.45rem !important;
+  border: 1px solid #d0d7de;
+}
+.perf-tables th { background: #f6f8fa; text-align: center; }
+.perf-tables td:not(:first-child) { text-align: right; }
+@media (max-width: 640px) {
+  .perf-tables { flex-direction: column; }
+}
+</style>
+
+<div class="perf-tables">
+  <div>
+    <div class="caption">Chemistry &amp; MMLU</div>
+    <table>
+      <thead>
+        <tr><th>Method</th><th>Chemistry</th><th>MMLU</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Base Model</td><td>34.3%</td><td>68.7%</td></tr>
+        <tr><td>SFT</td><td>61.8%</td><td>58.6%</td></tr>
+        <tr><td>OPSD</td><td>61.8%</td><td>65.1%</td></tr>
+        <tr><td><strong>Sampling SFT</strong></td><td><strong>66.0%</strong></td><td><strong>69.2%</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <div class="caption">Mathematical Reasoning</div>
+    <table>
+      <thead>
+        <tr><th>Method</th><th>Math Acc.</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Base Model</td><td>31.5%</td></tr>
+        <tr><td>SFT</td><td>24.3%</td></tr>
+        <tr><td>GRPO</td><td>45.7%</td></tr>
+        <tr><td>UFT</td><td>47.0%</td></tr>
+        <tr><td><strong>Sampling SFT</strong></td><td><strong>49.5%</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<p>Vanilla SFT underperforms the base model on math, while Sampling SFT beats GRPO and UFT; combining it with RL further reaches 54.5%.</p>
+
+<h3 id="discussion">Discussion</h3>
+
+<p>The main takeaway is that the effectiveness of SFT depends not only on the correctness of expert demonstrations, but also on how compatible those demonstrations are with the model’s existing distribution.</p>
+
+<p>Rather than designing a more complicated training objective, Projection Sampling improves the distribution of training data before applying standard SFT.</p>
+
+<p>One limitation is that expert-guided generation does not strictly guarantee correctness, and the theoretical distributional guarantees rely on idealized sampling assumptions.</p>
+
+<p>Nevertheless, the paper suggests a promising direction: instead of only asking how to train LLMs more effectively, we should also ask how to sample better data for training.</p>
+
+<p><br /><br /><br /></p>
+
+<h3 id="citation">Citation</h3>
+
+<div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@misc</span><span class="p">{</span><span class="nl">deng2026_sft_sampling</span><span class="p">,</span>
+  <span class="na">title</span>   <span class="p">=</span><span class="s">{{Finetuning with Sampling}}</span><span class="p">,</span>
+  <span class="na">author</span>  <span class="p">=</span><span class="s">{Wei Deng}</span><span class="p">,</span>
+  <span class="na">journal</span> <span class="p">=</span><span class="s">{A Sampler's Blog}</span><span class="p">,</span>
+  <span class="na">year</span>    <span class="p">=</span><span class="s">{2026}</span><span class="p">,</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+
+    </div>
+    <div id='bibliography'>
+        <div class='wrap'>
+            <ol class="bibliography"><li><span id="karan2026finetuning">Karan, A., Chen, S., &amp; Du, Y. (2026). Finetuning with Sampling: SFT Learns Better Than You Think. <i>Advances in Neural Information Processing Systems (NeurIPS)</i>.</span></li></ol>
+        </div>
+    </div>
+</div>
+</body>
+</html>
