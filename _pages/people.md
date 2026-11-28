@@ -4,7 +4,7 @@ title: "People"
 author_profile: true
 ---
 
-### Students / Mentees / Interns
+### Mentees / Interns
 
 <style>
 ul.people-list li {
