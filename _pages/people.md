@@ -4,7 +4,7 @@ title: "People"
 author_profile: true
 ---
 
-### Mentees / Interns
+<!-- ### Mentees / Interns -->
 
 <style>
 ul.people-list li {
@@ -20,7 +20,7 @@ ul.people-list li {
 * [Mohammad Al-Jarrah](https://scholar.google.com/citations?user=dflm_C4AAAAJ&hl=en), A&A PhD student at the University of Washington. MS intern, 2025.
 * [Qian Zhang](https://scholar.google.com/citations?user=VmDlOIIAAAAJ&hl=en), Stat PhD from Purdue University, co-advised with [Prof. Faming Liang](https://scholar.google.com/citations?user=TboqoPIAAAAJ&hl=en). Now at TikTok.
 * Jiajun Liang, Stat PhD from Purdue University, co-advised with [Prof. Qifan Song](https://www.stat.purdue.edu/~qfsong/). Now at TikTok.
-* [Ziyi Wang](https://scholar.google.com/citations?user=-JhBjx0AAAAJ&hl=en), Stat PhD from Purdue University, co-advised with [Prof. Qifan Song](https://www.stat.purdue.edu/~qfsong/). Now at Google MLE.
+* [Ziyi Wang](https://scholar.google.com/citations?user=-JhBjx0AAAAJ&hl=en), Stat PhD from Purdue University. Now at Google AI engineer.
 * [Kevin Rojas](https://kevinrojas1499.github.io/), ML PhD student at Georgia Tech. MS intern, 2024/25. Next: Jump Trading.
 * [Haoyang Zheng](https://haoyangzheng.github.io/), PhD student at Purdue University, co-advised with [Prof. Guang Lin](https://scholar.google.com/citations?user=7lWVV2IAAAAJ&hl=en). Now an AI Research Scientist at Google.
 * [Yixin Tan](https://scholar.google.com/citations?user=3AGaybIAAAAJ&hl=en), Math PhD student at Duke University. MS intern, 2023. Now at Goldman Sachs Strats.
