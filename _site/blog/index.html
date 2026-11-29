@@ -87,6 +87,11 @@
             </button>
           
             
+            <button id="RL" onclick="filterUsingCategory(this.id)" style="border:none;background: none;">
+                <b> RL </b>
+            </button>
+          
+            
             <button id="Sampling" onclick="filterUsingCategory(this.id)" style="border:none;background: none;">
                 <b> Sampling </b>
             </button>
@@ -208,7 +213,7 @@
                     ? 'unset' 
                     : 'none';
               
-                var cats = ["Diffusion"]
+                var cats = ["RL","Diffusion"]
           
                 var postDiv = document.getElementById(++id);
                 postDiv.style.display =
@@ -304,7 +309,7 @@
                     ? 'unset' 
                     : 'none';
               
-                var cats = ["Transformer"]
+                var cats = ["Ideas"]
           
                 var postDiv = document.getElementById(++id);
                 postDiv.style.display =
@@ -312,7 +317,7 @@
                     ? 'unset' 
                     : 'none';
               
-                var cats = ["Diffusion"]
+                var cats = ["Diffusion","Sampling"]
           
                 var postDiv = document.getElementById(++id);
                 postDiv.style.display =
@@ -398,7 +403,7 @@
                     </p>
                     <p class='post-date'> 01 November 2026 </p>
                 </div>
-                <p class='post-subtitle'> TBD </p>
+                <p class='post-subtitle'> Letting the model keep learning after deployment </p>
                 <span class='hidden'>1</span>
                 </p>
             </div>

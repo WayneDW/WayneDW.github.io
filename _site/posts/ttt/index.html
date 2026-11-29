@@ -43,27 +43,169 @@
     <div class='front-matter'>
         <div class='wrap'>
             <h1>Test-Time Training</h1>
-            <h4>TBD</h4>
+            <h4>Letting the model keep learning after deployment</h4>
             <div class='bylines'>
                 <div class='byline'>
                     <!-- <h3>Published</h3> -->
-                    <p>01 November 2026</p>
+                    <p>28 November 2026</p>
                 </div>
             </div>
             <div class='clear'></div>
         </div>
     </div>
     <div class='wrap article'>
-        <p>RSI? Swarms? Harness</p>
+        <!-- TODO: RSI? Swarms? Harness -->
+
+<p>Standard supervised learning freezes the parameters after training, and evaluates a fixed predictor on a test distribution \(\mathrm{Q}\):</p>
+
+\[\begin{align}
+\mathrm{E_{(x,y)\sim Q}\big[\ell(x, y; \theta)\big]}.\notag
+\end{align}\]
+
+<p><strong>Test-time training (TTT)</strong> <a class="citation" href="#sun2020test">(Sun et al., 2020)</a> removes this constraint: the parameters are allowed to depend on the test input, \(\mathrm{\theta=\theta(x)}\), as long as the label \(\mathrm{y}\) is never used. In its simplest form, one takes a few gradient steps on a self-supervised loss \(\mathrm{\ell_{s}}\) built from the test input itself:</p>
+
+\[\begin{align}\label{ttt_basic}
+\mathrm{\theta(x)=\theta_0-\eta\nabla_\theta\ell_{s}(x;\theta_0)}.
+\end{align}\]
+
+<p>Almost every TTT method is a design choice for three ingredients:</p>
+
+<ul>
+  <li><strong>Test-time data</strong> \(\mathrm{\mathcal{D}_x}\): the single test input, the tokens in the context window, retrieved neighbors, or the model’s own rollouts.</li>
+  <li><strong>Test-time loss</strong> \(\mathrm{\ell_s}\): rotation prediction, masked reconstruction, next-token prediction, or a self-generated reward.</li>
+  <li><strong>Initialization</strong> \(\mathrm{\theta_0}\): trained as if the model were static (<em>naive</em>), or meta-learned so that \(\mathrm{\theta(x)}\) performs well after the update (<em>end-to-end</em>).</li>
+</ul>
+
+<p>Below we go through four lines of work, each with a clean mathematical formulation and a clear application.</p>
+
+<h3 id="ttt-for-distribution-shift">TTT for Distribution Shift</h3>
+
+<p>The original TTT <a class="citation" href="#sun2020test">(Sun et al., 2020)</a> uses a network with a shared encoder \(\mathrm{\theta_e}\), a main head \(\mathrm{\theta_m}\), and a self-supervised head \(\mathrm{\theta_s}\). Training jointly minimizes both losses on the training distribution \(\mathrm{P}\):</p>
+
+\[\begin{align}
+\mathrm{\min_{\theta_e,\theta_m,\theta_s}\ E_{(x,y)\sim P}\big[\ell_m(x,y;\theta_e,\theta_m)+\ell_s(x;\theta_e,\theta_s)\big]}.\notag
+\end{align}\]
+
+<p>At test time, only the self-supervised loss is available, so the encoder is updated on the test input before prediction:</p>
+
+\[\begin{align}
+\mathrm{\theta_e(x)=\arg\min_{\theta_e}\ \ell_s(x;\theta_e,\theta_s)},\qquad \mathrm{\hat y = f(x;\theta_e(x),\theta_m)}.\notag
+\end{align}\]
+
+<p>The self-supervised task is rotation prediction in the original paper and masked autoencoding in TTT-MAE <a class="citation" href="#gandelsman2022test">(Gandelsman et al., 2022)</a>. A related fully test-time method, TENT <a class="citation" href="#wang2021tent">(Wang et al., 2021)</a>, drops the auxiliary head and minimizes the prediction entropy \(\mathrm{H(p_\theta(\cdot\mid x))}\) directly. The intuition is that the gradient of \(\mathrm{\ell_s}\) should be correlated with the gradient of \(\mathrm{\ell_m}\), so improving the auxiliary task also improves the main task. Applications are robustness benchmarks such as CIFAR-10-C and ImageNet-C.</p>
+
+<h3 id="ttt-as-a-sequence-layer">TTT as a Sequence Layer</h3>
+
+<p>The most elegant reformulation turns TTT into an architecture <a class="citation" href="#sun2024learning">(Sun et al., 2025)</a>. A recurrent layer compresses the context into a hidden state; TTT makes the <strong>hidden state the weights of a small model</strong> \(\mathrm{W}\) and the <strong>update rule a step of gradient descent</strong> on a self-supervised regression loss:</p>
+
+\[\begin{align}\label{ttt_layer}
+\mathrm{W_t=W_{t-1}-\eta\nabla\ell_t(W_{t-1})},\qquad \mathrm{\ell_t(W)=\frac{1}{2}\Vert W k_t-v_t\Vert_2^2},\qquad \mathrm{z_t=W_t q_t},
+\end{align}\]
+
+<p>where \(\mathrm{k_t, v_t, q_t}\) are learned projections of the token \(\mathrm{x_t}\). Plugging in the gradient gives</p>
+
+\[\begin{align}
+\mathrm{W_t=W_{t-1}\big(I-\eta k_t k_t^\intercal\big)+\eta\, v_t k_t^\intercal},\notag
+\end{align}\]
+
+<p>which is exactly the delta rule of DeltaNet <a class="citation" href="#yang2024parallelizing">(Yang et al., 2024)</a>. Replacing the squared loss by the linear loss \(\mathrm{-\langle Wk_t, v_t\rangle}\) yields \(\mathrm{W_t=W_{t-1}+\eta v_t k_t^\intercal}\), i.e. linear attention. TTT-MLP further replaces the linear \(\mathrm{W}\) by a two-layer MLP, giving a more expressive memory.</p>
+
+<h4 id="test-time-regression-a-unifying-view">Test-Time Regression: A Unifying View</h4>
+
+<p><a class="citation" href="#wang2025test">(Wang et al., 2026)</a> makes this precise: a sequence layer <em>memorizes</em> by solving a weighted regression over past key-value pairs and <em>retrieves</em> by evaluating the regressor at the query,</p>
+
+\[\begin{align}
+\mathrm{m_t=\arg\min_{m\in\mathcal{M}}\ \frac{1}{2}\sum_{i=1}^t\gamma_i^{(t)}\Vert v_i-m(k_i)\Vert_2^2},\qquad \mathrm{y_t=m_t(q_t)}.\notag
+\end{align}\]
+
+<p>Three choices then recover most modern layers: the weights \(\mathrm{\gamma_i^{(t)}}\) (forgetting/gating), the function class \(\mathrm{\mathcal{M}}\) (linear, MLP, nonparametric), and the optimizer (one gradient step, exact solve). Linear attention, state-space models, fast-weight programmers, and even softmax attention (as a local constant, Nadaraya–Watson regressor) are special cases.</p>
+
+<p>Longhorn <a class="citation" href="#liu2024longhorn">(Liu et al., 2025)</a> takes the online-learning view with an explicit stability-plasticity trade-off:</p>
+
+\[\begin{align}
+\mathrm{W_t=\arg\min_W\ \underbrace{\frac{1}{2}\Vert W-W_{t-1}\Vert_F^2}_{stability}+\underbrace{\frac{\beta_t}{2}\Vert Wk_t-v_t\Vert_2^2}_{plasticity}}.\notag
+\end{align}\]
+
+<p>Unlike the explicit step in \eqref{ttt_layer}, this implicit (proximal) step has a closed form with a self-normalized step size,</p>
+
+\[\begin{align}
+\mathrm{W_t=W_{t-1}-\frac{\beta_t}{1+\beta_t\Vert k_t\Vert_2^2}\big(W_{t-1}k_t-v_t\big)k_t^\intercal},\notag
+\end{align}\]
+
+<p>which never overshoots no matter how large \(\mathrm{\beta_t}\) is. Titans <a class="citation" href="#behrouz2024titans">(Behrouz et al., 2024)</a> adds momentum and weight decay to the inner optimizer, again interpretable as choices in this framework.</p>
+
+<h4 id="end-to-end-meta-learning-the-initialization">End-to-End: Meta-Learning the Initialization</h4>
+
+<p>TTT-E2E <a class="citation" href="#tandon2025end">(Tandon et al., 2025)</a> goes one step further and applies TTT to the whole network via next-token prediction on the context, \(\mathrm{\ell_t(W)=CE(f(x_{t-1};W),x_t)}\). Since the test-time loss is also the test loss, the natural training objective for the initialization is</p>
+
+\[\begin{align}
+\mathrm{\mathcal{L}(W_0;X)=\frac{1}{T}\sum_{t=1}^T\ell_t(W_{t-1})},\qquad \mathrm{W_t=W_{t-1}-\eta\nabla\ell_t(W_{t-1})},\notag
+\end{align}\]
+
+<p>which differentiates through the inner updates (gradients of gradients), in contrast to the naive objective \(\mathrm{\frac{1}{T}\sum_t\ell_t(W_0)}\) used in classical dynamic evaluation. With a sliding-window Transformer, TTT-E2E matches the context-length scaling of full attention for 3B models while keeping constant per-token latency, about \(\mathrm{2.7\times}\) faster than full attention at 128K context. TTT layers have also been applied to one-minute video generation <a class="citation" href="#dalal2025one">(Dalal et al., 2025)</a>.</p>
+
+<h3 id="ttt-on-retrieved-data">TTT on Retrieved Data</h3>
+
+<p>For language models, the test-time data need not come from the input alone. <a class="citation" href="#hardt2024test">(Hardt &amp; Sun, 2024)</a> retrieves nearest neighbors of the prompt from the training corpus and fine-tunes on them for one gradient step each. SIFT <a class="citation" href="#hubotter2025efficiently">(Hübotter et al., 2025)</a> points out that nearest neighbors are often redundant, and instead selects data that minimizes the posterior uncertainty of the response under a kernel (linearized) surrogate:</p>
+
+\[\begin{align}
+\mathrm{x_{n+1}=\arg\min_{x\in\mathcal{D}}\ \sigma^2_{X_n\cup\{x\}}(x^\star)},\qquad \mathrm{\sigma^2_X(x^\star)=k(x^\star,x^\star)-k_X(x^\star)^\intercal\big(K_X+\lambda I\big)^{-1}k_X(x^\star)}.\notag
+\end{align}\]
+
+<p>This is Gaussian-process active learning applied to a single test prompt: it balances relevance (large \(\mathrm{k(x, x^\star)}\)) and diversity (small redundancy in \(\mathrm{K_X}\)), and provably drives the uncertainty down to an irreducible level, which nearest-neighbor retrieval cannot guarantee. The application is prompt-specific language modeling on the Pile.</p>
+
+<h3 id="ttt-with-reinforcement-learning">TTT with Reinforcement Learning</h3>
+
+<p>When the test problem has a (possibly self-generated) reward, TTT becomes RL on a single problem.</p>
+
+<h4 id="ttrl-majority-vote-as-reward">TTRL: Majority Vote as Reward</h4>
+
+<p>TTRL <a class="citation" href="#zuo2025ttrl">(Zuo et al., 2025)</a> samples \(\mathrm{N}\) answers for an unlabeled question, takes the majority vote \(\mathrm{y^\star}\) as a pseudo-label, and maximizes</p>
+
+\[\begin{align}
+\mathrm{\max_\theta\ E_{y\sim\pi_\theta(\cdot\mid x)}\big[r(y,y^\star)\big]},\qquad \mathrm{r(y,y^\star)=1\{\hat y=y^\star\}}.\notag
+\end{align}\]
+
+<p>In effect, the test-time scaling heuristic (self-consistency) is distilled into the weights, improving math reasoning benchmarks such as AIME without labels.</p>
+
+<h4 id="ttt-discover-optimizing-for-the-best-not-the-average">TTT-Discover: Optimizing for the Best, not the Average</h4>
+
+<p>For scientific discovery, the goal is one record-breaking solution rather than good average performance. TTT-Discover <a class="citation" href="#yuksekgonul2026learning">(Yuksekgonul et al., 2026)</a> replaces the expected reward by an entropic objective</p>
+
+\[\begin{align}
+\mathrm{J_\beta(\theta)=E_{s}\Big[\log E_{a\sim\pi_\theta(\cdot\mid s)}\big[e^{\beta R(s,a)}\big]\Big]},\qquad \mathrm{\nabla J_\beta=E\Big[w_\beta(a)\nabla\log\pi_\theta(a\mid s)\Big]},\quad \mathrm{w_\beta(a)=\frac{e^{\beta R(s,a)}}{E_{\pi_\theta}[e^{\beta R(s,a)}]}}.\notag
+\end{align}\]
+
+<p>As \(\mathrm{\beta\to\infty}\), \(\mathrm{J_\beta}\) tends to the maximum reward; for finite \(\mathrm{\beta}\), the weights \(\mathrm{w_\beta}\) are exactly the importance weights toward the tilted distribution \(\mathrm{\pi_\theta e^{\beta R}/Z}\), a familiar object from sampling and KL-regularized RL. The starting states are selected from a buffer of past attempts with a PUCT rule (the same exploration bonus as in AlphaZero, see <a href="/posts/mcts_policy_opt/">MCTS as Policy Optimization</a>). The method sets new state-of-the-art results on Erdős’ minimum overlap problem, GPU kernel competitions, AtCoder problems, and single-cell denoising.</p>
+
+<h3 id="why-does-ttt-work">Why Does TTT Work?</h3>
+
+<p>Two recent theoretical works give complementary answers.</p>
+
+<p><strong>One-step TTT for in-context learning.</strong> <a class="citation" href="#gozeten2025test">(Gozeten et al., 2025)</a> studies a one-layer linear transformer on linear regression prompts with context length \(\mathrm{n}\), dimension \(\mathrm{d}\), and \(\mathrm{k}\) test-time samples. With the optimal step size, a single gradient step improves the loss by approximately</p>
+
+\[\begin{align}
+\mathrm{\mathcal{L}(W^\star)-\mathcal{L}_{TT}(W_{TT})\approx\frac{k}{k+d}\cdot\frac{d^3}{(n+d)^3}\Vert\beta_{TT}\Vert_2^2},\notag
+\end{align}\]
+
+<p>so the gain is largest when the context is short relative to the dimension. On TabPFN, TTT reduces the required in-context samples by about 3 to 5 times.</p>
+
+<p><strong>Specialization after generalization.</strong> <a class="citation" href="#hubotter2026specialization">(Hübotter et al., 2026)</a> argues that even in-distribution, foundation models are globally <em>underparameterized</em>. Under the linear representation hypothesis, \(\mathrm{f^\star(x)=\langle\Phi(x),w_\star\rangle}\) with a high-dimensional but sparse concept space \(\mathrm{\Phi}\), only a few concepts are active around a given test point. TTT temporarily reallocates the limited capacity to these local concepts, achieving a smaller test error than any single global model. Consistently, the gains shrink as models grow larger.</p>
+
+<h3 id="takeaway">Takeaway</h3>
+
+<p>TTT is best understood not as a single trick but as a design space: <em>which data</em> to learn from at test time, <em>which loss</em> to minimize, and <em>how to train the initialization</em> so that learning at test time works. Viewed this way, linear attention, DeltaNet, and Mamba-style layers are inner-loop optimizers; long-context modeling becomes continual learning; and test-time RL turns inference-time search into learning.</p>
+
+<p><br /><br /><br /></p>
 
 <h3 id="citation">Citation</h3>
 
 <div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@misc</span><span class="p">{</span><span class="nl">deng2026TTT</span><span class="p">,</span>
-  <span class="na">title</span>   <span class="p">=</span><span class="s">{{TTT TBD}}</span><span class="p">,</span>
+  <span class="na">title</span>   <span class="p">=</span><span class="s">{{Test-Time Training}}</span><span class="p">,</span>
   <span class="na">author</span>  <span class="p">=</span><span class="s">{Wei Deng}</span><span class="p">,</span>
   <span class="na">journal</span> <span class="p">=</span><span class="s">{A Sampler's Blog}</span><span class="p">,</span>
   <span class="na">year</span>    <span class="p">=</span><span class="s">{2026}</span><span class="p">,</span>
-  <span class="na">howpublished</span> <span class="p">=</span> <span class="s">{\url{https://weideng.org/posts/moe}}</span>
+  <span class="na">howpublished</span> <span class="p">=</span> <span class="s">{\url{https://www.weideng.org/posts/ttt/}}</span>
 <span class="p">}</span>
 </code></pre></div></div>
 
@@ -71,7 +213,22 @@
     </div>
     <div id='bibliography'>
         <div class='wrap'>
-            <ol class="bibliography"></ol>
+            <ol class="bibliography"><li><span id="sun2020test">Sun, Y., Wang, X., Liu, Z., Miller, J., Efros, A. A., &amp; Hardt, M. (2020). Test-Time Training with Self-Supervision for Generalization under Distribution Shifts. <i>ICML</i>.</span></li>
+<li><span id="gandelsman2022test">Gandelsman, Y., Sun, Y., Chen, X., &amp; Efros, A. A. (2022). Test-Time Training with Masked Autoencoders. <i>NeurIPS</i>.</span></li>
+<li><span id="wang2021tent">Wang, D., Shelhamer, E., Liu, S., Olshausen, B., &amp; Darrell, T. (2021). Tent: Fully Test-Time Adaptation by Entropy Minimization. <i>ICLR</i>.</span></li>
+<li><span id="sun2024learning">Sun, Y., Li, X., Dalal, K., Xu, J., Vikram, A., Zhang, G., Dubois, Y., Chen, X., Wang, X., Koyejo, S., Hashimoto, T., &amp; Guestrin, C. (2025). Learning to (Learn at Test Time): RNNs with Expressive Hidden States. <i>ICML</i>.</span></li>
+<li><span id="yang2024parallelizing">Yang, S., Wang, B., Zhang, Y., Shen, Y., &amp; Kim, Y. (2024). Parallelizing Linear Transformers with the Delta Rule over Sequence Length. <i>NeurIPS</i>.</span></li>
+<li><span id="wang2025test">Wang, K. A., Shi, J., &amp; Fox, E. B. (2026). Test-Time Regression: A Unifying Framework for Designing Sequence Models with Associative Memory. <i>Journal of Machine Learning Research</i>, <i>27</i>(169), 1–41.</span></li>
+<li><span id="liu2024longhorn">Liu, B., Wang, R., Wu, L., Feng, Y., Stone, P., &amp; Liu, Q. (2025). Longhorn: State Space Models are Amortized Online Learners. <i>ICLR</i>.</span></li>
+<li><span id="behrouz2024titans">Behrouz, A., Zhong, P., &amp; Mirrokni, V. (2024). Titans: Learning to Memorize at Test Time. <i>ArXiv Preprint ArXiv:2501.00663</i>.</span></li>
+<li><span id="tandon2025end">Tandon, A., Dalal, K., Li, X., Koceja, D., Rød, M., Buchanan, S., Wang, X., Leskovec, J., Koyejo, S., Hashimoto, T., Guestrin, C., McCaleb, J., Choi, Y., &amp; Sun, Y. (2025). End-to-End Test-Time Training for Long Context. <i>ArXiv Preprint ArXiv:2512.23675</i>.</span></li>
+<li><span id="dalal2025one">Dalal, K., Koceja, D., Xu, J., Zhao, Y., Han, S., Cheung, K. C., Kautz, J., Choi, Y., Sun, Y., &amp; Wang, X. (2025). One-Minute Video Generation with Test-Time Training. <i>CVPR</i>.</span></li>
+<li><span id="hardt2024test">Hardt, M., &amp; Sun, Y. (2024). Test-Time Training on Nearest Neighbors for Large Language Models. <i>ICLR</i>.</span></li>
+<li><span id="hubotter2025efficiently">Hübotter, J., Bongni, S., Hakimi, I., &amp; Krause, A. (2025). Efficiently Learning at Test-Time: Active Fine-Tuning of LLMs. <i>ICLR</i>.</span></li>
+<li><span id="zuo2025ttrl">Zuo, Y., Zhang, K., Sheng, L., Qu, S., Cui, G., Zhu, X., Li, H., Zhang, Y., Long, X., Hua, E., Qi, B., Sun, Y., Ma, Z., Yuan, L., Ding, N., &amp; Zhou, B. (2025). TTRL: Test-Time Reinforcement Learning. <i>NeurIPS</i>.</span></li>
+<li><span id="yuksekgonul2026learning">Yuksekgonul, M., Koceja, D., Li, X., Bianchi, F., McCaleb, J., Wang, X., Kautz, J., Choi, Y., Zou, J., Guestrin, C., &amp; Sun, Y. (2026). Learning to Discover at Test Time. <i>ICML</i>.</span></li>
+<li><span id="gozeten2025test">Gozeten, H. A., Ildiz, M. E., Zhang, X., Soltanolkotabi, M., Mondelli, M., &amp; Oymak, S. (2025). Test-Time Training Provably Improves Transformers as In-context Learners. <i>ICML</i>.</span></li>
+<li><span id="hubotter2026specialization">Hübotter, J., Wolf, P., Shevchenko, A., Jüni, D., Krause, A., &amp; Kur, G. (2026). Specialization after Generalization: Towards Understanding Test-Time Training in Foundation Models. <i>ICLR</i>.</span></li></ol>
         </div>
     </div>
 </div>
