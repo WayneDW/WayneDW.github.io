@@ -3,7 +3,7 @@ title: 'The Triangle of Flow, Diffusion, and PDE'
 subtitle: Connections between probability flows, diffusions, and PDEs.
 date: 2023-07-01
 permalink: /posts/flow_diffusion/
-category: Diffusion
+categories: [Diffusion, Sampling]
 ---
 
 <!-- https://math.meta.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference -->
