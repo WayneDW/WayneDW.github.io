@@ -203,7 +203,7 @@ MCTS and model-free policy optimization are closer than they look: the AlphaZero
 ```bibtex
 @misc{deng2026_mcts_policy_opt,
   title   ={{Monte-Carlo Tree Search as Policy Optimization}},
-  author  ={Wei Deng},
+  author  ={Wei Deng, Claude},
   journal ={A Sampler's Blog},
   year    ={2026},
   howpublished = {\url{https://www.weideng.org/posts/mcts_policy_opt/}}
