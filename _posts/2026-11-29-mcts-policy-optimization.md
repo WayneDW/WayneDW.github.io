@@ -1,7 +1,7 @@
 ---
 title: 'Monte-Carlo Tree Search as Policy Optimization'
 subtitle: What the AlphaZero search heuristic is secretly optimizing
-date: 2027-11-29
+date: 2026-11-29
 permalink: /posts/mcts_policy_opt/
 categories: [RL]
 ---
