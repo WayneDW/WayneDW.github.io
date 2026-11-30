@@ -136,7 +136,7 @@ which matches the best $$\mathrm{O(1/N)}$$ rate achievable by any count-based di
 
 With few simulations, the visit distribution $$\mathrm{\hat\pi}$$ is a poor proxy for $$\mathrm{\bar\pi}$$: it is a ratio of small integers, and a newly found high-value action needs many extra visits before $$\mathrm{\hat\pi}$$ reflects it, while $$\mathrm{\bar\pi}$$ reads it from the Q-values at once. Since $$\mathrm{\bar\pi}$$ is cheap to compute, use it in place of $$\mathrm{\hat\pi}$$:
 
-1. **Compute $$\mathrm{\bar\pi}$$**: the normalizer is monotone in $$\mathrm{\alpha}$$, so bisection on $$\mathrm{[\max_b(q_b+\lambda_N\pi_\theta(b)),\,\max_b q_b+\lambda_N]}$$ finds $$\mathrm{\alpha}$$ in a few steps.
+1. **Compute $$\mathrm{\bar\pi}$$**: since $$\mathrm{\sum_a\bar\pi(a)}$$ is monotone in $$\mathrm{\alpha}$$, a few bisection steps find the $$\mathrm{\alpha}$$ that normalizes it.
 2. **Act**: sample the real action from $$\mathrm{\bar\pi}$$ at the root, instead of the visit counts.
 3. **Search**: inside the tree, sample actions from $$\mathrm{\bar\pi}$$ instead of the deterministic rule \eqref{puct}.
 4. **Learn**: minimize $$\mathrm{KL(\bar\pi\Vert\pi_\theta)}$$ at the root, so unvisited actions also get a learning signal.
