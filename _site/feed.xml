@@ -1,228 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-11-29T17:53:10-08:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Wei Deng / 邓伟</title><subtitle>Ph.D. candidate in Applied Math at Purdue University</subtitle><author><name>Wei Deng</name></author><entry><title type="html">Monte-Carlo Tree Search as Policy Optimization</title><link href="http://localhost:4000/posts/mcts_policy_opt/" rel="alternate" type="text/html" title="Monte-Carlo Tree Search as Policy Optimization" /><published>2026-11-29T00:00:00-08:00</published><updated>2026-11-29T00:00:00-08:00</updated><id>http://localhost:4000/posts/mcts-policy-optimization</id><content type="html" xml:base="http://localhost:4000/posts/mcts_policy_opt/"><![CDATA[<p>AlphaZero <a class="citation" href="#silver2017alphazero">(Silver et al., 2017)</a> and MuZero <a class="citation" href="#schrittwieser2020muzero">(Schrittwieser et al., 2020)</a> combine deep RL with Monte-Carlo tree search (MCTS) and achieve super-human performance in Go, chess, and Atari. However, the search relies on a handcrafted action selection rule that is only partially understood. <a class="citation" href="#grill2020monte">(Grill et al., 2020)</a> shows that this heuristic approximately solves a <strong>regularized policy optimization</strong> problem, the same family as TRPO <a class="citation" href="#TRPO">(Schulman et al., 2015)</a> and MPO <a class="citation" href="#abdolmaleki2018maximum">(Abdolmaleki et al., 2018)</a>.</p>
-
-<h3 id="background-how-mcts-works">Background: How MCTS Works</h3>
-
-<p>Before taking a real move from state \(\mathrm{x}\), MCTS spends a budget of \(\mathrm{N_{sim}}\) <em>imaginary</em> simulations to look ahead. It grows a search tree rooted at \(\mathrm{x}\), and every node stores two statistics per action: the visit count \(\mathrm{n(x,a)}\) and the average return \(\mathrm{Q(x,a)}\) observed after taking \(\mathrm{a}\). Each simulation has three steps <a class="citation" href="#kocsis2006bandit">(Kocsis &amp; Szepesvári, 2006)</a>:</p>
-
-<ul>
-  <li><strong>Selection</strong>: starting from the root, repeatedly pick an action by a selection rule until reaching a leaf.</li>
-  <li><strong>Expansion and evaluation</strong>: add the leaf to the tree and estimate its value, by a random rollout in classical MCTS or by a value network \(\mathrm{v_\theta}\) in AlphaZero.</li>
-  <li><strong>Backup</strong>: propagate the value back along the visited path and update the running averages,</li>
-</ul>
-
-\[\begin{align}
-\mathrm{Q(x,a)\leftarrow\frac{n(x,a)\,Q(x,a)+G}{n(x,a)+1},\qquad n(x,a)\leftarrow n(x,a)+1},\notag
-\end{align}\]
-
-<p>where \(\mathrm{G}\) is the return observed below \(\mathrm{(x,a)}\) in this simulation.</p>
-
-<p>After the budget is spent, the agent acts according to the root visit counts, i.e. the most visited action is the one the search trusts most. The whole question is therefore the <strong>selection rule</strong>: given a limited budget, which branch should the next simulation explore?</p>
-
-<h4 id="each-node-is-a-multi-armed-bandit">Each Node is a Multi-Armed Bandit</h4>
-
-<p>At a single node, choosing an action resembles pulling an arm of a slot machine with unknown mean payoff. Always choosing the arm with the highest \(\mathrm{Q}\) is risky: an arm that was unlucky in its first few pulls may never be tried again. The classical fix is <em>optimism under uncertainty</em>, i.e. add a bonus that is large for rarely tried arms. UCB1 <a class="citation" href="#auer2002finite">(Auer et al., 2002)</a> chooses</p>
-
-\[\begin{align}
-\mathrm{a^\star=\arg\max_a\bigg[Q(x,a)+c\sqrt{\frac{\log N}{n(x,a)}}\bigg]},\qquad \mathrm{N=\textstyle\sum_b n(x,b)}.\notag
-\end{align}\]
-
-<p>The bonus is roughly a confidence width: \(\mathrm{Q(x,a)}\) averages \(\mathrm{n(x,a)}\) noisy returns, so its error shrinks like \(\mathrm{1/\sqrt{n(x,a)}}\). Meanwhile the slowly growing \(\mathrm{\log N}\) guarantees that every arm is eventually revisited. Applying UCB1 at every node of the tree gives the UCT algorithm <a class="citation" href="#kocsis2006bandit">(Kocsis &amp; Szepesvári, 2006)</a>.</p>
-
-<h4 id="alphazero-adding-a-learned-prior">AlphaZero: Adding a Learned Prior</h4>
-
-<p>UCT treats all actions equally, which is hopeless in Go with about 250 legal moves per position. AlphaZero additionally has a policy network \(\mathrm{\pi_\theta(a\mid x)}\) that already suggests plausible moves, and uses it to weight the exploration bonus. Following the PUCB idea of <a class="citation" href="#rosin2011multi">(Rosin, 2011)</a>, it selects</p>
-
-\[\begin{align}\label{puct}
-\mathrm{a^\star=\arg\max_a \bigg[\underbrace{Q(x,a)}_{exploit}+\underbrace{c\cdot\pi_\theta(a\mid x)\cdot\frac{\sqrt{\sum_b n(x,b)}}{1+n(x,a)}}_{explore}\bigg]}.
-\end{align}\]
-
-<p>Each factor of the bonus has a simple role:</p>
-
-<ul>
-  <li>\(\mathrm{\pi_\theta(a\mid x)}\): the network’s prior decides <strong>where</strong> to explore. Moves it considers implausible receive almost no simulations, which effectively prunes the tree.</li>
-  <li>\(\mathrm{1/(1+n(x,a))}\): the bonus decays as an action is visited, since its \(\mathrm{Q}\) estimate becomes reliable; the \(\mathrm{+1}\) handles unvisited actions.</li>
-  <li>\(\mathrm{\sqrt{\sum_b n(x,b)}}\): the bonus of every <em>neglected</em> action grows with the total budget, so no action with a nonzero prior is starved forever.</li>
-  <li>\(\mathrm{c}\): trades off exploration and exploitation.</li>
-</ul>
-
-<p><strong>A toy example.</strong> Take \(\mathrm{c=1}\) and \(\mathrm{N=100}\) visits so far. Action A has \(\mathrm{Q=0.50}\), prior \(\mathrm{0.6}\), and \(\mathrm{80}\) visits; action B has \(\mathrm{Q=0.45}\), prior \(\mathrm{0.3}\), and \(\mathrm{10}\) visits. The scores are</p>
-
-\[\begin{align}
-\mathrm{A: 0.50+0.6\cdot\frac{10}{81}\approx 0.57},\qquad \mathrm{B: 0.45+0.3\cdot\frac{10}{11}\approx 0.72}.\notag
-\end{align}\]
-
-<p>B is selected despite its lower \(\mathrm{Q}\), because it is under-explored <em>relative to its prior</em>. Visiting B more either confirms it is worse, shrinking its bonus, or reveals that it was underestimated.</p>
-
-<p>Unlike UCB1, the formula \eqref{puct} was tuned empirically rather than derived from a regret bound, so it is natural to ask what it optimizes. Note that after search, the root visit distribution is both the acting policy and the training target that is distilled back into \(\mathrm{\pi_\theta}\); the rest of this post shows that this distribution approximately solves a regularized policy optimization problem.</p>
-
-<h3 id="regularized-policy-optimization">Regularized Policy Optimization</h3>
-
-<p>Model-free policy optimization updates the policy by solving a local problem over the simplex \(\mathrm{\mathcal{S}}\):</p>
-
-\[\begin{align}
-\mathrm{\pi_{\theta'}=\arg\max_{y\in\mathcal{S}}\ q^\intercal y-\mathcal{R}(y, \pi_\theta)}.\notag
-\end{align}\]
-
-<p>Setting \(\mathrm{\mathcal{R}=0}\) recovers policy iteration; TRPO and MPO use the KL divergence between consecutive policies; maximum-entropy RL <a class="citation" href="#haarnoja2017reinforcement">(Haarnoja et al., 2017)</a> uses the negative entropy. The regularizer keeps the update close to the current policy and stabilizes training.</p>
-
-<h3 id="mcts-tracks-a-regularized-solution">MCTS Tracks a Regularized Solution</h3>
-
-<p>Define the empirical visit distribution and a multiplier with \(\mathrm{N=\sum_b n_b}\):</p>
-
-\[\begin{align}
-\mathrm{\hat\pi(a)=\frac{1+n_a}{\vert\mathcal{A}\vert+N}, \qquad \lambda_N=c\cdot\frac{\sqrt{N}}{\vert\mathcal{A}\vert+N}}.\notag
-\end{align}\]
-
-<p>A simple algebra rewrites the selection rule \eqref{puct} as</p>
-
-\[\begin{align}
-\mathrm{a^\star=\arg\max_a\bigg[q_a+\lambda_N\frac{\pi_\theta(a)}{\hat\pi(a)}\bigg]}.\notag
-\end{align}\]
-
-<p>Now consider the regularized problem with a <strong>reverse</strong> KL penalty:</p>
-
-\[\begin{align}\label{pibar}
-\mathrm{\bar\pi=\arg\max_{y\in\mathcal{S}}\ q^\intercal y-\lambda_N KL(\pi_\theta\Vert y)}.
-\end{align}\]
-
-<p>The KKT condition gives the closed form</p>
-
-\[\begin{align}
-\mathrm{\bar\pi(a)=\lambda_N\frac{\pi_\theta(a)}{\alpha-q_a}},\notag
-\end{align}\]
-
-<p>where \(\mathrm{\alpha}\) is chosen such that \(\mathrm{\bar\pi}\) sums to one. This differs slightly from the softmax \(\mathrm{\pi_\theta\exp(q/\lambda_N)}\) obtained with the forward KL \(\mathrm{KL(y\Vert\pi_\theta)}\).</p>
-
-<p><a class="citation" href="#grill2020monte">(Grill et al., 2020)</a> shows that MCTS is chasing \(\mathrm{\bar\pi}\) in two complementary ways:</p>
-
-<ul>
-  <li><strong>Gradient ascent on counts</strong>: the selected action maximizes the partial derivative of the objective in \eqref{pibar} w.r.t. visit counts:</li>
-</ul>
-
-\[\begin{align}
-\mathrm{a^\star=\arg\max_a \frac{\partial}{\partial n_a}\Big(q^\intercal\hat\pi-\lambda_N KL(\pi_\theta\Vert\hat\pi)\Big)}.\notag
-\end{align}\]
-
-<ul>
-  <li><strong>Tracking</strong>: the selected action is always under-visited, i.e. \(\mathrm{\hat\pi(a^\star)\leq\bar\pi(a^\star)}\). If \(\mathrm{\bar\pi}\) is held fixed, then</li>
-</ul>
-
-\[\begin{align}
-\mathrm{\Vert\bar\pi-\hat\pi\Vert_\infty\leq\frac{\vert\mathcal{A}\vert-1}{\vert\mathcal{A}\vert+N}},\notag
-\end{align}\]
-
-<p>which matches the best \(\mathrm{O(1/N)}\) rate achievable by any count-based distribution.</p>
-
-<p>Since \(\mathrm{\lambda_N=\tilde{O}(1/\sqrt{N})}\), the prior dominates at small budgets and the search Q-values dominate as \(\mathrm{N}\) grows.</p>
-
-<h4 id="a-family-of-divergences">A Family of Divergences</h4>
-
-<p>The same argument holds for any \(\mathrm{f}\)-divergence \(\mathrm{D_f(p,q)=\sum_b q(b)f(p(b)/q(b))}\), where the selection rule becomes \(\mathrm{\arg\max_a[q_a-\lambda f'(\hat\pi(a)/\pi_\theta(a))]}\). Different choices recover different heuristics, including a prior-weighted UCT <a class="citation" href="#kocsis2006bandit">(Kocsis &amp; Szepesvári, 2006)</a>:</p>
-
-<style>
-.divergence-table {
-  display: table !important;
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1.25rem 0 1.75rem;
-  font-size: 0.9em;
-  border: 1px solid #d0d7de;
-}
-.divergence-table th,
-.divergence-table td {
-  padding: 0.55rem 0.85rem;
-  border: 1px solid #d0d7de;
-  vertical-align: middle;
-  background: #fff;
-}
-.divergence-table th {
-  text-align: center;
-  font-weight: 700;
-  background: #f6f8fa;
-}
-.divergence-table td:first-child {
-  font-weight: 600;
-  background: #f6f8fa;
-}
-</style>
-
-<table class="divergence-table">
-  <thead>
-    <tr>
-      <th style="text-align: left">Algorithm</th>
-      <th style="text-align: center">\(\mathrm{f(x)}\)</th>
-      <th style="text-align: center">Divergence</th>
-      <th style="text-align: left">Selection rule</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td style="text-align: left">AlphaZero</td>
-      <td style="text-align: center">\(\mathrm{-\log x}\)</td>
-      <td style="text-align: center">Reverse KL</td>
-      <td style="text-align: left">\(\mathrm{q_a+c\,\pi_\theta(a)\frac{\sqrt{N}}{1+n_a}}\)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">UCT</td>
-      <td style="text-align: center">\(\mathrm{2-2\sqrt{x}}\)</td>
-      <td style="text-align: center">Hellinger</td>
-      <td style="text-align: left">\(\mathrm{q_a+c\sqrt{\frac{\pi_\theta(a)}{1+n_a}}}\)</td>
-    </tr>
-    <tr>
-      <td style="text-align: left">—</td>
-      <td style="text-align: center">\(\mathrm{x\log x}\)</td>
-      <td style="text-align: center">Forward KL</td>
-      <td style="text-align: left">\(\mathrm{q_a+\frac{c}{\sqrt{N}}\log\frac{\pi_\theta(a)}{1+n_a}}\)</td>
-    </tr>
-  </tbody>
-</table>
-
-<h3 id="replacing-visit-counts-with-the-exact-solution">Replacing Visit Counts with the Exact Solution</h3>
-
-<p>The visit distribution \(\mathrm{\hat\pi}\) is only an approximation of \(\mathrm{\bar\pi}\), and it is a poor one when the simulation budget is small:</p>
-
-<ul>
-  <li>A newly discovered high-value leaf needs many extra simulations before it shows up in \(\mathrm{\hat\pi}\), while \(\mathrm{\bar\pi}\) reads it from the Q-values immediately.</li>
-  <li>\(\mathrm{\hat\pi}\) is a ratio of integers, so it has limited resolution when \(\mathrm{N_{sim}}\) is small.</li>
-  <li>Actions that are never visited receive no improvement signal in the distillation target.</li>
-</ul>
-
-<p>The authors therefore use \(\mathrm{\bar\pi}\) directly in three places: sampling real actions from \(\mathrm{\bar\pi}\) (<strong>Act</strong>), sampling tree actions from \(\mathrm{\bar\pi}\) instead of the deterministic rule \eqref{puct} (<strong>Search</strong>), and distilling \(\mathrm{\bar\pi}\) into the prior (<strong>Learn</strong>):</p>
-
-\[\begin{align}
-\mathrm{\theta\leftarrow\theta-\eta\nabla_\theta E_{x_{root}}\Big[KL\big(\bar\pi(\cdot\mid x_{root})\Vert\pi_\theta(\cdot\mid x_{root})\big)\Big]}.\notag
-\end{align}\]
-
-<p>Computing \(\mathrm{\bar\pi}\) is cheap: the normalizer \(\mathrm{\sum_b\lambda_N\pi_\theta(b)/(\alpha-q_b)}\) is monotone in \(\mathrm{\alpha}\), so a bisection over</p>
-
-\[\begin{align}
-\mathrm{\alpha\in\Big[\max_b\big(q_b+\lambda_N\pi_\theta(b)\big),\ \max_b q_b+\lambda_N\Big]}\notag
-\end{align}\]
-
-<p>suffices. Combining all three variants (<strong>All</strong>) turns the whole procedure into MPO-style updates both inside the tree and at the root.</p>
-
-<h3 id="empirical-results">Empirical Results</h3>
-
-<p>With MuZero as the baseline, the gains are largest when the budget is low relative to the number of actions. On Ms Pacman with \(\mathrm{N_{sim}=5}\), All significantly outperforms MuZero in both learning speed and final score, while the two become comparable around \(\mathrm{N_{sim}\geq 24}\). The ablation shows that <strong>Learn</strong> drives the gains at 5 simulations, whereas <strong>Search</strong> matters most at 50 simulations because deeper nodes still receive few visits.</p>
-
-<p>For continuous control (DeepMind Control Suite from pixels), each action dimension is discretized into a few bins, which yields a large branching factor. All again outperforms MuZero at low budgets and converges faster at higher budgets.</p>
-
-<h3 id="takeaway">Takeaway</h3>
-
-<p>MCTS and model-free policy optimization are closer than they look: the AlphaZero search computes an approximate reverse-KL-regularized policy improvement with tree-estimated Q-values. Making this connection explicit removes the discretization noise of visit counts and makes the search robust to small simulation budgets, a regime that also matters for test-time search in LLM reasoning.</p>
-
-<p><br /><br /><br /></p>
-
-<h3 id="citation">Citation</h3>
-
-<div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@misc</span><span class="p">{</span><span class="nl">deng2026_mcts_policy_opt</span><span class="p">,</span>
-  <span class="na">title</span>   <span class="p">=</span><span class="s">{{Monte-Carlo Tree Search as Policy Optimization}}</span><span class="p">,</span>
-  <span class="na">author</span>  <span class="p">=</span><span class="s">{Wei Deng, Claude}</span><span class="p">,</span>
-  <span class="na">journal</span> <span class="p">=</span><span class="s">{A Sampler's Blog}</span><span class="p">,</span>
-  <span class="na">year</span>    <span class="p">=</span><span class="s">{2026}</span><span class="p">,</span>
-  <span class="na">howpublished</span> <span class="p">=</span> <span class="s">{\url{https://www.weideng.org/posts/mcts_policy_opt/}}</span>
-<span class="p">}</span>
-</code></pre></div></div>]]></content><author><name>Wei Deng</name></author><category term="RL" /><summary type="html"><![CDATA[AlphaZero (Silver et al., 2017) and MuZero (Schrittwieser et al., 2020) combine deep RL with Monte-Carlo tree search (MCTS) and achieve super-human performance in Go, chess, and Atari. However, the search relies on a handcrafted action selection rule that is only partially understood. (Grill et al., 2020) shows that this heuristic approximately solves a regularized policy optimization problem, the same family as TRPO (Schulman et al., 2015) and MPO (Abdolmaleki et al., 2018).]]></summary></entry><entry><title type="html">Test-Time Training</title><link href="http://localhost:4000/posts/ttt/" rel="alternate" type="text/html" title="Test-Time Training" /><published>2026-11-28T00:00:00-08:00</published><updated>2026-11-28T00:00:00-08:00</updated><id>http://localhost:4000/posts/ttt</id><content type="html" xml:base="http://localhost:4000/posts/ttt/"><![CDATA[<!-- TODO: RSI? Swarms? Harness -->
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-11-29T19:08:02-08:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Wei Deng / 邓伟</title><subtitle>Ph.D. candidate in Applied Math at Purdue University</subtitle><author><name>Wei Deng</name></author><entry><title type="html">Test-Time Training</title><link href="http://localhost:4000/posts/ttt/" rel="alternate" type="text/html" title="Test-Time Training" /><published>2026-11-28T00:00:00-08:00</published><updated>2026-11-28T00:00:00-08:00</updated><id>http://localhost:4000/posts/ttt</id><content type="html" xml:base="http://localhost:4000/posts/ttt/"><![CDATA[<!-- TODO: RSI? Swarms? Harness -->
 
 Standard supervised learning freezes the parameters after training, and evaluates a fixed predictor on a test distribution $$\mathrm{Q}$$:
 
@@ -2580,4 +2356,367 @@ The term $\mathrm{g_j   - E[g]}$ denotes the advantage function of choosing toke
   howpublished = {\url{https://www.weideng.org/posts/attention_ot/}}
 }
 ```
-{% endraw %}]]></content><author><name>Wei Deng</name></author><category term="Transformer" /><summary type="html"><![CDATA[The attention module (Vaswani et al., 2017) is the computational engine behind modern LLMs, while entropic optimal transport (EOT) studies the efficient way to map one probability distribution to another. At first glance, the two areas seem unrelated—but inspired by Elon’s work (Litman, 2025), it is quite mind-blowing to discover that these two mechanisms are, in fact, mathematically equivalent.]]></summary></entry></feed>
+{% endraw %}]]></content><author><name>Wei Deng</name></author><category term="Transformer" /><summary type="html"><![CDATA[The attention module (Vaswani et al., 2017) is the computational engine behind modern LLMs, while entropic optimal transport (EOT) studies the efficient way to map one probability distribution to another. At first glance, the two areas seem unrelated—but inspired by Elon’s work (Litman, 2025), it is quite mind-blowing to discover that these two mechanisms are, in fact, mathematically equivalent.]]></summary></entry><entry><title type="html">Inside the Transformers</title><link href="http://localhost:4000/posts/inside_transformers/" rel="alternate" type="text/html" title="Inside the Transformers" /><published>2025-09-01T00:00:00-07:00</published><updated>2025-09-01T00:00:00-07:00</updated><id>http://localhost:4000/posts/inside-transformers</id><content type="html" xml:base="http://localhost:4000/posts/inside_transformers/"><![CDATA[Transformers are the building blocks of modern large language and visions models and have transformed the way we work and create. At their core is the *attention mechanism* {% cite attention_need %}, which captures complex temporal patterns and enables reasoning across sequences.
+
+## Softmax Attention
+
+Attention computes weighted combinations of input tokens so that the model can focus on the most relevant parts of the sequence when producing each output.
+
+$$\begin{align}
+\mathrm{\text{Attention}(Q, K, V)=\underbrace{\text{Softmax}\bigg(\frac{Q K^{\intercal}}{\sqrt{d}}\bigg)}_{\text{Attention weight} \ P} V} \notag
+\end{align}$$
+
+where $\mathrm{Q\in \mathbb{R}^{n\times d}}$, $\mathrm{K\in \mathbb{R}^{m\times d}}$, $\mathrm{V\in \mathbb{R}^{m\times d}}$, $\mathrm{d}$ is the hidden size. $n$ is the number of query positions and $m$ is number of KV positions. A scaling factor of $\frac{1}{\sqrt{d}}$ is employed to account for the linear variance. 
+
+In a self-attention example: "The VC will not invest money to the startup" with $\mathrm{n=m=L}$, an attention head may focus on the financial relation between VC and money, the syntactic dependency between VC and invest, or other types of relationships. Because the inner product is linear and softmax overly focuses on extreme values, we can only capture a single type of relationship. 
+
+### Masks
+
+Attention masks control what tokens can “see.” A *bidirectional* mask (no mask) lets tokens attend to all others (BERT {% cite devlin2019bert %}), while a *causal* mask enforces left-to-right attention for generation (GPT). A padding mask ignores [PAD] tokens in batching, and an MLM mask randomly hides tokens (BERT’s [MASK]) for prediction from context.
+
+
+<figure style="text-align: center;">
+    <img src="/images/masks.png" width="650" height="110" />
+    <figcaption> Bidirectional mask  $\ \ \ $ causal mask $\quad\qquad$ padding $\qquad\qquad$ random mask $\qquad$ intra-doc. </figcaption>
+</figure>
+
+```python
+def scaled_dot_product(q, k, v, mask=None):
+    d = q.size(-1)
+    scores = (q @ k.transpose(-2, -1)) / d**0.5
+    if mask is not None:
+        scores = scores.masked_fill(mask, float('-inf'))
+    attn = torch.softmax(scores, dim=-1)
+    return attn @ v, attn
+```
+
+
+
+### Multi-head Attention (MHA)
+
+To integrate knowledge from different representation subspaces, multi-head attention proposes an ensemble of locally linear projections of queries, keys and values 
+
+$$\begin{align}
+\mathrm{\text{MHA}(X_Q, X_K, X_V)} &= \mathrm{[\text{Head}_1; \text{Head}_2; \ldots, \text{Head}_h] W^O} \notag \\
+\mathrm{\text{Head}_i} &=  \mathrm{\text{Attention}(X_Q W_i^Q, X_K W_i^K, X_V W_i^V)}, \notag
+\end{align}$$
+
+
+where $\mathrm{W_i^Q, W_i^K , W_i^V \in \mathbb{R}^{d\times d_{\text{embed}}/h}}$ and  $\mathrm{W^O \in \mathbb{R}^{d_{\text{embed}}\times d}}$ are the model parameters. Increasing the number of heads $\mathrm{h}$ enhances representational diversity, but also introduces a low-rank bottleneck within each head {% cite pmlr-v119-bhojanapalli20a %}. The model architecture is listed below:
+
+<figure style="text-align: center;">
+    <img src="/images/multihead_attention.png" width="200" height="250" />
+    <figcaption> Multi-head attention {% cite attention_need %} </figcaption>
+</figure>
+
+```python
+class MultiHeadAttention(nn.Module):
+    def __init__(self, input_dim, embed_dim, num_heads, bias=True):
+        super().__init__()
+        assert embed_dim % num_heads == 0, "embed_dim must be divisible by num_heads"
+        self.embed_dim = embed_dim
+        self.num_heads = num_heads
+        self.head_dim = embed_dim // num_heads
+
+        self.qkv_proj = nn.Linear(input_dim, 3 * embed_dim, bias=bias)
+        self.o_proj  = nn.Linear(embed_dim, input_dim, bias=bias)
+
+    def forward(self, x, mask=None):
+        B, L, _ = x.size()
+        qkv = self.qkv_proj(x) # (B,L,3*E)
+        qkv = qkv.view(B, L, self.num_heads, 3*self.head_dim).permute(0, 2, 1, 3)
+        q, k, v = qkv.chunk(3, dim=-1) # each (B,H,L,D)
+
+        values, attention = scaled_dot_product(q, k, v, mask=mask)
+        values = values.permute(0, 2, 1, 3).reshape(B, L, self.embed_dim)
+        out = self.o_proj(values)
+
+        return out, attention
+```
+
+
+<!-- ### Techniques
+
+#### Teacher Forcing -->
+
+#### KV Cache in Inference  
+
+Let $\mathrm{x_{1:t}=(x_1, x_2, ..., x_t)}$ denote the token sequence up to step $\mathrm{t}$. Each transformer layer computes the query/ key/ value vectors $\mathrm{q_i=x_i W^Q, k_i=x_i W^K, v_i=x_i W^V}$ for $\mathrm{i\in\\\{1, ..., t\\\}}$. In the inference of autoregressive transformers, the attention output at position $\mathrm{t}$ is
+
+<!-- $$\begin{equation}
+\mathrm{11}. \notag
+\end{equation}$$ -->
+
+$$\begin{align}
+\mathrm{H_t= \text{Softmax}\bigg(\frac{q_t K_{1:t}^{\intercal}}{\sqrt{d}}\bigg) V_{1:t}}, \notag \\
+\mathrm{K_{1:t}} = \begin{bmatrix}
+\mathrm{k_1} \\ 
+\vdots \\ 
+\mathrm{k_t}
+\end{bmatrix}, 
+\quad 
+\mathrm{V_{1:t}} = \begin{bmatrix}
+\mathrm{v_1} \\ 
+\vdots \\ 
+\mathrm{v_t}
+\end{bmatrix}.\notag
+\end{align}$$
+
+To avoid the quadratic cost of repeatly computing all key value vectors $\mathrm{k_{1:t}}$ and $\mathrm{v_{1:t}}$ at each timestamp $\mathrm{t}$. We only need to compute the key-value pair $\mathrm{k_t, v_t}$ and update the cache as follows
+
+$$\begin{align}
+\mathrm{K_{1:t}} = \begin{bmatrix}
+\mathrm{K_{1:t-1}} \\ 
+\mathrm{k_t}
+\end{bmatrix}, 
+\quad 
+\mathrm{V_{1:t}} = \begin{bmatrix}
+\mathrm{V_{1:t-1}} \\ 
+\mathrm{v_t}
+\end{bmatrix}.\notag
+\end{align}$$
+
+#### Beyond MHA
+
+To lower KV cost with minimal quality loss, grouped query attention (GQA) shares keys and values across groups of attention heads, while multi-head Latent Attention (MLA) {% cite DeepSeek_V2 %} compresses the keys and values into a latent vector. Experiments in {% cite Smol_Training %} show that this can reduce KV usage by roughly 75% without hurting performance.
+
+<figure style="text-align: center;">
+    <img src="/images/multi_head_GQA.png" width="650" height="508" />
+    <figcaption> A simplified comparison of MHA, GQA, MQA, and MLA {% cite Smol_Training %} </figcaption>
+</figure>
+
+### Efficient Attentions
+
+Self-attention requires $\mathrm{O(L^2)}$ time and memory complexity for the length-$\mathrm{L}$ sequence generation. To mitigate the cost, one can exploit structural properties of the attention weight $\mathrm{P}$, such as linear attention {% cite katharopoulos2020transformers %}, sliding window attention (SWA) {% cite jiang2023mistral %}, sparsity {% cite child2019generating %} {% cite beltagy2020longformer %}, low-rankness {% cite wang2020linformer %}, and Kernelization {% cite choromanski2021rethinking %}, among others {% cite tay2022efficient %}:
+
+
+* **1. Linear Attention (Autoregressive Transformers v.s. RNNs)**: Consider a linear relaxation of the exponential linear product {% cite katharopoulos2020transformers %}:
+
+$$\begin{equation}
+\mathrm{y_t\propto \sum_{i=1}^t v_i \exp\bigg(\frac{k_i^\intercal q_t}{\sqrt{d}}\bigg) \quad \overset{\text{linearization}}{\Rightarrow} \quad  y_t\propto \sum_{i=1}^t v_i  k_i^\intercal q_t }. \notag
+\end{equation}$$
+
+Exploit the *recurrency* property and ignore the normalizing constant {% cite wang2025testtime %}: 
+
+$$\begin{equation}
+\mathrm{S_t = S_{t-1} + v_t k_t^\top, \quad y_t = S_t q_t = \sum_{i=1}^t v_i k_i^\intercal q_t,} \notag
+\end{equation}$$
+
+where the key–value rank-1 pair $\mathrm{v_t k_t^\top}$ is written into the memory. Although the recurrent update lacks parallelism, this can be mitigated through chunkwise parallelism. One can further increase the expressiveness by replacing the linear inner product  $\mathrm{k^\top q}$ with a feature map $\mathrm{\phi(k)^\top \phi(q)}$:
+
+$$\begin{equation}
+\mathrm{S_t = S_{t-1} + v_t \phi(k_t)^\top ,\quad y_t = S_t \phi(q_t), }\notag
+\end{equation}$$
+
+where the choices of $\phi$ include $1+\mathrm{ELU}$ {% cite katharopoulos2020transformers %}, random features {% cite choromanski2021rethinking  %}, cosine functions, polynomial expansions, deterministic projections, among others.
+
+**Gated Linear Attention**: Compressing all past pairs equally tends to degrade performance as sequence length grows. To solve this issue, a forgetting gate $\mathrm{G_t\in (0,1)^{d\times d}}$ proposes to learn a $\mathrm{x_t}$-dependent decaying matrix and may result in more hardware-efficient training:
+
+$$\begin{equation}
+\mathrm{S_t = G_t \odot S_{t-1} + v_t k_t^\top , \qquad y_t = S_t q_t .}\notag
+\end{equation}$$
+
+
+<figure style="text-align: center;">
+    <img src="/images/different_gates.png" width="670" height="150" />
+    <figcaption> Different gating formulations {% cite yang2024gated %} </figcaption>
+</figure>
+
+This gated memory update also recovers a classical connection to **residual networks**: conceptually,
+
+$$\mathrm{LSTM \approx ResNet + 90^\circ\ rotation + weight\ sharing + learnable\ gating}.$$ 
+
+A ResNet keeps an unconditional information highway along depth, $$\mathrm{h_{\ell+1}=}{\color{#2e7d32}{\mathrm{1\odot h_\ell + F_{\theta_\ell}(h_\ell)}}},$$ whereas an LSTM rotates that residual stream onto the time axis, reuses a shared parameter set $$\mathrm{\theta}$$ at every step, and replaces the identity shortcut with selective forget/input gates, $$\mathrm{c_t=}{\color{#c45c26}{\mathrm{f_t\odot c_{t-1}+i_t\odot g_t}}}.$$
+
+<figure style="text-align: center;">
+    <img src="/images/lstm_resnet_analogy.png" width="680" />
+    <figcaption> LSTM as a depth-to-time rotation of ResNet with shared parameters and gated shortcuts. Credit: GPT. </figcaption>
+</figure>
+
+
+* **2. Sliding Window Attention** Each token only attends to a local window of **nearby** tokens instead of the full sequence {% cite jiang2023mistral %} to preverse local context information and scale to long sequences.
+
+
+* **3. Sparse Attention**: Longformer {% cite beltagy2020longformer %} leverages a (dilated) sliding window to capture local dependencies and assigns global attention to pre-specified tokens, enhancing modeling flexibility with $O(L)$ complexity. Reformer {% cite kitaev2020reformer %} employs Locality-Sensitive Hashing (LSH) to group similar items into the same buckets, and each query attends only to tokens within its bucket, resulting $O(L\log L)$ complexity.
+
+
+* **4. Low-rank Attention**: The query-key inner product acts as a rank-1 approximation to captur one *similarity* pattern. Although softmax relaxes this rank-1 constraint, the attention weight $\mathrm{P}$ remain approximately low-rank in practice (see Theorem 1 in {% cite wang2020linformer %}), yielding $O(L)$ complexity.
+
+<div style="display: flex; justify-content: center; gap: -50px;">
+  <figure style="text-align: center;">
+    <img src="/images/longformer_d.png" width="120" height="120" />
+    <figcaption>Longformer attention.</figcaption>
+  </figure>
+
+  <figure style="text-align: center;">
+    <img src="/images/reformer_d.png" width="120" height="120" />
+    <figcaption>Reformer attention.</figcaption>
+  </figure>
+</div>
+
+* **5. Kernelized Attention**: The attention weight $\mathrm{P}$ can be viewed as an exponential kernel $$\mathrm{\exp(x^\intercal y)=\exp(\|x\|_2^2)K_{\text{gaussian}}(x, y) \exp(\|y\|_2^2)}$$ and a prior [random feature blog](https://www.weideng.org/posts/random_fourier_features/) has ever discussed about the Monte Carlo approximations {% cite random_features %}. Building on this idea, Performer {% cite choromanski2021rethinking %} introduces non-negativity random features to avoiding singularities during normalization.
+
+
+
+### Position Embeddings
+<!-- 
+#### Scaling laws
+
+#### Stacking of attentions to achieve better performance via @Shuangfei Zhai's tweets. -->
+
+#### Absolute Positional Embedding
+
+* Learnable: A common approach is to use nn.Embedding for positional encodings, as in BERT {% cite devlin2019bert %} and GPT-2, which is effective but limited by the training sequence length.
+
+* Sinusoidal: {% cite attention_need %} proposes a deterministic, non-trainable encoding and is in spirit similar to random features {% cite random_features %}. 
+
+<!-- One may increase the base 10000 to support longer sequence length. -->
+
+$$\begin{equation}
+\mathrm{PE_{(pos,2i)} = \sin\!\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right),  \qquad PE_{(pos,2i+1)} = \cos\!\left(\frac{pos}{10000^{2i/d_{\text{model}}}}\right)}.\notag
+\end{equation}$$
+
+<!-- limited seq length; independence of PE: the difference between pos 1 and 2 is the same as position 2 and 500? (breaks if it goes beyond wavelength?) -->
+
+#### Relative Position Encodings (RPE)
+
+RPE augments the attention logits with terms that depend on $\mathrm{i-j}$ {% cite shaw2018self dai2019transformer %}:
+
+$$\begin{equation}
+\mathrm{e_{ij}=\frac{Q_i^\top K_j}{\sqrt{d}} + Func(i-j, Q_i, K_j)}.\notag
+\end{equation}$$
+
+#### Attention with Linear Biases (ALiBi)
+
+To achieve longer extrapolation length beyond the training length, {% cite press2022train %} penalizes distant key-value pairs
+
+$$\begin{equation}
+\mathrm{e_{ij} = \frac{Q_i^\top K_j}{\sqrt{d}} + m_h (i - j)}, \notag
+\end{equation}$$
+
+where $\mathrm{m_h}$ is a fixed slope constant, e.g. $\mathrm{m_h=-\frac{1}{2^{h/H}}, h\in \\\{1, 2, ...\\\}}$.
+
+
+
+#### Rotary Position Embeddings (RoPE)
+
+Building on insights from complex analysis, {% cite su2021roformer %} proposed a point-wise rotation of the Q/K matrices, which has since been widely adopted in state-of-the-art LLM architectures.
+
+$$\begin{equation}
+\mathrm{e_{ij}=\frac{(R_i Q_i)^\top R_j K_j}{\sqrt{d}}=\frac{ Q_i\top R_{j-i} K_j}{\sqrt{d}}}.\notag
+\end{equation}$$
+
+where $\mathrm{R(\alpha)^\top R(\beta)=R(\beta-\alpha)}$ is the complex inner product and $\mathrm{R(\alpha)}$ is defined below
+
+$$\begin{align}
+& \mathrm{z' = e^{im\theta} z  =(\underbrace{\cos(m\theta) + i \sin(m\theta)}_{e^{im\theta}})(\underbrace{q_0 + i q_1}_{z})=} \underbrace{\begin{bmatrix}
+\mathrm{\cos(m\theta)} & -\sin(m\theta) \\
+\sin(m\theta) & \cos(m\theta)
+\end{bmatrix}}_{\mathrm{R(m\theta)}}
+\begin{bmatrix}
+\mathrm{q_0} \\ \mathrm{q_1}
+\end{bmatrix}.\notag
+\end{align}$$
+
+<!-- where the 2nd row represents the imaginary axis. -->
+
+For higher dimensions, {% cite su2021roformer %} proposes the 2-by-2 block-wise rotation matrix 
+
+$$\begin{equation}
+\mathrm{R_m} =
+\begin{bmatrix}
+\mathrm{\cos(m\theta_0)} & -\mathrm{\sin(m\theta_0)} & 0 & 0 & \cdots   \\
+\mathrm{\sin(m\theta_0)} & \;\cos(m\theta_0) & 0 & 0 & \cdots    \\
+0 & 0 & \mathrm{\cos(m\theta_1)} & \mathrm{-\sin(m\theta_1)} & \cdots    \\
+0 & 0 & \mathrm{\sin(m\theta_1)} & \;\cos(m\theta_1) & \cdots   \\
+\vdots & \vdots & \vdots & \vdots & \ddots   \\
+\end{bmatrix}
+\begin{bmatrix}
+\mathrm{q_0} \\ \mathrm{q_1} \\ \mathrm{q_2} \\ \mathrm{q_3} \\ \vdots
+\end{bmatrix}. \notag
+\end{equation}$$
+
+
+#### No Position Embeddings (NoPE)
+
+RoPE is the mainstream choice for positional encoding, yet its performance decays rapidly as context length grows. NOPE {% cite kazemnejad2023positional %} does not rely on any explicit positional encoding and offers a compelling way for length generalization. A hybrid strategy that alternates between RoPE and NoPE is also studied in SmolLM3.
+
+
+
+<!-- 1D/ 2D RoPE (ViT) / beta-base encoding -->
+
+<!-- RoPE is a rotary transformation applied to the Query (Q) and Key (K) in Attention.？ -->
+
+<!-- the only one that applies to linear attentions so far? -->
+
+<!-- RoPE base number LLaMA 3 choose  -->
+
+
+<!-- #### ALiBi (Attention with Linear Biases) -->
+
+<!-- Abs. PE/ Learnable P.E./ ALiBi/ -->
+
+
+<!-- how to do multimodal? -->
+
+<!-- Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation -->
+
+
+<!-- Rotary Positional Encoding (RoPE has an inductive bias towards left-to-right ordering, Sitan Chen's Train for theWorst, Plan for the Best: -->
+<!-- Understanding Token Ordering in Masked Diffusions) -->
+
+
+### The Transformer Family
+
+
+**B**idirectional **E**ncoder **R**epresentations from **T**ransformer (**BERT**) 
+
+BERT {% cite devlin2019bert %} encodes bidirectional representations via masked language modeling. During pretraining, 15% of tokens are randomly selected; 80% are replaced with [MASK], 10% with a random token, and 10% left unchanged. Despite the bidirectional context, MLM breaks left-to-right (L2R) factorization, which makes exact sequence likelihood intractable and overlooks the higher-order dependencies. It is also harder to learn bidirectional representations. 
+
+To solve the undertrained issue, Robustly optimized BERT (RoBERTa) {% cite liu2019roberta %} trains the model with larger batches, more data, longer sequences, and the mask is also updated dynamically; ALBERT {% cite lan2019albert %} is a light-weighted BERT that adopted factorized embedding and shared parameters across layers; DeBERTa {% cite he2021deberta %} improves the performance via disentangled attention mechanism and enhanced mask decoders.
+
+ <!-- T5 {% cite raffel2020exploring %} further incorporates the causal decoder to enhance the generation ability. -->
+
+
+#### Generative Pre-trained Transformer (GPT)
+
+GPT {% cite radford2018improving %} trains a unidirectional, causally masked Transformer decoder to learn language representations. Its L2R factorization is compute-friendly and scales smoothly with model size, data, and compute, aligning with empirical scaling-law behavior. However, because self-attention is causal, each token can attend only to preceding context. This L2R constraint introduces several limitations, e.g. high latency for long sequences and limited parallelism at inference; exposure-bias error compounding; awkward infilling/ (mid-span) editing.
+
+GPT-2 (1.5B) {% cite radford2019language %} is 10× larger than GPT and trained on millions of WebText tokens. It can be directly applied to downstream language tasks without parameter or architecture modifications (zero-shot transfer), demonstrating log-linear improvements in performance; GPT-3 (175B) {% cite brown2020language_arxiv %} has the same architecture as GPT-2, except that the attention patterns are alternated between dense and sparse. GPT-3 shows impressive few-shot performance to many NLP tasks without any gradient-based fine-tuning.
+
+### Scaling Laws
+
+The test loss of a transformer yields a power-law with model size, dataset size, and computations {% cite kaplan2020scaling %}. These scaling laws provide concrete guidance for allocating a fixed budget.
+
+<figure style="text-align: center;">
+    <img src="/images/scaling_laws.png" width="650" height="200" />
+    <figcaption> Test Loss v.s. model size, dataset size, and computations {% cite kaplan2020scaling %} </figcaption>
+</figure>
+
+<!-- 
+
+
+#### DistilBERT
+
+
+#### T5
+
+### GPT
+ -->
+
+
+<br><br><br>
+
+### Citation
+
+{% raw %}
+```bibtex
+@misc{deng2025_inside_transformers,
+  title   ={{Inside the Transformers}},
+  author  ={Wei Deng},
+  journal ={A Sampler's Blog},
+  year    ={2025},
+  howpublished = {\url{https://www.weideng.org/posts/inside_transformers/}}
+}
+```
+{% endraw %}]]></content><author><name>Wei Deng</name></author><category term="Transformer" /><summary type="html"><![CDATA[Transformers are the building blocks of modern large language and visions models and have transformed the way we work and create. At their core is the attention mechanism (Vaswani et al., 2017), which captures complex temporal patterns and enables reasoning across sequences.]]></summary></entry></feed>
