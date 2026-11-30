@@ -82,8 +82,23 @@
             </button>
           
             
+            <button id="Empirics" onclick="filterUsingCategory(this.id)" style="border:none;background: none;">
+                <b> Empirics </b>
+            </button>
+          
+            
+            <button id="Filter" onclick="filterUsingCategory(this.id)" style="border:none;background: none;">
+                <b> Filter </b>
+            </button>
+          
+            
             <button id="Ideas" onclick="filterUsingCategory(this.id)" style="border:none;background: none;">
                 <b> Ideas </b>
+            </button>
+          
+            
+            <button id="Monte Carlo Methods" onclick="filterUsingCategory(this.id)" style="border:none;background: none;">
+                <b> Monte Carlo Methods </b>
             </button>
           
             
@@ -94,6 +109,11 @@
             
             <button id="Sampling" onclick="filterUsingCategory(this.id)" style="border:none;background: none;">
                 <b> Sampling </b>
+            </button>
+          
+            
+            <button id="State Space Model" onclick="filterUsingCategory(this.id)" style="border:none;background: none;">
+                <b> State Space Model </b>
             </button>
           
             
@@ -109,7 +129,15 @@
             function filterUsingCategory(selectedCategory) {
               var id = 0;
               
-                var cats = ["RL"]
+                var cats = ["Diffusion"]
+          
+                var postDiv = document.getElementById(++id);
+                postDiv.style.display =
+                  (selectedCategory == 'All' || cats.includes(selectedCategory)) 
+                    ? 'unset' 
+                    : 'none';
+              
+                var cats = ["Sampling"]
           
                 var postDiv = document.getElementById(++id);
                 postDiv.style.display =
@@ -118,6 +146,118 @@
                     : 'none';
               
                 var cats = ["Transformer"]
+          
+                var postDiv = document.getElementById(++id);
+                postDiv.style.display =
+                  (selectedCategory == 'All' || cats.includes(selectedCategory)) 
+                    ? 'unset' 
+                    : 'none';
+              
+                var cats = []
+          
+                var postDiv = document.getElementById(++id);
+                postDiv.style.display =
+                  (selectedCategory == 'All' || cats.includes(selectedCategory)) 
+                    ? 'unset' 
+                    : 'none';
+              
+                var cats = []
+          
+                var postDiv = document.getElementById(++id);
+                postDiv.style.display =
+                  (selectedCategory == 'All' || cats.includes(selectedCategory)) 
+                    ? 'unset' 
+                    : 'none';
+              
+                var cats = ["Transformer"]
+          
+                var postDiv = document.getElementById(++id);
+                postDiv.style.display =
+                  (selectedCategory == 'All' || cats.includes(selectedCategory)) 
+                    ? 'unset' 
+                    : 'none';
+              
+                var cats = ["Filter"]
+          
+                var postDiv = document.getElementById(++id);
+                postDiv.style.display =
+                  (selectedCategory == 'All' || cats.includes(selectedCategory)) 
+                    ? 'unset' 
+                    : 'none';
+              
+                var cats = ["Empirics"]
+          
+                var postDiv = document.getElementById(++id);
+                postDiv.style.display =
+                  (selectedCategory == 'All' || cats.includes(selectedCategory)) 
+                    ? 'unset' 
+                    : 'none';
+              
+                var cats = []
+          
+                var postDiv = document.getElementById(++id);
+                postDiv.style.display =
+                  (selectedCategory == 'All' || cats.includes(selectedCategory)) 
+                    ? 'unset' 
+                    : 'none';
+              
+                var cats = ["Monte Carlo Methods"]
+          
+                var postDiv = document.getElementById(++id);
+                postDiv.style.display =
+                  (selectedCategory == 'All' || cats.includes(selectedCategory)) 
+                    ? 'unset' 
+                    : 'none';
+              
+                var cats = ["State Space Model"]
+          
+                var postDiv = document.getElementById(++id);
+                postDiv.style.display =
+                  (selectedCategory == 'All' || cats.includes(selectedCategory)) 
+                    ? 'unset' 
+                    : 'none';
+              
+                var cats = ["State Space Model"]
+          
+                var postDiv = document.getElementById(++id);
+                postDiv.style.display =
+                  (selectedCategory == 'All' || cats.includes(selectedCategory)) 
+                    ? 'unset' 
+                    : 'none';
+              
+                var cats = []
+          
+                var postDiv = document.getElementById(++id);
+                postDiv.style.display =
+                  (selectedCategory == 'All' || cats.includes(selectedCategory)) 
+                    ? 'unset' 
+                    : 'none';
+              
+                var cats = ["Sampling"]
+          
+                var postDiv = document.getElementById(++id);
+                postDiv.style.display =
+                  (selectedCategory == 'All' || cats.includes(selectedCategory)) 
+                    ? 'unset' 
+                    : 'none';
+              
+                var cats = ["Empirics"]
+          
+                var postDiv = document.getElementById(++id);
+                postDiv.style.display =
+                  (selectedCategory == 'All' || cats.includes(selectedCategory)) 
+                    ? 'unset' 
+                    : 'none';
+              
+                var cats = ["Transformer"]
+          
+                var postDiv = document.getElementById(++id);
+                postDiv.style.display =
+                  (selectedCategory == 'All' || cats.includes(selectedCategory)) 
+                    ? 'unset' 
+                    : 'none';
+              
+                var cats = ["RL"]
           
                 var postDiv = document.getElementById(++id);
                 postDiv.style.display =
@@ -407,11 +547,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/mcts_policy_opt/">  Monte-Carlo Tree Search as Policy Optimization </a>
+                        <a href="/posts/diffusion_models/">  Diffusion Models </a>
                     </p>
-                    <p class='post-date'> 29 November 2026 </p>
+                    <p class='post-date'> 25 December 2050 </p>
                 </div>
-                <p class='post-subtitle'> What the AlphaZero search heuristic is secretly optimizing </p>
+                <p class='post-subtitle'> Image generations </p>
                 <span class='hidden'>1</span>
                 </p>
             </div>
@@ -421,11 +561,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/ttt/">  Test-Time Training </a>
+                        <a href="/posts/kl_sampling/">  KL Divergence Sampler </a>
                     </p>
-                    <p class='post-date'> 28 November 2026 </p>
+                    <p class='post-date'> 30 November 2050 </p>
                 </div>
-                <p class='post-subtitle'> Letting the model keep learning after deployment </p>
+                <p class='post-subtitle'> xxx </p>
                 <span class='hidden'>2</span>
                 </p>
             </div>
@@ -435,11 +575,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/sft-sampling/">  Finetuning with Sampling </a>
+                        <a href="/posts/attention_SOC/">  The Stochastic Control View of Attention Gradient </a>
                     </p>
-                    <p class='post-date'> 31 October 2026 </p>
+                    <p class='post-date'> 26 October 2050 </p>
                 </div>
-                <p class='post-subtitle'> MCMC avoids catastrophic forgetting in SFT </p>
+                <p class='post-subtitle'> Backward attention gradients as advantage-based policy gradients </p>
                 <span class='hidden'>3</span>
                 </p>
             </div>
@@ -449,11 +589,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/finance_llms/">  Finance Meets LLMs </a>
+                        <a href="/posts/riemannian_hypothesis/">  Riemannian Hypothesis </a>
                     </p>
-                    <p class='post-date'> 04 October 2026 </p>
+                    <p class='post-date'> 01 October 2050 </p>
                 </div>
-                <p class='post-subtitle'> What they can learn from each other </p>
+                <p class='post-subtitle'>  </p>
                 <span class='hidden'>4</span>
                 </p>
             </div>
@@ -463,11 +603,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/power_samplers/">  Power Sampling in LLMs </a>
+                        <a href="/posts/isoperimetric_inequality/">  Isoperimetric inequality </a>
                     </p>
-                    <p class='post-date'> 15 March 2026 </p>
+                    <p class='post-date'> 01 October 2050 </p>
                 </div>
-                <p class='post-subtitle'> How a training/verifier/data-free sampler outperforms GRPO </p>
+                <p class='post-subtitle'>  </p>
                 <span class='hidden'>5</span>
                 </p>
             </div>
@@ -477,11 +617,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/moe/">  Mixture of Experts: Essentials </a>
+                        <a href="/posts/recurrent_transformers/">  Recurrent Transformers </a>
                     </p>
-                    <p class='post-date'> 23 December 2025 </p>
+                    <p class='post-date'> 01 October 2050 </p>
                 </div>
-                <p class='post-subtitle'> A sparse routing for scalable Transformers </p>
+                <p class='post-subtitle'> TBD </p>
                 <span class='hidden'>6</span>
                 </p>
             </div>
@@ -491,11 +631,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/seqGAN/">  Sequence GAN Explained </a>
+                        <a href="/posts/stochastic_volatility/">  Stochastic Volatility </a>
                     </p>
-                    <p class='post-date'> 30 November 2025 </p>
+                    <p class='post-date'> 15 September 2050 </p>
                 </div>
-                <p class='post-subtitle'> Adversarial generations of discrete sequences </p>
+                <p class='post-subtitle'> TBD </p>
                 <span class='hidden'>7</span>
                 </p>
             </div>
@@ -505,11 +645,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/nanochat/">  Notes on Training NanoChat </a>
+                        <a href="/posts/language_models/">  Language Models </a>
                     </p>
-                    <p class='post-date'> 15 November 2025 </p>
+                    <p class='post-date'> 10 September 2050 </p>
                 </div>
-                <p class='post-subtitle'> A practical walkthrough for building a tiny ChatGPT </p>
+                <p class='post-subtitle'> Scaling transformers for long futures (TBC) </p>
                 <span class='hidden'>8</span>
                 </p>
             </div>
@@ -519,11 +659,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/flow_matching/">  Flow Matching: A Minimal Guide </a>
+                        <a href="/posts/log_sobolev_inequality/">  Log Sobolev inequality </a>
                     </p>
-                    <p class='post-date'> 10 November 2025 </p>
+                    <p class='post-date'> 01 September 2050 </p>
                 </div>
-                <p class='post-subtitle'> Learning vector fields in continuous and discrete spaces </p>
+                <p class='post-subtitle'>  </p>
                 <span class='hidden'>9</span>
                 </p>
             </div>
@@ -533,11 +673,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/attention_ot/">  Attention = Optimal Transport? Yes. </a>
+                        <a href="/posts/zigzag/">  ZigZag Sampler </a>
                     </p>
-                    <p class='post-date'> 26 October 2025 </p>
+                    <p class='post-date'> 01 July 2050 </p>
                 </div>
-                <p class='post-subtitle'> The backward pass is policy gradient </p>
+                <p class='post-subtitle'> ZigZag Sampler </p>
                 <span class='hidden'>10</span>
                 </p>
             </div>
@@ -547,11 +687,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/inside_transformers/">  Inside the Transformers </a>
+                        <a href="/posts/multilevel_monte_carlo/">  Multilevel Monte Carlo </a>
                     </p>
-                    <p class='post-date'> 01 September 2025 </p>
+                    <p class='post-date'> 01 June 2050 </p>
                 </div>
-                <p class='post-subtitle'> Understanding the model architecture behind LLMs </p>
+                <p class='post-subtitle'> A variance-minimized proposal with lookahead strategies </p>
                 <span class='hidden'>11</span>
                 </p>
             </div>
@@ -561,11 +701,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/reparamet_tricks/">  Generalized Reparametrization Tricks </a>
+                        <a href="/posts/twisted_sequential_monte_carlo/">  Twisted Sequential Monte Carlo </a>
                     </p>
-                    <p class='post-date'> 09 August 2025 </p>
+                    <p class='post-date'> 01 June 2050 </p>
                 </div>
-                <p class='post-subtitle'> Backpropagation of continuous and discrete random variables </p>
+                <p class='post-subtitle'> A variance-minimized proposal with lookahead strategies </p>
                 <span class='hidden'>12</span>
                 </p>
             </div>
@@ -575,11 +715,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/generative_transformer/">  Generative Transformer with Enigmatic Orders </a>
+                        <a href="/posts/why_blog/">  Blogging for Self-Reflection and Sharing </a>
                     </p>
-                    <p class='post-date'> 03 August 2025 </p>
+                    <p class='post-date'> 23 May 2050 </p>
                 </div>
-                <p class='post-subtitle'> Image synthesis via transformers </p>
+                <p class='post-subtitle'> Engaging in blog writing enriches my thinking and fosters the exchange of knowledge. </p>
                 <span class='hidden'>13</span>
                 </p>
             </div>
@@ -589,11 +729,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/dLLM/">  Discrete Diffusion Models: The Modern BERT </a>
+                        <a href="/posts/alpha_evolve/">  AlphaEvolve </a>
                     </p>
-                    <p class='post-date'> 18 July 2025 </p>
+                    <p class='post-date'> 06 April 2050 </p>
                 </div>
-                <p class='post-subtitle'> Diffusion language models for images, languages, and general state spaces </p>
+                <p class='post-subtitle'> TBD </p>
                 <span class='hidden'>14</span>
                 </p>
             </div>
@@ -603,11 +743,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/soc_and_reinforce/">  Policy Gradients and Stochastic Control </a>
+                        <a href="/posts/gpu_parallelism/">  GPU Parallelism </a>
                     </p>
-                    <p class='post-date'> 07 June 2025 </p>
+                    <p class='post-date'> 01 January 2050 </p>
                 </div>
-                <p class='post-subtitle'> Thoughts on diffusion model alignment </p>
+                <p class='post-subtitle'> Training Large Models on Multiple GPUs </p>
                 <span class='hidden'>15</span>
                 </p>
             </div>
@@ -617,11 +757,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/mean_flow/">  Mean Flow: A Brief Introduction </a>
+                        <a href="/posts/ttt/">  Test-Time Training </a>
                     </p>
-                    <p class='post-date'> 31 May 2025 </p>
+                    <p class='post-date'> 10 December 2026 </p>
                 </div>
-                <p class='post-subtitle'> One-step ultra-fast generations for images and videos </p>
+                <p class='post-subtitle'> Letting the model keep learning after deployment </p>
                 <span class='hidden'>16</span>
                 </p>
             </div>
@@ -631,11 +771,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/feynman_kac/">  Feynman–Kac Formula Without the Mystery </a>
+                        <a href="/posts/mcts_policy_opt/">  How to Understand Monte Carlo Tree Search </a>
                     </p>
-                    <p class='post-date'> 15 March 2025 </p>
+                    <p class='post-date'> 30 November 2026 </p>
                 </div>
-                <p class='post-subtitle'> A popular tool in finance and stochastic optimal control </p>
+                <p class='post-subtitle'> AlphaZero's search as regularized policy optimization </p>
                 <span class='hidden'>17</span>
                 </p>
             </div>
@@ -645,11 +785,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/smc/">  Sequential Monte Carlo: A Quick Guide </a>
+                        <a href="/posts/sft-sampling/">  Finetuning with Sampling </a>
                     </p>
-                    <p class='post-date'> 08 February 2025 </p>
+                    <p class='post-date'> 31 October 2026 </p>
                 </div>
-                <p class='post-subtitle'> A general framework for modeling nonlinear state-space models </p>
+                <p class='post-subtitle'> MCMC avoids catastrophic forgetting in SFT </p>
                 <span class='hidden'>18</span>
                 </p>
             </div>
@@ -659,11 +799,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/tweedie/">  Why Tweedie Formula Matters </a>
+                        <a href="/posts/finance_llms/">  Finance Meets LLMs </a>
                     </p>
-                    <p class='post-date'> 05 January 2025 </p>
+                    <p class='post-date'> 04 October 2026 </p>
                 </div>
-                <p class='post-subtitle'> A simple empirical Bayesian posterior estimate </p>
+                <p class='post-subtitle'> What they can learn from each other </p>
                 <span class='hidden'>19</span>
                 </p>
             </div>
@@ -673,11 +813,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/ot_filter/">  A Transport View of Filtering </a>
+                        <a href="/posts/power_samplers/">  Power Sampling in LLMs </a>
                     </p>
-                    <p class='post-date'> 11 November 2024 </p>
+                    <p class='post-date'> 15 March 2026 </p>
                 </div>
-                <p class='post-subtitle'> Interpretating Bayes’ law via optimal transport for filtering problems </p>
+                <p class='post-subtitle'> How a training/verifier/data-free sampler outperforms GRPO </p>
                 <span class='hidden'>20</span>
                 </p>
             </div>
@@ -687,11 +827,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/hutchinson_est/">  Hutchinson Estimator, Explained </a>
+                        <a href="/posts/moe/">  Mixture of Experts: Essentials </a>
                     </p>
-                    <p class='post-date'> 27 July 2024 </p>
+                    <p class='post-date'> 23 December 2025 </p>
                 </div>
-                <p class='post-subtitle'> An unbiased Monte Carlo sampler for implicit trace estimation </p>
+                <p class='post-subtitle'> A sparse routing for scalable Transformers </p>
                 <span class='hidden'>21</span>
                 </p>
             </div>
@@ -701,11 +841,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/trans_filter/">  Transformer Filter </a>
+                        <a href="/posts/seqGAN/">  Sequence GAN Explained </a>
                     </p>
-                    <p class='post-date'> 15 April 2024 </p>
+                    <p class='post-date'> 30 November 2025 </p>
                 </div>
-                <p class='post-subtitle'> Can a Transformer represent a Kalman filter? </p>
+                <p class='post-subtitle'> Adversarial generations of discrete sequences </p>
                 <span class='hidden'>22</span>
                 </p>
             </div>
@@ -715,11 +855,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/rff/">  Random Fourier Features </a>
+                        <a href="/posts/nanochat/">  Notes on Training NanoChat </a>
                     </p>
-                    <p class='post-date'> 10 April 2024 </p>
+                    <p class='post-date'> 15 November 2025 </p>
                 </div>
-                <p class='post-subtitle'> A Monte Carlo sampler for radial basis function kernels and positional embedding </p>
+                <p class='post-subtitle'> A practical walkthrough for building a tiny ChatGPT </p>
                 <span class='hidden'>23</span>
                 </p>
             </div>
@@ -729,11 +869,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/kalman_filter/">  Kalman Filter: The Core Ideas </a>
+                        <a href="/posts/flow_matching/">  Flow Matching: A Minimal Guide </a>
                     </p>
-                    <p class='post-date'> 02 April 2024 </p>
+                    <p class='post-date'> 10 November 2025 </p>
                 </div>
-                <p class='post-subtitle'> A standard template for linear state-space models </p>
+                <p class='post-subtitle'> Learning vector fields in continuous and discrete spaces </p>
                 <span class='hidden'>24</span>
                 </p>
             </div>
@@ -743,11 +883,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/ar_flow/">  Autoregressive Flow </a>
+                        <a href="/posts/attention_ot/">  Attention = Optimal Transport? Yes. </a>
                     </p>
-                    <p class='post-date'> 16 March 2024 </p>
+                    <p class='post-date'> 26 October 2025 </p>
                 </div>
-                <p class='post-subtitle'> The pioneering normalizing flows within generative models. </p>
+                <p class='post-subtitle'> The backward pass is policy gradient </p>
                 <span class='hidden'>25</span>
                 </p>
             </div>
@@ -757,11 +897,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/rec_flow/">  Rectified Flow and Beyond </a>
+                        <a href="/posts/inside_transformers/">  Inside the Transformers </a>
                     </p>
-                    <p class='post-date'> 09 March 2024 </p>
+                    <p class='post-date'> 01 September 2025 </p>
                 </div>
-                <p class='post-subtitle'> Does a straighter flow always yield more efficient transport? </p>
+                <p class='post-subtitle'> Understanding the model architecture behind LLMs </p>
                 <span class='hidden'>26</span>
                 </p>
             </div>
@@ -771,11 +911,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/implicit_ridge/">  Implicit Ridge Regularization </a>
+                        <a href="/posts/reparamet_tricks/">  Generalized Reparametrization Tricks </a>
                     </p>
-                    <p class='post-date'> 07 March 2024 </p>
+                    <p class='post-date'> 09 August 2025 </p>
                 </div>
-                <p class='post-subtitle'> The optimal penalty can be zero or negative for real-world high dimensional data. </p>
+                <p class='post-subtitle'> Backpropagation of continuous and discrete random variables </p>
                 <span class='hidden'>27</span>
                 </p>
             </div>
@@ -785,11 +925,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/flow_diffusion/">  The Triangle of Flow, Diffusion, and PDE </a>
+                        <a href="/posts/generative_transformer/">  Generative Transformer with Enigmatic Orders </a>
                     </p>
-                    <p class='post-date'> 01 July 2023 </p>
+                    <p class='post-date'> 03 August 2025 </p>
                 </div>
-                <p class='post-subtitle'> Connections between probability flows, diffusions, and PDEs. </p>
+                <p class='post-subtitle'> Image synthesis via transformers </p>
                 <span class='hidden'>28</span>
                 </p>
             </div>
@@ -799,11 +939,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/coupling2/">  Coupling by Reflection (II) </a>
+                        <a href="/posts/dLLM/">  Discrete Diffusion Models: The Modern BERT </a>
                     </p>
-                    <p class='post-date'> 20 May 2023 </p>
+                    <p class='post-date'> 18 July 2025 </p>
                 </div>
-                <p class='post-subtitle'> A general coupling technique for characterizing a broad range of diffusions. </p>
+                <p class='post-subtitle'> Diffusion language models for images, languages, and general state spaces </p>
                 <span class='hidden'>29</span>
                 </p>
             </div>
@@ -813,11 +953,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/Girsanov_MLE/">  Girsanov and MLE </a>
+                        <a href="/posts/soc_and_reinforce/">  Policy Gradients and Stochastic Control </a>
                     </p>
-                    <p class='post-date'> 20 March 2023 </p>
+                    <p class='post-date'> 07 June 2025 </p>
                 </div>
-                <p class='post-subtitle'> An application of Girsanov theorem in parameter estimation. </p>
+                <p class='post-subtitle'> Thoughts on diffusion model alignment </p>
                 <span class='hidden'>30</span>
                 </p>
             </div>
@@ -827,11 +967,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/Bridge/">  Schrödinger Bridge Problem </a>
+                        <a href="/posts/mean_flow/">  Mean Flow: A Brief Introduction </a>
                     </p>
-                    <p class='post-date'> 19 June 2022 </p>
+                    <p class='post-date'> 31 May 2025 </p>
                 </div>
-                <p class='post-subtitle'> A framework that unifies ODE, PDE, SDE, stochastic control, optimal transport, and fluid dynamics </p>
+                <p class='post-subtitle'> One-step ultra-fast generations for images and videos </p>
                 <span class='hidden'>31</span>
                 </p>
             </div>
@@ -841,11 +981,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/hmc/">  Understanding Hamiltonian Monte Caro </a>
+                        <a href="/posts/feynman_kac/">  Feynman–Kac Formula Without the Mystery </a>
                     </p>
-                    <p class='post-date'> 01 November 2021 </p>
+                    <p class='post-date'> 15 March 2025 </p>
                 </div>
-                <p class='post-subtitle'> An elegant sampler that utilizes Hamiltonian dynamics to propose new states in simulations. </p>
+                <p class='post-subtitle'> A popular tool in finance and stochastic optimal control </p>
                 <span class='hidden'>32</span>
                 </p>
             </div>
@@ -855,11 +995,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/coupling1/">  Couplings and Monte Carlo Methods (I) </a>
+                        <a href="/posts/smc/">  Sequential Monte Carlo: A Quick Guide </a>
                     </p>
-                    <p class='post-date'> 01 August 2021 </p>
+                    <p class='post-date'> 08 February 2025 </p>
                 </div>
-                <p class='post-subtitle'> A family of techniques to understand the convergence of random variables. </p>
+                <p class='post-subtitle'> A general framework for modeling nonlinear state-space models </p>
                 <span class='hidden'>33</span>
                 </p>
             </div>
@@ -869,11 +1009,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/Lyapunov_Poincare/">  Lyapunov Function for Poincaré Inequality </a>
+                        <a href="/posts/tweedie/">  Why Tweedie Formula Matters </a>
                     </p>
-                    <p class='post-date'> 01 June 2021 </p>
+                    <p class='post-date'> 05 January 2025 </p>
                 </div>
-                <p class='post-subtitle'> An inequality that unifies ODE, PDE, SDE, functional analysis, and Riemannian geometry. </p>
+                <p class='post-subtitle'> A simple empirical Bayesian posterior estimate </p>
                 <span class='hidden'>34</span>
                 </p>
             </div>
@@ -883,11 +1023,11 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
-                        <a href="/posts/replica/">  Replica Exchange and Variance Reduction </a>
+                        <a href="/posts/ot_filter/">  A Transport View of Filtering </a>
                     </p>
-                    <p class='post-date'> 01 May 2021 </p>
+                    <p class='post-date'> 11 November 2024 </p>
                 </div>
-                <p class='post-subtitle'> Running multiple MCMCs at different temperatures to explore the solution thoroughly. </p>
+                <p class='post-subtitle'> Interpretating Bayes’ law via optimal transport for filtering problems </p>
                 <span class='hidden'>35</span>
                 </p>
             </div>
@@ -897,12 +1037,222 @@
                 <p class="itemInteriorSection">
                 <div class='post-row'>
                     <p class='post-title'>
+                        <a href="/posts/hutchinson_est/">  Hutchinson Estimator, Explained </a>
+                    </p>
+                    <p class='post-date'> 27 July 2024 </p>
+                </div>
+                <p class='post-subtitle'> An unbiased Monte Carlo sampler for implicit trace estimation </p>
+                <span class='hidden'>36</span>
+                </p>
+            </div>
+            
+            
+            <div class="post" id="37">
+                <p class="itemInteriorSection">
+                <div class='post-row'>
+                    <p class='post-title'>
+                        <a href="/posts/trans_filter/">  Transformer Filter </a>
+                    </p>
+                    <p class='post-date'> 15 April 2024 </p>
+                </div>
+                <p class='post-subtitle'> Can a Transformer represent a Kalman filter? </p>
+                <span class='hidden'>37</span>
+                </p>
+            </div>
+            
+            
+            <div class="post" id="38">
+                <p class="itemInteriorSection">
+                <div class='post-row'>
+                    <p class='post-title'>
+                        <a href="/posts/rff/">  Random Fourier Features </a>
+                    </p>
+                    <p class='post-date'> 10 April 2024 </p>
+                </div>
+                <p class='post-subtitle'> A Monte Carlo sampler for radial basis function kernels and positional embedding </p>
+                <span class='hidden'>38</span>
+                </p>
+            </div>
+            
+            
+            <div class="post" id="39">
+                <p class="itemInteriorSection">
+                <div class='post-row'>
+                    <p class='post-title'>
+                        <a href="/posts/kalman_filter/">  Kalman Filter: The Core Ideas </a>
+                    </p>
+                    <p class='post-date'> 02 April 2024 </p>
+                </div>
+                <p class='post-subtitle'> A standard template for linear state-space models </p>
+                <span class='hidden'>39</span>
+                </p>
+            </div>
+            
+            
+            <div class="post" id="40">
+                <p class="itemInteriorSection">
+                <div class='post-row'>
+                    <p class='post-title'>
+                        <a href="/posts/ar_flow/">  Autoregressive Flow </a>
+                    </p>
+                    <p class='post-date'> 16 March 2024 </p>
+                </div>
+                <p class='post-subtitle'> The pioneering normalizing flows within generative models. </p>
+                <span class='hidden'>40</span>
+                </p>
+            </div>
+            
+            
+            <div class="post" id="41">
+                <p class="itemInteriorSection">
+                <div class='post-row'>
+                    <p class='post-title'>
+                        <a href="/posts/rec_flow/">  Rectified Flow and Beyond </a>
+                    </p>
+                    <p class='post-date'> 09 March 2024 </p>
+                </div>
+                <p class='post-subtitle'> Does a straighter flow always yield more efficient transport? </p>
+                <span class='hidden'>41</span>
+                </p>
+            </div>
+            
+            
+            <div class="post" id="42">
+                <p class="itemInteriorSection">
+                <div class='post-row'>
+                    <p class='post-title'>
+                        <a href="/posts/implicit_ridge/">  Implicit Ridge Regularization </a>
+                    </p>
+                    <p class='post-date'> 07 March 2024 </p>
+                </div>
+                <p class='post-subtitle'> The optimal penalty can be zero or negative for real-world high dimensional data. </p>
+                <span class='hidden'>42</span>
+                </p>
+            </div>
+            
+            
+            <div class="post" id="43">
+                <p class="itemInteriorSection">
+                <div class='post-row'>
+                    <p class='post-title'>
+                        <a href="/posts/flow_diffusion/">  The Triangle of Flow, Diffusion, and PDE </a>
+                    </p>
+                    <p class='post-date'> 01 July 2023 </p>
+                </div>
+                <p class='post-subtitle'> Connections between probability flows, diffusions, and PDEs. </p>
+                <span class='hidden'>43</span>
+                </p>
+            </div>
+            
+            
+            <div class="post" id="44">
+                <p class="itemInteriorSection">
+                <div class='post-row'>
+                    <p class='post-title'>
+                        <a href="/posts/coupling2/">  Coupling by Reflection (II) </a>
+                    </p>
+                    <p class='post-date'> 20 May 2023 </p>
+                </div>
+                <p class='post-subtitle'> A general coupling technique for characterizing a broad range of diffusions. </p>
+                <span class='hidden'>44</span>
+                </p>
+            </div>
+            
+            
+            <div class="post" id="45">
+                <p class="itemInteriorSection">
+                <div class='post-row'>
+                    <p class='post-title'>
+                        <a href="/posts/Girsanov_MLE/">  Girsanov and MLE </a>
+                    </p>
+                    <p class='post-date'> 20 March 2023 </p>
+                </div>
+                <p class='post-subtitle'> An application of Girsanov theorem in parameter estimation. </p>
+                <span class='hidden'>45</span>
+                </p>
+            </div>
+            
+            
+            <div class="post" id="46">
+                <p class="itemInteriorSection">
+                <div class='post-row'>
+                    <p class='post-title'>
+                        <a href="/posts/Bridge/">  Schrödinger Bridge Problem </a>
+                    </p>
+                    <p class='post-date'> 19 June 2022 </p>
+                </div>
+                <p class='post-subtitle'> A framework that unifies ODE, PDE, SDE, stochastic control, optimal transport, and fluid dynamics </p>
+                <span class='hidden'>46</span>
+                </p>
+            </div>
+            
+            
+            <div class="post" id="47">
+                <p class="itemInteriorSection">
+                <div class='post-row'>
+                    <p class='post-title'>
+                        <a href="/posts/hmc/">  Understanding Hamiltonian Monte Caro </a>
+                    </p>
+                    <p class='post-date'> 01 November 2021 </p>
+                </div>
+                <p class='post-subtitle'> An elegant sampler that utilizes Hamiltonian dynamics to propose new states in simulations. </p>
+                <span class='hidden'>47</span>
+                </p>
+            </div>
+            
+            
+            <div class="post" id="48">
+                <p class="itemInteriorSection">
+                <div class='post-row'>
+                    <p class='post-title'>
+                        <a href="/posts/coupling1/">  Couplings and Monte Carlo Methods (I) </a>
+                    </p>
+                    <p class='post-date'> 01 August 2021 </p>
+                </div>
+                <p class='post-subtitle'> A family of techniques to understand the convergence of random variables. </p>
+                <span class='hidden'>48</span>
+                </p>
+            </div>
+            
+            
+            <div class="post" id="49">
+                <p class="itemInteriorSection">
+                <div class='post-row'>
+                    <p class='post-title'>
+                        <a href="/posts/Lyapunov_Poincare/">  Lyapunov Function for Poincaré Inequality </a>
+                    </p>
+                    <p class='post-date'> 01 June 2021 </p>
+                </div>
+                <p class='post-subtitle'> An inequality that unifies ODE, PDE, SDE, functional analysis, and Riemannian geometry. </p>
+                <span class='hidden'>49</span>
+                </p>
+            </div>
+            
+            
+            <div class="post" id="50">
+                <p class="itemInteriorSection">
+                <div class='post-row'>
+                    <p class='post-title'>
+                        <a href="/posts/replica/">  Replica Exchange and Variance Reduction </a>
+                    </p>
+                    <p class='post-date'> 01 May 2021 </p>
+                </div>
+                <p class='post-subtitle'> Running multiple MCMCs at different temperatures to explore the solution thoroughly. </p>
+                <span class='hidden'>50</span>
+                </p>
+            </div>
+            
+            
+            <div class="post" id="51">
+                <p class="itemInteriorSection">
+                <div class='post-row'>
+                    <p class='post-title'>
                         <a href="/posts/CSGLD/">  Dynamic Importance Sampling and Beyond </a>
                     </p>
                     <p class='post-date'> 05 November 2020 </p>
                 </div>
                 <p class='post-subtitle'> Negative learning rates help escape local traps. </p>
-                <span class='hidden'>36</span>
+                <span class='hidden'>51</span>
                 </p>
             </div>
             

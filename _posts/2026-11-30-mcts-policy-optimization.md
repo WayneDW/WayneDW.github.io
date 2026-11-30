@@ -1,21 +1,25 @@
 ---
-title: 'MC Tree Search as Policy Optimization'
-subtitle: What AlphaZero's search rule is really optimizing
+title: 'How to Understand Monte Carlo Tree Search'
+subtitle: AlphaZero's search as regularized policy optimization
 date: 2026-11-30
 permalink: /posts/mcts_policy_opt/
-categories: [RL]
+categories: [RL, Sampling]
 ---
 
-AlphaZero {% cite silver2017alphazero %} and MuZero {% cite schrittwieser2020muzero %} combine deep RL with Monte-Carlo tree search (MCTS), but their action selection rule is handcrafted and only partially understood. {% cite grill2020monte %} shows that this heuristic approximately solves a **regularized policy optimization** problem, closely related to MPO {% cite abdolmaleki2018maximum %}.
+AlphaZero {% cite silver2017alphazero %} and MuZero {% cite schrittwieser2020muzero %} combine deep RL with Monte-Carlo tree search (MCTS), but their action selection rule is handcrafted and only partially understood. {% cite grill2020monte %} shows this heuristic approximately solves a **regularized policy optimization** problem. 
 
 
-### Background: How MCTS Works
 
-Before taking an action from state $$\mathrm{x}$$, MCTS looks ahead by building a tree whose edges store visits and returns $$\mathrm{\big(n(x,a),\,Q(x,a)\big)}$$, using $$\mathrm{N_{sim}}$$ simulations, each with three steps {% cite kocsis2006bandit %}:
+### How MCTS Works
+
+#### One Simulation in Four Steps
+
+Before taking an action from state $$\mathrm{x}$$, MCTS looks ahead by building a tree whose edges store visits and returns $$\mathrm{\big(n(x,a),\,Q(x,a)\big)}$$, using $$\mathrm{N_{sim}}$$ simulations, each with four steps {% cite kocsis2006bandit %}:
 
 * **Selection**: from the root, pick actions until a leaf.
-* **Expansion and evaluation**: add the leaf and score it (rollout, or value network $$\mathrm{v_\theta}$$).
-* **Backup**: along the visited path, update each edge's average return,
+* **Expansion**: add a new child node to the leaf.
+* **Evaluation** (rollout): score the new node by a rollout or a value network $$\mathrm{v_\theta}$$.
+* **Backup** (backpropagation): along the visited path, update each edge's average return,
 
 $$\begin{align}
 \mathrm{Q(x,a)\leftarrow Q(x,a)+\frac{1}{n(x,a)+1}\big(G-Q(x,a)\big),\qquad n(x,a)\leftarrow n(x,a)+1},\notag
@@ -33,9 +37,9 @@ where $$\mathrm{G}$$ is the new noisy return below that edge.
 Each simulation is one root-to-leaf path; across simulations, high-value and under-visited branches get more visits (**best-first**, not DFS/BFS). After search, play the most visited root action.
 
 
-#### Each Node is a Multi-Armed Bandit
+#### Each Node is a Bandit: UCB1 and UCT
 
-At one node, picking an action is like a bandit with unknown mean payoff. Greedy $$\mathrm{Q}$$ is risky, so UCB1 adds a bonus that favors rarely tried arms:
+At one node, picking an action is like a bandit with unknown mean payoff. Greedy $$\mathrm{Q}$$ is risky, so UCB1 adds an uncertainty bonus that favors rarely tried arms:
 
 $$\begin{align}
 \mathrm{a^\star=\arg\max_a\bigg[Q(x,a)+c\sqrt{\frac{\log N}{n(x,a)}}\bigg]},\qquad \mathrm{N=\textstyle\sum_b n(x,b)}.\notag
@@ -44,7 +48,7 @@ $$\begin{align}
 The bonus shrinks like $$\mathrm{1/\sqrt{n}}$$ as the estimate gets sharper, while $$\mathrm{\log N}$$ keeps every arm revisited. Applying UCB1 at every node gives UCT (≈ MCTS + UCB1-as-selection) {% cite kocsis2006bandit %}.
 
 
-#### AlphaZero: Adding a Learned Prior
+#### AlphaZero: PUCT with a Learned Prior
 
 UCT treats all actions equally — hopeless in Go with ~250 legal moves. AlphaZero instead uses **PUCT** (Predictor + UCT) {% cite rosin2011multi %}, which weights the bonus by a policy prior $$\mathrm{\pi_\theta}$$:
 
@@ -66,18 +70,20 @@ $$\begin{align}
 B wins despite lower $$\mathrm{Q}$$, because it is under-visited relative to its prior.
 
 
-### Regularized Policy Optimization
+### MCTS as Regularized Policy Optimization
 
-Model-free policy optimization improves $$\mathrm{\pi_\theta}$$ one step at a time. Given a value estimate $$\mathrm{q}$$, it picks a new action distribution $$\mathrm{y}$$ in the probability simplex $$\mathrm{\mathcal{S}=\{y\geq 0:\sum_a y_a=1\}}$$, trading expected value against a penalty that keeps $$\mathrm{y}$$ near $$\mathrm{\pi_\theta}$$:
+#### The Policy Optimization Template
+
+Model-free policy optimization improves $$\mathrm{\pi_\theta}$$ one step at a time. Given a value vector $$\mathrm{q}$$ with $$\mathrm{q_a\approx Q(x,a)}$$, it picks a new action distribution $$\mathrm{\pi}$$ in the probability simplex $$\mathrm{\mathcal{S}=\{\pi\geq 0:\sum_a \pi(a)=1\}}$$, trading expected value against a penalty that keeps $$\mathrm{\pi}$$ near $$\mathrm{\pi_\theta}$$:
 
 $$\begin{align}
-\mathrm{\pi_{\theta'}=\arg\max_{y\in\mathcal{S}}\ q^\intercal y-\mathcal{R}(y, \pi_\theta)}.\notag
+\mathrm{\pi_{\theta'}=\arg\max_{\pi\in\mathcal{S}}\ q^\intercal \pi-\mathcal{R}(\pi, \pi_\theta)}.\notag
 \end{align}$$
 
-Setting $$\mathrm{\mathcal{R}=0}$$ gives classical policy iteration (greedy on $$\mathrm{q}$$), $$\mathrm{\mathcal{R}=-H(y)}$$ gives maximum-entropy RL (softmax), and a forward KL $$\mathrm{KL(y\Vert\pi_\theta)}$$ gives MPO-style trust regions.
+Setting $$\mathrm{\mathcal{R}=0}$$ gives classical policy iteration (greedy on $$\mathrm{q}$$), $$\mathrm{\mathcal{R}=-H(\pi)}$$ gives maximum-entropy RL (softmax), and a forward KL $$\mathrm{KL(\pi\Vert\pi_\theta)}$$ gives MPO-style trust regions {% cite abdolmaleki2018maximum %}.
 
 
-### MCTS Tracks a Regularized Solution
+#### PUCT Solves a Reverse-KL Problem
 
 Define the empirical visit distribution and a multiplier with $$\mathrm{N=\sum_b n_b}$$:
 
@@ -94,16 +100,18 @@ $$\begin{align}
 Now consider the regularized problem with a **reverse** KL penalty:
 
 $$\begin{align}\label{pibar}
-\mathrm{\bar\pi=\arg\max_{y\in\mathcal{S}}\ q^\intercal y-\lambda_N KL(\pi_\theta\Vert y)}.
+\mathrm{\bar\pi=\arg\max_{\pi\in\mathcal{S}}\ q^\intercal \pi-\lambda_N KL(\pi_\theta\Vert \pi)}.
 \end{align}$$
 
-The KKT condition gives the closed form
+Adding a multiplier $$\mathrm{\alpha}$$ for $$\mathrm{\sum_a \pi(a)=1}$$ and setting the derivative of the Lagrangian w.r.t. $$\mathrm{\pi(a)}$$ to zero:
 
 $$\begin{align}
-\mathrm{\bar\pi(a)=\lambda_N\frac{\pi_\theta(a)}{\alpha-q_a}},\notag
+\mathrm{q_a+\lambda_N\frac{\pi_\theta(a)}{\pi(a)}-\alpha=0\ \ \Longrightarrow\ \ \bar\pi(a)=\lambda_N\frac{\pi_\theta(a)}{\alpha-q_a}},\notag
 \end{align}$$
 
-where $$\mathrm{\alpha}$$ is chosen such that $$\mathrm{\bar\pi}$$ sums to one. This differs slightly from the softmax $$\mathrm{\pi_\theta\exp(q/\lambda_N)}$$ obtained with the forward KL $$\mathrm{KL(y\Vert\pi_\theta)}$$.
+where $$\mathrm{\alpha>\max_a q_a}$$ normalizes $$\mathrm{\bar\pi}$$, unlike the softmax $$\mathrm{\pi_\theta e^{q/\lambda_N}}$$ from a forward KL. As $$\mathrm{\lambda_N=\tilde{O}(1/\sqrt{N})}$$ shrinks, $$\mathrm{\bar\pi}$$ shifts from the prior to the Q-values.
+
+#### Visit Counts Track the Solution
 
 {% cite grill2020monte %} shows that MCTS is chasing $$\mathrm{\bar\pi}$$ in two complementary ways:
 
@@ -121,45 +129,31 @@ $$\begin{align}
 
 which matches the best $$\mathrm{O(1/N)}$$ rate achievable by any count-based distribution.
 
-Since $$\mathrm{\lambda_N=\tilde{O}(1/\sqrt{N})}$$, the prior dominates at small budgets and the search Q-values dominate as $$\mathrm{N}$$ grows.
+
+### Using the Exact Solution
+
+#### Recipe
+
+With few simulations, the visit distribution $$\mathrm{\hat\pi}$$ is a poor proxy for $$\mathrm{\bar\pi}$$: it is a ratio of small integers, and a newly found high-value action needs many extra visits before $$\mathrm{\hat\pi}$$ reflects it, while $$\mathrm{\bar\pi}$$ reads it from the Q-values at once. Since $$\mathrm{\bar\pi}$$ is cheap to compute, use it in place of $$\mathrm{\hat\pi}$$:
+
+1. **Compute $$\mathrm{\bar\pi}$$**: the normalizer is monotone in $$\mathrm{\alpha}$$, so bisection on $$\mathrm{[\max_b(q_b+\lambda_N\pi_\theta(b)),\,\max_b q_b+\lambda_N]}$$ finds $$\mathrm{\alpha}$$ in a few steps.
+2. **Act**: sample the real action from $$\mathrm{\bar\pi}$$ at the root, instead of the visit counts.
+3. **Search**: inside the tree, sample actions from $$\mathrm{\bar\pi}$$ instead of the deterministic rule \eqref{puct}.
+4. **Learn**: minimize $$\mathrm{KL(\bar\pi\Vert\pi_\theta)}$$ at the root, so unvisited actions also get a learning signal.
+
+Using all three (**All**) turns both the tree search and the training into MPO-style regularized updates.
 
 
-More generally, any $$\mathrm{f}$$-divergence $$\mathrm{D_f(p,q)=\sum_b q(b)f(p(b)/q(b))}$$ yields a selection rule $$\mathrm{\arg\max_a[q_a-\lambda f'(\hat\pi(a)/\pi_\theta(a))]}$$; AlphaZero and UCT are the main practical cases ({% cite grill2020monte %} also derives a forward-KL variant that is not widely used).
+#### Empirical Results
 
-
-### Replacing Visit Counts with the Exact Solution
-
-The visit distribution $$\mathrm{\hat\pi}$$ is only an approximation of $$\mathrm{\bar\pi}$$, and it is a poor one when the simulation budget is small:
-
-* A newly discovered high-value leaf needs many extra simulations before it shows up in $$\mathrm{\hat\pi}$$, while $$\mathrm{\bar\pi}$$ reads it from the Q-values immediately.
-* $$\mathrm{\hat\pi}$$ is a ratio of integers, so it has limited resolution when $$\mathrm{N_{sim}}$$ is small.
-* Actions that are never visited receive no improvement signal in the distillation target.
-
-The authors therefore use $$\mathrm{\bar\pi}$$ directly in three places: sampling real actions from $$\mathrm{\bar\pi}$$ (**Act**), sampling tree actions from $$\mathrm{\bar\pi}$$ instead of the deterministic rule \eqref{puct} (**Search**), and distilling $$\mathrm{\bar\pi}$$ into the prior (**Learn**):
-
-$$\begin{align}
-\mathrm{\theta\leftarrow\theta-\eta\nabla_\theta E_{x_{root}}\Big[KL\big(\bar\pi(\cdot\mid x_{root})\Vert\pi_\theta(\cdot\mid x_{root})\big)\Big]}.\notag
-\end{align}$$
-
-Computing $$\mathrm{\bar\pi}$$ is cheap: the normalizer $$\mathrm{\sum_b\lambda_N\pi_\theta(b)/(\alpha-q_b)}$$ is monotone in $$\mathrm{\alpha}$$, so a bisection over
-
-$$\begin{align}
-\mathrm{\alpha\in\Big[\max_b\big(q_b+\lambda_N\pi_\theta(b)\big),\ \max_b q_b+\lambda_N\Big]}\notag
-\end{align}$$
-
-suffices. Combining all three variants (**All**) turns the whole procedure into MPO-style updates both inside the tree and at the root.
-
-
-### Empirical Results
-
-With MuZero as the baseline, the gains are largest when the budget is low relative to the number of actions. On Ms Pacman with $$\mathrm{N_{sim}=5}$$, All significantly outperforms MuZero in both learning speed and final score, while the two become comparable around $$\mathrm{N_{sim}\geq 24}$$. The ablation shows that **Learn** drives the gains at 5 simulations, whereas **Search** matters most at 50 simulations because deeper nodes still receive few visits.
-
-For continuous control (DeepMind Control Suite from pixels), each action dimension is discretized into a few bins, which yields a large branching factor. All again outperforms MuZero at low budgets and converges faster at higher budgets.
+Against MuZero, the gains are largest when the budget is small relative to the number of actions. On Ms Pacman with $$\mathrm{N_{sim}=5}$$, All clearly beats MuZero, and the two become comparable around $$\mathrm{N_{sim}\geq 24}$$; **Learn** drives the gains at 5 simulations, **Search** at 50. On DeepMind Control Suite, where discretized actions give a large branching factor, All again wins at low budgets and converges faster at higher ones.
 
 
 ### Takeaway
 
-MCTS and model-free policy optimization are closer than they look: the AlphaZero search computes an approximate reverse-KL-regularized policy improvement with tree-estimated Q-values. Making this connection explicit removes the discretization noise of visit counts and makes the search robust to small simulation budgets, a regime that also matters for test-time search in LLM reasoning.
+MCTS and model-free policy optimization are closer than they look: the AlphaZero search computes an approximate reverse-KL-regularized policy improvement with tree-estimated Q-values. Replacing visit counts with the exact solution removes their discretization noise and makes search robust at small simulation budgets, a regime that also matters for test-time search in LLM reasoning.
+
+For large action spaces, Sampled MuZero {% cite hubert2021learning %} searches over sampled actions with a corrected prior. For scarce data, EfficientZero {% cite ye2021mastering %} adds a self-supervised consistency loss to the learned model, reaching human-level Atari with two hours of gameplay.
 
 
 <br><br><br>
@@ -169,7 +163,7 @@ MCTS and model-free policy optimization are closer than they look: the AlphaZero
 {% raw %}
 ```bibtex
 @misc{deng2026_mcts_policy_opt,
-  title   ={{Monte-Carlo Tree Search as Policy Optimization}},
+  title   ={{How to Understand Monte Carlo Tree Search}},
   author  ={Wei Deng, Claude},
   journal ={A Sampler's Blog},
   year    ={2026},

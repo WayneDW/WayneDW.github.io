@@ -1,4 +1,165 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-11-29T19:23:12-08:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Wei Deng / 邓伟</title><subtitle>Ph.D. candidate in Applied Math at Purdue University</subtitle><author><name>Wei Deng</name></author><entry><title type="html">Finetuning with Sampling</title><link href="http://localhost:4000/posts/sft-sampling/" rel="alternate" type="text/html" title="Finetuning with Sampling" /><published>2026-10-31T00:00:00-07:00</published><updated>2026-10-31T00:00:00-07:00</updated><id>http://localhost:4000/posts/sft-sampling</id><content type="html" xml:base="http://localhost:4000/posts/sft-sampling/"><![CDATA[Supervised Fine-Tuning (SFT) equips LLMs with new knowledge and reasoning capabilities. However, off-policy expert demonstrations may have low likelihood under the base model, requiring substantial distributional shifts that can cause catastrophic forgetting. While techniques, such as experience replay, LoRA, and regularization help mitigate this issue, principled solutions remain elusive.
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-11-30T06:11:10-08:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Wei Deng / 邓伟</title><subtitle>Ph.D. candidate in Applied Math at Purdue University</subtitle><author><name>Wei Deng</name></author><entry><title type="html">How to Understand Monte Carlo Tree Search</title><link href="http://localhost:4000/posts/mcts_policy_opt/" rel="alternate" type="text/html" title="How to Understand Monte Carlo Tree Search" /><published>2026-11-30T00:00:00-08:00</published><updated>2026-11-30T00:00:00-08:00</updated><id>http://localhost:4000/posts/mcts-policy-optimization</id><content type="html" xml:base="http://localhost:4000/posts/mcts_policy_opt/"><![CDATA[<p>AlphaZero <a class="citation" href="#silver2017alphazero">(Silver et al., 2017)</a> and MuZero <a class="citation" href="#schrittwieser2020muzero">(Schrittwieser et al., 2020)</a> combine deep RL with Monte-Carlo tree search (MCTS), but their action selection rule is handcrafted and only partially understood. <a class="citation" href="#grill2020monte">(Grill et al., 2020)</a> shows this heuristic approximately solves a <strong>regularized policy optimization</strong> problem.</p>
+
+<h3 id="how-mcts-works">How MCTS Works</h3>
+
+<h4 id="one-simulation-in-four-steps">One Simulation in Four Steps</h4>
+
+<p>Before taking an action from state \(\mathrm{x}\), MCTS looks ahead by building a tree whose edges store visits and returns \(\mathrm{\big(n(x,a),\,Q(x,a)\big)}\), using \(\mathrm{N_{sim}}\) simulations, each with four steps <a class="citation" href="#kocsis2006bandit">(Kocsis &amp; Szepesvári, 2006)</a>:</p>
+
+<ul>
+  <li><strong>Selection</strong>: from the root, pick actions until a leaf.</li>
+  <li><strong>Expansion</strong>: add a new child node to the leaf.</li>
+  <li><strong>Evaluation</strong> (rollout): score the new node by a rollout or a value network \(\mathrm{v_\theta}\).</li>
+  <li><strong>Backup</strong> (backpropagation): along the visited path, update each edge’s average return,</li>
+</ul>
+
+\[\begin{align}
+\mathrm{Q(x,a)\leftarrow Q(x,a)+\frac{1}{n(x,a)+1}\big(G-Q(x,a)\big),\qquad n(x,a)\leftarrow n(x,a)+1},\notag
+\end{align}\]
+
+<p>where \(\mathrm{G}\) is the new noisy return below that edge.</p>
+
+<div style="display: flex; justify-content: center; gap: 10px;">
+<figure style="text-align: center;">
+    <img src="/images/mcts_algorithm.png" width="720" />
+    <figcaption> Selection, expansion, evaluation, and backup in one MCTS simulation <a class="citation" href="#browne2012survey">(Browne et al., 2012)</a>. </figcaption>
+</figure>
+</div>
+
+<p>Each simulation is one root-to-leaf path; across simulations, high-value and under-visited branches get more visits (<strong>best-first</strong>, not DFS/BFS). After search, play the most visited root action.</p>
+
+<h4 id="each-node-is-a-bandit-ucb1-and-uct">Each Node is a Bandit: UCB1 and UCT</h4>
+
+<p>At one node, picking an action is like a bandit with unknown mean payoff. Greedy \(\mathrm{Q}\) is risky, so UCB1 adds an uncertainty bonus that favors rarely tried arms:</p>
+
+\[\begin{align}
+\mathrm{a^\star=\arg\max_a\bigg[Q(x,a)+c\sqrt{\frac{\log N}{n(x,a)}}\bigg]},\qquad \mathrm{N=\textstyle\sum_b n(x,b)}.\notag
+\end{align}\]
+
+<p>The bonus shrinks like \(\mathrm{1/\sqrt{n}}\) as the estimate gets sharper, while \(\mathrm{\log N}\) keeps every arm revisited. Applying UCB1 at every node gives UCT (≈ MCTS + UCB1-as-selection) <a class="citation" href="#kocsis2006bandit">(Kocsis &amp; Szepesvári, 2006)</a>.</p>
+
+<h4 id="alphazero-puct-with-a-learned-prior">AlphaZero: PUCT with a Learned Prior</h4>
+
+<p>UCT treats all actions equally — hopeless in Go with ~250 legal moves. AlphaZero instead uses <strong>PUCT</strong> (Predictor + UCT) <a class="citation" href="#rosin2011multi">(Rosin, 2011)</a>, which weights the bonus by a policy prior \(\mathrm{\pi_\theta}\):</p>
+
+\[\begin{align}\label{puct}
+\mathrm{a^\star=\arg\max_a \bigg[\underbrace{Q(x,a)}_{exploit}+\underbrace{c\cdot\pi_\theta(a\mid x)\cdot\frac{\sqrt{\sum_b n(x,b)}}{1+n(x,a)}}_{explore}\bigg]}.
+\end{align}\]
+
+<ul>
+  <li>\(\mathrm{\pi_\theta}\): where to explore (implausible moves get almost no visits).</li>
+  <li>\(\mathrm{1/(1+n)}\): bonus decays as \(\mathrm{Q}\) gets reliable.</li>
+  <li>\(\mathrm{\sqrt{N}}\): neglected actions slowly regain priority.</li>
+  <li>\(\mathrm{c}\): explore–exploit trade-off.</li>
+</ul>
+
+<p><strong>Toy example.</strong> With \(\mathrm{c=1}\), \(\mathrm{N=100}\): A has \(\mathrm{(Q,\pi,n)=(0.50,0.6,80)}\), B has \(\mathrm{(0.45,0.3,10)}\). Scores:</p>
+
+\[\begin{align}
+\mathrm{A: 0.50+0.6\cdot\frac{10}{81}\approx 0.57},\qquad \mathrm{B: 0.45+0.3\cdot\frac{10}{11}\approx 0.72}.\notag
+\end{align}\]
+
+<p>B wins despite lower \(\mathrm{Q}\), because it is under-visited relative to its prior.</p>
+
+<h3 id="mcts-as-regularized-policy-optimization">MCTS as Regularized Policy Optimization</h3>
+
+<h4 id="the-policy-optimization-template">The Policy Optimization Template</h4>
+
+<p>Model-free policy optimization improves \(\mathrm{\pi_\theta}\) one step at a time. Given a value vector \(\mathrm{q}\) with \(\mathrm{q_a\approx Q(x,a)}\), it picks a new action distribution \(\mathrm{\pi}\) in the probability simplex \(\mathrm{\mathcal{S}=\{\pi\geq 0:\sum_a \pi(a)=1\}}\), trading expected value against a penalty that keeps \(\mathrm{\pi}\) near \(\mathrm{\pi_\theta}\):</p>
+
+\[\begin{align}
+\mathrm{\pi_{\theta'}=\arg\max_{\pi\in\mathcal{S}}\ q^\intercal \pi-\mathcal{R}(\pi, \pi_\theta)}.\notag
+\end{align}\]
+
+<p>Setting \(\mathrm{\mathcal{R}=0}\) gives classical policy iteration (greedy on \(\mathrm{q}\)), \(\mathrm{\mathcal{R}=-H(\pi)}\) gives maximum-entropy RL (softmax), and a forward KL \(\mathrm{KL(\pi\Vert\pi_\theta)}\) gives MPO-style trust regions <a class="citation" href="#abdolmaleki2018maximum">(Abdolmaleki et al., 2018)</a>.</p>
+
+<h4 id="puct-solves-a-reverse-kl-problem">PUCT Solves a Reverse-KL Problem</h4>
+
+<p>Define the empirical visit distribution and a multiplier with \(\mathrm{N=\sum_b n_b}\):</p>
+
+\[\begin{align}
+\mathrm{\hat\pi(a)=\frac{1+n_a}{\vert\mathcal{A}\vert+N}, \qquad \lambda_N=c\cdot\frac{\sqrt{N}}{\vert\mathcal{A}\vert+N}}.\notag
+\end{align}\]
+
+<p>A simple algebra rewrites the selection rule \eqref{puct} as</p>
+
+\[\begin{align}
+\mathrm{a^\star=\arg\max_a\bigg[q_a+\lambda_N\frac{\pi_\theta(a)}{\hat\pi(a)}\bigg]}.\notag
+\end{align}\]
+
+<p>Now consider the regularized problem with a <strong>reverse</strong> KL penalty:</p>
+
+\[\begin{align}\label{pibar}
+\mathrm{\bar\pi=\arg\max_{\pi\in\mathcal{S}}\ q^\intercal \pi-\lambda_N KL(\pi_\theta\Vert \pi)}.
+\end{align}\]
+
+<p>Adding a multiplier \(\mathrm{\alpha}\) for \(\mathrm{\sum_a \pi(a)=1}\) and setting the derivative of the Lagrangian w.r.t. \(\mathrm{\pi(a)}\) to zero:</p>
+
+\[\begin{align}
+\mathrm{q_a+\lambda_N\frac{\pi_\theta(a)}{\pi(a)}-\alpha=0\ \ \Longrightarrow\ \ \bar\pi(a)=\lambda_N\frac{\pi_\theta(a)}{\alpha-q_a}},\notag
+\end{align}\]
+
+<p>where \(\mathrm{\alpha&gt;\max_a q_a}\) normalizes \(\mathrm{\bar\pi}\), unlike the softmax \(\mathrm{\pi_\theta e^{q/\lambda_N}}\) from a forward KL. As \(\mathrm{\lambda_N=\tilde{O}(1/\sqrt{N})}\) shrinks, \(\mathrm{\bar\pi}\) shifts from the prior to the Q-values.</p>
+
+<h4 id="visit-counts-track-the-solution">Visit Counts Track the Solution</h4>
+
+<p><a class="citation" href="#grill2020monte">(Grill et al., 2020)</a> shows that MCTS is chasing \(\mathrm{\bar\pi}\) in two complementary ways:</p>
+
+<ul>
+  <li><strong>Gradient ascent on counts</strong>: the selected action maximizes the partial derivative of the objective in \eqref{pibar} w.r.t. visit counts:</li>
+</ul>
+
+\[\begin{align}
+\mathrm{a^\star=\arg\max_a \frac{\partial}{\partial n_a}\Big(q^\intercal\hat\pi-\lambda_N KL(\pi_\theta\Vert\hat\pi)\Big)}.\notag
+\end{align}\]
+
+<ul>
+  <li><strong>Tracking</strong>: the selected action is always under-visited, i.e. \(\mathrm{\hat\pi(a^\star)\leq\bar\pi(a^\star)}\). If \(\mathrm{\bar\pi}\) is held fixed, then</li>
+</ul>
+
+\[\begin{align}
+\mathrm{\Vert\bar\pi-\hat\pi\Vert_\infty\leq\frac{\vert\mathcal{A}\vert-1}{\vert\mathcal{A}\vert+N}},\notag
+\end{align}\]
+
+<p>which matches the best \(\mathrm{O(1/N)}\) rate achievable by any count-based distribution.</p>
+
+<h3 id="using-the-exact-solution">Using the Exact Solution</h3>
+
+<h4 id="recipe">Recipe</h4>
+
+<p>With few simulations, the visit distribution \(\mathrm{\hat\pi}\) is a poor proxy for \(\mathrm{\bar\pi}\): it is a ratio of small integers, and a newly found high-value action needs many extra visits before \(\mathrm{\hat\pi}\) reflects it, while \(\mathrm{\bar\pi}\) reads it from the Q-values at once. Since \(\mathrm{\bar\pi}\) is cheap to compute, use it in place of \(\mathrm{\hat\pi}\):</p>
+
+<ol>
+  <li><strong>Compute \(\mathrm{\bar\pi}\)</strong>: the normalizer is monotone in \(\mathrm{\alpha}\), so bisection on \(\mathrm{[\max_b(q_b+\lambda_N\pi_\theta(b)),\,\max_b q_b+\lambda_N]}\) finds \(\mathrm{\alpha}\) in a few steps.</li>
+  <li><strong>Act</strong>: sample the real action from \(\mathrm{\bar\pi}\) at the root, instead of the visit counts.</li>
+  <li><strong>Search</strong>: inside the tree, sample actions from \(\mathrm{\bar\pi}\) instead of the deterministic rule \eqref{puct}.</li>
+  <li><strong>Learn</strong>: minimize \(\mathrm{KL(\bar\pi\Vert\pi_\theta)}\) at the root, so unvisited actions also get a learning signal.</li>
+</ol>
+
+<p>Using all three (<strong>All</strong>) turns both the tree search and the training into MPO-style regularized updates.</p>
+
+<h4 id="empirical-results">Empirical Results</h4>
+
+<p>Against MuZero, the gains are largest when the budget is small relative to the number of actions. On Ms Pacman with \(\mathrm{N_{sim}=5}\), All clearly beats MuZero, and the two become comparable around \(\mathrm{N_{sim}\geq 24}\); <strong>Learn</strong> drives the gains at 5 simulations, <strong>Search</strong> at 50. On DeepMind Control Suite, where discretized actions give a large branching factor, All again wins at low budgets and converges faster at higher ones.</p>
+
+<h3 id="takeaway">Takeaway</h3>
+
+<p>MCTS and model-free policy optimization are closer than they look: the AlphaZero search computes an approximate reverse-KL-regularized policy improvement with tree-estimated Q-values. Replacing visit counts with the exact solution removes their discretization noise and makes search robust at small simulation budgets, a regime that also matters for test-time search in LLM reasoning.</p>
+
+<p>For large action spaces, Sampled MuZero <a class="citation" href="#hubert2021learning">(Hubert et al., 2021)</a> searches over sampled actions with a corrected prior. For scarce data, EfficientZero <a class="citation" href="#ye2021mastering">(Ye et al., 2021)</a> adds a self-supervised consistency loss to the learned model, reaching human-level Atari with two hours of gameplay.</p>
+
+<p><br /><br /><br /></p>
+
+<h3 id="citation">Citation</h3>
+
+<div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@misc</span><span class="p">{</span><span class="nl">deng2026_mcts_policy_opt</span><span class="p">,</span>
+  <span class="na">title</span>   <span class="p">=</span><span class="s">{{How to Understand Monte Carlo Tree Search}}</span><span class="p">,</span>
+  <span class="na">author</span>  <span class="p">=</span><span class="s">{Wei Deng, Claude}</span><span class="p">,</span>
+  <span class="na">journal</span> <span class="p">=</span><span class="s">{A Sampler's Blog}</span><span class="p">,</span>
+  <span class="na">year</span>    <span class="p">=</span><span class="s">{2026}</span><span class="p">,</span>
+  <span class="na">howpublished</span> <span class="p">=</span> <span class="s">{\url{https://www.weideng.org/posts/mcts_policy_opt/}}</span>
+<span class="p">}</span>
+</code></pre></div></div>]]></content><author><name>Wei Deng</name></author><category term="RL" /><category term="Sampling" /><summary type="html"><![CDATA[AlphaZero (Silver et al., 2017) and MuZero (Schrittwieser et al., 2020) combine deep RL with Monte-Carlo tree search (MCTS), but their action selection rule is handcrafted and only partially understood. (Grill et al., 2020) shows this heuristic approximately solves a regularized policy optimization problem.]]></summary></entry><entry><title type="html">Finetuning with Sampling</title><link href="http://localhost:4000/posts/sft-sampling/" rel="alternate" type="text/html" title="Finetuning with Sampling" /><published>2026-10-31T00:00:00-07:00</published><updated>2026-10-31T00:00:00-07:00</updated><id>http://localhost:4000/posts/sft-sampling</id><content type="html" xml:base="http://localhost:4000/posts/sft-sampling/"><![CDATA[Supervised Fine-Tuning (SFT) equips LLMs with new knowledge and reasoning capabilities. However, off-policy expert demonstrations may have low likelihood under the base model, requiring substantial distributional shifts that can cause catastrophic forgetting. While techniques, such as experience replay, LoRA, and regularization help mitigate this issue, principled solutions remain elusive.
 
 
 ### From Off-Policy Demonstrations to On-Policy Data via MCMC {% cite karan2026finetuning %}
@@ -2558,96 +2719,4 @@ The test loss of a transformer yields a power-law with model size, dataset size,
   howpublished = {\url{https://www.weideng.org/posts/inside_transformers/}}
 }
 ```
-{% endraw %}]]></content><author><name>Wei Deng</name></author><category term="Transformer" /><summary type="html"><![CDATA[Transformers are the building blocks of modern large language and visions models and have transformed the way we work and create. At their core is the attention mechanism (Vaswani et al., 2017), which captures complex temporal patterns and enables reasoning across sequences.]]></summary></entry><entry><title type="html">Generalized Reparametrization Tricks</title><link href="http://localhost:4000/posts/reparamet_tricks/" rel="alternate" type="text/html" title="Generalized Reparametrization Tricks" /><published>2025-08-09T00:00:00-07:00</published><updated>2025-08-09T00:00:00-07:00</updated><id>http://localhost:4000/posts/reparametrization-gumble-max-trick</id><content type="html" xml:base="http://localhost:4000/posts/reparamet_tricks/"><![CDATA[Suppose we are interested in the marginal likelihood $\mathrm{p_{\theta}(x)}$. Consider a latent representation via variational autoencoder (VAE) {% cite kingma2013auto %}
-
-$$\begin{align}
-\mathrm{\log p_\theta(\mathbf{x})}
-    &= \mathrm{\log \int p_\theta(\mathbf{x}, \mathbf{z}) \, d\mathbf{z}} \notag \\
-    &= \mathrm{\log \int q_\phi(\mathbf{z} \mid \mathbf{x})
-      \frac{p_\theta(\mathbf{x}, \mathbf{z})}{q_\phi(\mathbf{z} \mid \mathbf{x})} \, d\mathbf{z}} \notag \\
-      &\geq \mathrm{\mathbb{E}_{q_\phi(\mathbf{z} \mid \mathbf{x})}
-     \log \frac{\overbrace{p_\theta(\mathbf{x}, \mathbf{z})}^{p_\theta(\mathbf{z}) p_\theta(\mathbf{x}\mid \mathbf{z})}}{q_\phi(\mathbf{z} \mid \mathbf{x})}} \notag \\
-    &=\mathrm{-D_{\mathrm{KL}}\left( q_\phi(\mathbf{z} \mid \mathbf{x}) \,\|\, p(\mathbf{z})\right)+\mathbb{E}_{q_\phi(\mathbf{z} \mid \mathbf{x})}
-    \left[ \log  p_\theta(\mathbf{x} \mid \mathbf{z}) \right]}, \notag
-\end{align}$$
-
-where $\geq$ follows from Jensen's inequality,  $$\mathrm{q_\phi(\mathbf{z} \mid \mathbf{x})}$$ is the encoder, and $$\mathrm{p_\theta(\mathbf{x} \mid \mathbf{z})}$$ is the decoder.
-
-
-We denote the integrand by $\mathrm{f_\phi(\mathbf{z})}$ and write $\mathrm{q_\phi(\mathbf{z} \mid \mathbf{x})}$ simply as $\mathrm{q_\phi(\mathbf{z})}$. To optimize the loss function via backpropagation, the gradient of $$\mathrm{\mathbb{E}_{q_\phi(\mathbf{z})}[f_\phi(\mathbf{z})]}$$ w.r.t. $\phi$ follows
-
-$$
-\begin{align}
-\mathrm{\nabla_\phi \mathbb{E}_{q_\phi(\mathbf{z})}[f_\phi(\mathbf{z})] }
-&= \mathrm{\int_{\mathbf{z}} \nabla_\phi \left[ q_\phi(\mathbf{z}) f_\phi(\mathbf{z}) \right] \, d\mathbf{z} = \underbrace{\int_{\mathbf{z}} f_\phi(\mathbf{z}) \nabla_\phi q_\phi(\mathbf{z}) \, d\mathbf{z}}_{\text{Intractable if $q_\phi(\mathbf{z})\neq 0$}}
-  + \mathbb{E}_{q_\phi(\mathbf{z})} \left[ \nabla_\phi f_\phi(\mathbf{z}) \right]}. \notag
-\end{align}
-$$
-
-We observe that the first term in RHS suffers from the large variance issue and is not *differentiable*. 
-
-
-### Continuous Variables
-
-Introducing a deterministic mapping $\mathrm{g_\phi:\mathbf{z} = g_\phi(\boldsymbol{\epsilon})}$, where $\boldsymbol{\epsilon} \sim q(\boldsymbol{\epsilon})$ (e.g. Gaussian) gives
-
-$$
-\begin{align}
-\mathrm{\nabla_\phi \mathbb{E}_{q_\phi(\mathbf{z})}[f(\mathbf{z})] }
-&= \mathrm{\nabla_\phi \mathbb{E}_{q(\boldsymbol{\epsilon})}\left[ f\left(g_\phi(\boldsymbol{\epsilon})\right) \right] \approx \frac{1}{L} \sum_{l=1}^L \nabla_\phi f\left(g_\phi(\boldsymbol{\epsilon}^{(l)})\right)}, \notag
-\end{align}
-$$
-
-which is the well-known reparametrization trick in VAEs. For simplicity, the Gaussian distribution can be a multivariate Gaussian with a diagonal covariance structure. 
-
-<figure style="text-align: center;">
-    <img src="/images/vae_structure.png" width="600" height="250" />
-    <figcaption> VAE structure. Fig. Credit to Gregory Gundersen </figcaption>
-</figure>
-
-We further note that this one-step mapping from the data distribution to a Gaussian offers insight into the iterative transformations in diffusion models {% cite song2021scorebased %}.
-
-
-### Discrete Variables
-
-When the latent variable $z$ in VAEs is a k-class categorical distribuion, the Gumbel-Max trick {% cite gumbel1954extreme %} proposes to draw samples $\mathbf{z}$ from a categorical distribution with k-class probabilities $\boldsymbol{\pi}$:
-
-$$\begin{equation}
-\mathrm{\mathbf{z} = \mathrm{\text{one_hot}} \left( \arg\max_i \left[ g_i + \log \pi_i \right] \right)} \notag,
-\end{equation}$$
-
-where $\mathrm{g_1, \dots, g_k}$ are i.i.d. samples drawn from $\mathrm{Gumbel}(0, 1)$ [link](https://en.wikipedia.org/wiki/Gumbel_distribution). 
-
-The Gumbel distribution is commonly used to model the distribution of the maximum (or minimum) of samples, with its CDF $\mathrm{F(x)=e^{-e^{-x}}}$. Invoking the inverse CDF trick, it is equivalent to drawing $\mathrm{-\log(-log(u_i))}$, where $\mathrm{u_i\sim Uniform(0, 1)}$. 
-
-To enable a *differentiable* approximation, {% cite jang2017categorical %} proposed a softmax relaxation s.t. 
-
-$$\begin{equation}
-\mathrm{\mathbf{z}_i \approx \frac{\exp\left((\log \pi_i + g_i)/\tau\right)}{\sum_{j=1}^k \exp\left((\log \pi_j + g_j)/\tau\right)},  \quad \text{for } i = 1, \dots, k .}\notag
-\end{equation}$$
-
-Despite its simplicity and the absence of high-variance gradients, Gumbel–Softmax introduces a nontrivial bias. To further mitigate this issue, one can instead follow REINFORCE {% cite williams1992simple %} and differentiate through the underlying probability distribution directly. We discuss this perspective in more detail in this [\[Blog\]](https://www.weideng.org/posts/adversarial_distillation/).
-
-
-<figure style="text-align: center;">
-    <img src="/images/gumbel_max.png" width="600" height="210" />
-    <figcaption> The Gumbel–Softmax distribution provides a continuous relaxation of discrete one-hot categorical variables {% cite jang2017categorical %}.  </figcaption>
-</figure>
-
-
-
-<br><br><br>
-
-### Citation
-
-{% raw %}
-```bibtex
-@misc{deng2025_preparmetrization_tricks,
-  title   ={{Generalized Reparametrization Tricks}},
-  author  ={Wei Deng},
-  journal ={A Sampler's Blog},
-  year    ={2025},
-  howpublished = {\url{https://www.weideng.org/posts/reparamet_tricks/}}
-}
-```
-{% endraw %}]]></content><author><name>Wei Deng</name></author><category term="Transformer" /><summary type="html"><![CDATA[Suppose we are interested in the marginal likelihood $\mathrm{p_{\theta}(x)}$. Consider a latent representation via variational autoencoder (VAE) (Kingma &amp; Welling, 2013)]]></summary></entry></feed>
+{% endraw %}]]></content><author><name>Wei Deng</name></author><category term="Transformer" /><summary type="html"><![CDATA[Transformers are the building blocks of modern large language and visions models and have transformed the way we work and create. At their core is the attention mechanism (Vaswani et al., 2017), which captures complex temporal patterns and enables reasoning across sequences.]]></summary></entry></feed>
