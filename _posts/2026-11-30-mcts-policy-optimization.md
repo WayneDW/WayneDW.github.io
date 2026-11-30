@@ -1,12 +1,12 @@
 ---
 title: 'MC Tree Search as Policy Optimization'
-subtitle: What the search heuristic is secretly optimizing
+subtitle: What AlphaZero's search rule is really optimizing
 date: 2026-11-30
 permalink: /posts/mcts_policy_opt/
 categories: [RL]
 ---
 
-AlphaZero {% cite silver2017alphazero %} and MuZero {% cite schrittwieser2020muzero %} combine deep RL with Monte-Carlo tree search (MCTS), but their action selection rule is handcrafted and only partially understood. {% cite grill2020monte %} shows that this heuristic approximately solves a **regularized policy optimization** problem, in the same family as TRPO {% cite TRPO %} and MPO {% cite abdolmaleki2018maximum %}.
+AlphaZero {% cite silver2017alphazero %} and MuZero {% cite schrittwieser2020muzero %} combine deep RL with Monte-Carlo tree search (MCTS), but their action selection rule is handcrafted and only partially understood. {% cite grill2020monte %} shows that this heuristic approximately solves a **regularized policy optimization** problem, closely related to MPO {% cite abdolmaleki2018maximum %}.
 
 
 ### Background: How MCTS Works
@@ -35,7 +35,7 @@ Each simulation is one root-to-leaf path; across simulations, high-value and und
 
 #### Each Node is a Multi-Armed Bandit
 
-At one node, picking an action is like a bandit with unknown mean payoff. Greedy $$\mathrm{Q}$$ is risky, so UCB1 {% cite auer2002finite %} adds a bonus that favors rarely tried arms:
+At one node, picking an action is like a bandit with unknown mean payoff. Greedy $$\mathrm{Q}$$ is risky, so UCB1 adds a bonus that favors rarely tried arms:
 
 $$\begin{align}
 \mathrm{a^\star=\arg\max_a\bigg[Q(x,a)+c\sqrt{\frac{\log N}{n(x,a)}}\bigg]},\qquad \mathrm{N=\textstyle\sum_b n(x,b)}.\notag
@@ -74,41 +74,7 @@ $$\begin{align}
 \mathrm{\pi_{\theta'}=\arg\max_{y\in\mathcal{S}}\ q^\intercal y-\mathcal{R}(y, \pi_\theta)}.\notag
 \end{align}$$
 
-With $$\mathrm{\mathcal{R}=0}$$ one recovers classical policy iteration (hard greedy on $$\mathrm{q}$$); $$\mathrm{\mathcal{R}=-H(y)}$$ recovers maximum-entropy RL {% cite haarnoja2017reinforcement %} (softmax); a forward KL $$\mathrm{KL(y\Vert\pi_\theta)}$$ recovers TRPO/MPO-style trust regions — none of these use MCTS on their own. The same regularizers do induce MCTS selection rules {% cite grill2020monte %}; the main tree-search cases are:
-
-<style>
-.divergence-table {
-  display: table !important;
-  width: 100%;
-  border-collapse: collapse;
-  margin: 1.25rem 0 1.75rem;
-  font-size: 0.85em;
-  border: 1px solid #d0d7de;
-}
-.divergence-table th,
-.divergence-table td {
-  padding: 0.5rem 0.7rem;
-  border: 1px solid #d0d7de;
-  vertical-align: middle;
-  background: #fff;
-}
-.divergence-table th {
-  text-align: center;
-  font-weight: 700;
-  background: #f6f8fa;
-}
-.divergence-table td:first-child {
-  font-weight: 600;
-  background: #f6f8fa;
-  white-space: nowrap;
-}
-</style>
-
-| Method | Regularizer $$\mathrm{\mathcal{R}}$$ | Selection rule |
-|:---|:---|:---|
-| UCT {% cite kocsis2006bandit %} | Hellinger-type $$\mathrm{D}$$ | UCT: $$\mathrm{q_a+c\sqrt{\frac{\pi_\theta(a)}{1+n_a}}}$$ |
-| AlphaZero | $$\mathrm{\lambda_N\,KL(\pi_\theta\Vert y)}$$ (reverse) | PUCT: $$\mathrm{q_a+c\,\pi_\theta(a)\frac{\sqrt{N}}{1+n_a}}$$ |
-{:.divergence-table}
+Setting $$\mathrm{\mathcal{R}=0}$$ gives classical policy iteration (greedy on $$\mathrm{q}$$), $$\mathrm{\mathcal{R}=-H(y)}$$ gives maximum-entropy RL (softmax), and a forward KL $$\mathrm{KL(y\Vert\pi_\theta)}$$ gives MPO-style trust regions.
 
 
 ### MCTS Tracks a Regularized Solution
