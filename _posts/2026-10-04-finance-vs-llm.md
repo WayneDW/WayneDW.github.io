@@ -3,7 +3,7 @@ title: 'Finance Meets LLMs'
 subtitle: What they can learn from each other
 date: 2026-10-04
 permalink: /posts/finance_llms/
-category: Ideas
+category: Transformer
 ---
 
 As a finance practitioner, and also an active researcher in LLMs, I’ve found many connections between the two fields, particularly in how they simulate possible future paths and assign value to outcomes.
