@@ -3,7 +3,7 @@ title: 'How to Understand Monte Carlo Tree Search'
 subtitle: AlphaZero's search as regularized policy optimization
 date: 2026-11-30
 permalink: /posts/mcts_policy_opt/
-categories: [RL, Sampling]
+categories: [RL, Search]
 ---
 
 AlphaZero {% cite silver2017alphazero %} and MuZero {% cite schrittwieser2020muzero %} combine deep RL with Monte-Carlo tree search (MCTS), but their action selection rule is handcrafted and only partially understood. {% cite grill2020monte %} shows this heuristic approximately solves a **regularized policy optimization** problem. 
