@@ -89,6 +89,13 @@ h1 {
   font-size: 10px;
   line-height: 1.6em;
 }
+.front-matter .bylines .tags a {
+  color: rgba(0, 0, 0, 0.6);
+  text-decoration: none;
+}
+.front-matter .bylines .tags a:hover {
+  text-decoration: underline;
+}
 .article {
   font-size: 15px;
   line-height: 1.6em;

@@ -26,6 +26,11 @@
                     <!-- <h3>Published</h3> -->
                     <p>{{ page.date |  date: '%d %B %Y' }}</p>
                 </div>
+                {% if page.categories.size > 0 %}
+                <div class='byline tags'>
+                    <p>{% for cat in page.categories %}<a href="/blog/#{{ cat | uri_escape }}">{{ cat }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
+                </div>
+                {% endif %}
             </div>
             <div class='clear'></div>
         </div>

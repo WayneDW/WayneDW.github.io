@@ -47,6 +47,11 @@ permalink: /blog/
                     : 'none';
               {% endfor %}
             }
+
+            window.addEventListener('DOMContentLoaded', function () {
+              var cat = decodeURIComponent(window.location.hash.slice(1));
+              if (cat) filterUsingCategory(cat);
+            });
           </script>
         <div id='posts' class='section'>
             {% assign id = 0 %}
