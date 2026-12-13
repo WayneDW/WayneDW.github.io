@@ -3,7 +3,7 @@ title: 'Attention = Optimal Transport? Yes.'
 subtitle: The backward pass is policy gradient
 date: 2025-10-26
 permalink: /posts/attention_ot/
-category: Transformer
+category: [Transformer, RL]
 ---
 
 The attention module {% cite attention_need %} is the computational engine behind modern LLMs, while *entropic optimal transport* (EOT) studies the efficient way to map one probability distribution to another.  At first glance, the two areas seem unrelated—but inspired by Elon’s work {% cite EOT_attention %}, it is quite mind-blowing to discover that these two mechanisms are, in fact, mathematically equivalent.
