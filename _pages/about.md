@@ -20,7 +20,7 @@ layout: home
 <div class="section highlight">
   <p class="section-label">Research Highlight</p>
   <p class="highlight-title"><a href="https://arxiv.org/pdf/2609.38104">Parallel Power Tempering</a></p>
-  <p>A 9B model on par with GPT-5 / Opus 4.5 — no post-training, free on a local desktop. <a href="https://x.com/dwgreyman/status/2105678892010725770">[X]</a></p>
+  <p>9B on par with GPT-5 / Opus 4.5: no post-training, no jagged intelligence, runs locally. <a href="https://x.com/dwgreyman/status/2105678892010725770">[X]</a></p>
 </div>
 
 <div class="section">
