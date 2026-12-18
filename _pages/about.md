@@ -1,6 +1,7 @@
 ---
 permalink: /
-title: "A Sampler’s Blog"
+title: "A Sampler's Odyssey"
+subtitle: "On the discipline of randomness, the power of coupling, the art of exploration, and the limits of intelligence."
 excerpt: "what is this?"
 author_profile: true
 ---
