@@ -8,7 +8,7 @@ layout: home
 ---
 
 <!---  <p align="center"> <img class="img-circle img-200" width="100%" src="images/monte_carlo_city.png"></p> -->
-<div class="banner"><img src="/images/scatter_v3.gif" alt="Particle animation"></div>
+<div class="banner"><img src="/images/scatter_v4.gif" alt="Particle animation"></div>
 
 
 <!---   The blogger is dedicated to transformer-based options trading and hedging.  -->
