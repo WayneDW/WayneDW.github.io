@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Power Sampling in LLMs</h1>
-            <h4>How a training/verifier/data-free sampler outperforms GRPO</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>15 March 2026</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a> · <a href="/blog/#Search">Search</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>GRPO <a class="citation" href="#shao2024deepseekmath">(Shao et al., 2024)</a> has become a dominant RL method for improving reasoning in LLMs. However, it requires expensive training, hyperparameter tuning, and building ad-hoc reward functions, which often reduces sample diversity and generalization ability. A natural question is: Can we unlock the same reasoning performance without costly RL training?</p>
+            <p class='subtitle'>How a training/verifier/data-free sampler outperforms GRPO</p>
+            <p class='post-meta'>
+                15 March 2026
+                 · <a href="/blog/#Sampling">Sampling</a> · <a href="/blog/#Search">Search</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>GRPO <a class="citation" href="#shao2024deepseekmath">(Shao et al., 2024)</a> has become a dominant RL method for improving reasoning in LLMs. However, it requires expensive training, hyperparameter tuning, and building ad-hoc reward functions, which often reduces sample diversity and generalization ability. A natural question is: Can we unlock the same reasoning performance without costly RL training?</p>
 
 <h4 id="sub-optimal-sampling">Sub-Optimal Sampling</h4>
 
@@ -153,13 +146,12 @@
 </code></pre></div></div>
 
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="shao2024deepseekmath">Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang, H., Zhang, M., Li, Y. K., Wu, Y., &amp; others. (2024). DeepseekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models. <i>ArXiv Preprint ArXiv:2402.03300</i>.</span></li>
 <li><span id="karan2026reasoning">Karan, A., &amp; Du, Y. (2026). Reasoning with Sampling: Your Base Model is Smarter Than You Think. <i>ICLR</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

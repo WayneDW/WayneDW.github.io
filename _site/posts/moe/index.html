@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Mixture of Experts: Essentials</h1>
-            <h4>A sparse routing for scalable Transformers</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>23 December 2025</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Transformer">Transformer</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p><strong>Mixture of experts (MoE)</strong> scales model parameters and improves generation quality without increasing <strong>per-token FLOPs</strong>. Despite the name, MoE doesn’t mean assembling human-like experts (e.g., finance or medicine). Instead, it replaces a big feedforward network (FFN) <a class="citation" href="#shazeer2017outrageously">(Shazeer et al., 2017)</a> <a class="citation" href="#fedus2022switch">(Fedus et al., 2022)</a> <a class="citation" href="#deepseekv3_2024">(Team, 2024)</a> <a class="citation" href="#openai_gptoss_github">(OpenAI, 2025)</a> with many smaller blocks, where only a subset is activated for each token.</p>
+            <p class='subtitle'>A sparse routing for scalable Transformers</p>
+            <p class='post-meta'>
+                23 December 2025
+                 · <a href="/blog/#Transformer">Transformer</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p><strong>Mixture of experts (MoE)</strong> scales model parameters and improves generation quality without increasing <strong>per-token FLOPs</strong>. Despite the name, MoE doesn’t mean assembling human-like experts (e.g., finance or medicine). Instead, it replaces a big feedforward network (FFN) <a class="citation" href="#shazeer2017outrageously">(Shazeer et al., 2017)</a> <a class="citation" href="#fedus2022switch">(Fedus et al., 2022)</a> <a class="citation" href="#deepseekv3_2024">(Team, 2024)</a> <a class="citation" href="#openai_gptoss_github">(OpenAI, 2025)</a> with many smaller blocks, where only a subset is activated for each token.</p>
 
 <!-- <figure style="text-align: center;">
     <img src="/images/DeepSeekMOE.png" width="434" height="244" />
@@ -213,16 +206,15 @@ z_{i,t}
 </code></pre></div></div>
 
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="shazeer2017outrageously">Shazeer, N., Mirhoseini, A., Maziarz, K., Davis, A., Le, Q., Hinton, G., &amp; Dean, J. (2017). Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer. <i>International Conference on Learning Representations (ICLR)</i>.</span></li>
 <li><span id="fedus2022switch">Fedus, W., Zoph, B., &amp; Shazeer, N. (2022). Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity. <i>Journal of Machine Learning Research</i>, <i>23</i>(120), 1–39. https://jmlr.org/papers/v23/21-0998.html</span></li>
 <li><span id="deepseekv3_2024">Team, D. S.-A. I. (2024). <i>DeepSeek-V3 Technical Report</i>. arXiv preprint arXiv:2412.19437. https://arxiv.org/abs/2412.19437</span></li>
 <li><span id="openai_gptoss_github">OpenAI. (2025). <i>openai/gpt-oss: Open-Weight GPT-OSS Models</i>. https://github.com/openai/gpt-oss</span></li>
 <li><span id="clark2022unified">Clark, A., de las Casas, D., Guy, A., Mensch, A., Paganini, M., Hoffmann, J., Damoc, B., Hechtman, B., Cai, T., Borgeaud, S., van den Driessche, G., Rutherford, E., Hennigan, T., Johnson, M., Millican, K., Cassirer, A., Jones, C., Buchatskaya, E., Budden, D., … Simonyan, K. (2022). Unified Scaling Laws for Routed Language Models. <i>ICML</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

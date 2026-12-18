@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Language Models</h1>
-            <h4>Scaling transformers for long futures (TBC)</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>10 September 2050</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Empirics">Empirics</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>This is an ongoing blog where I explore and improve my understanding of the language models:</p>
+            <p class='subtitle'>Scaling transformers for long futures (TBC)</p>
+            <p class='post-meta'>
+                10 September 2050
+                 · <a href="/blog/#Empirics">Empirics</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>This is an ongoing blog where I explore and improve my understanding of the language models:</p>
 
 <p>I’ll keep sharing interesting topics I discover about language models over time.</p>
 
@@ -90,12 +83,11 @@
 
 <p>####</p>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,29 +42,23 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Log Sobolev inequality</h1>
-            <h4></h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>01 September 2050</p>
-                </div>
+            
+            <p class='post-meta'>
+                01 September 2050
                 
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>TBD</p>
+            </p>
+        </header>
+        <div class='article'>
+            <p>TBD</p>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

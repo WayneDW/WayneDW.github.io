@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Flow Matching: A Minimal Guide</h1>
-            <h4>Learning vector fields in continuous and discrete spaces</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>10 November 2025</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Diffusion">Diffusion</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Flow Matching (FM) <a class="citation" href="#flow_match">(Lipman et al., 2023)</a> has seen impressive success in image and video generation <a href="https://ai.meta.com/research/movie-gen/">[Link]</a>. The key idea is to train a neural network to learn the underlying vector (velocity) field that deterministically pushes particles along this transport path.</p>
+            <p class='subtitle'>Learning vector fields in continuous and discrete spaces</p>
+            <p class='post-meta'>
+                10 November 2025
+                 · <a href="/blog/#Diffusion">Diffusion</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>Flow Matching (FM) <a class="citation" href="#flow_match">(Lipman et al., 2023)</a> has seen impressive success in image and video generation <a href="https://ai.meta.com/research/movie-gen/">[Link]</a>. The key idea is to train a neural network to learn the underlying vector (velocity) field that deterministically pushes particles along this transport path.</p>
 
 <figure style="text-align: center;">
     <img src="/images/flow_diffusion_CTMC.png" width="646" height="145" />
@@ -294,9 +287,8 @@ A suitable <strong>conditional matching loss</strong> is</p>
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="flow_match">Lipman, Y., Chen, R. T. Q., Ben-Hamu, H., Nickel, M., &amp; Le, M. (2023). Flow Matching for Generative Modeling. <i>ICLR</i>.</span></li>
 <li><span id="Lipman2024FlowMatchingGuideCode">Lipman, Y., Havasi, M., Holderrieth, P., Shaul, N., Le, M., Karrer, B., T. Q. Chen, R., Lopez-Paz, D., Ben-Hamu, H., &amp; Gat, I. (2024). <i>Flow Matching Guide and Code</i>.</span></li>
 <li><span id="neural_ode">Chen, R. T. Q., Rubanova, Y., Bettencourt, J., &amp; Duvenaud, D. (2018). Neural Ordinary Differential Equations. <i>NeurIPS</i>.</span></li>
@@ -304,7 +296,7 @@ A suitable <strong>conditional matching loss</strong> is</p>
 <li><span id="karras2022elucidating">Karras, T., Aittala, M., Aila, T., &amp; Laine, S. (2022). Elucidating the Exploratory Design Space of Diffusion-Based Generative Models. <i>NeurIPS</i>.</span></li>
 <li><span id="Gat2024DiscreteFlowMatching">Gat, I., Remez, T., Shaul, N., Kreuk, F., T. Q. Chen, R., Synnaeve, G., Adi, Y., &amp; Lipman, Y. (2024). Discrete Flow Matching. <i>NeurIPS</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

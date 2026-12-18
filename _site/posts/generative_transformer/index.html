@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Generative Transformer with Enigmatic Orders</h1>
-            <h4>Image synthesis via transformers</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>03 August 2025</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Transformer">Transformer</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>A naïve way to process images with transformers is to flatten them into 1D token sequences and train an autoregressive model. However, this leads to long sequences — especially for high-resolution images — making it hard to capture spatial correlations and causing high computational cost and slow inference.</p>
+            <p class='subtitle'>Image synthesis via transformers</p>
+            <p class='post-meta'>
+                03 August 2025
+                 · <a href="/blog/#Transformer">Transformer</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>A naïve way to process images with transformers is to flatten them into 1D token sequences and train an autoregressive model. However, this leads to long sequences — especially for high-resolution images — making it hard to capture spatial correlations and causing high computational cost and slow inference.</p>
 
 <p>To learn the spacial correlations more efficiently, MaskGIT <a class="citation" href="#chang2022maskgit">(Chang et al., 2022)</a> leverages the codebook from VQ-VAE <a class="citation" href="#oord2017vqvae">(van den Oord et al., 2017)</a> and adopted a bi-direction transformer decoder with parallel non-autoregressive decoding to speed-up the inference.</p>
 
@@ -132,15 +125,14 @@ muse -->
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="chang2022maskgit">Chang, H., Zhang, H., Jiang, L., Liu, C., &amp; Freeman, W. T. (2022). MaskGIT: Masked Generative Image Transformer. <i>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</i>.</span></li>
 <li><span id="oord2017vqvae">van den Oord, A., Vinyals, O., &amp; Kavukcuoglu, K. (2017). Neural Discrete Representation Learning. <i>Advances in Neural Information Processing Systems (NeurIPS)</i>.</span></li>
 <li><span id="razavi2019vqvae2">Razavi, A., van den Oord, A., &amp; Vinyals, O. (2019). Generating Diverse High-Fidelity Images with VQ-VAE-2. <i>Advances in Neural Information Processing Systems (NeurIPS)</i>.</span></li>
 <li><span id="devlin2019bert">Devlin, J., Chang, M.-W., Lee, K., &amp; Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. <i>NAACL-HLT</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

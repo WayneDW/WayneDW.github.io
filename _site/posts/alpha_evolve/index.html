@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,34 +42,24 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>AlphaEvolve</h1>
-            <h4>TBD</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>06 April 2050</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
+            <p class='subtitle'>TBD</p>
+            <p class='post-meta'>
+                06 April 2050
+                 · <a href="/blog/#Sampling">Sampling</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>TBD</p>
+
+
         </div>
-    </div>
-    <div class='wrap article'>
-        <p>TBD</p>
-
-
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        <div id='bibliography'>
             <ol class="bibliography"></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

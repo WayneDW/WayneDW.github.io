@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Random Fourier Features</h1>
-            <h4>A Monte Carlo sampler for radial basis function kernels and positional embedding</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>10 April 2024</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <h3 id="a-weight-space-view-of-linear-regression">A Weight-space View of Linear Regression</h3>
+            <p class='subtitle'>A Monte Carlo sampler for radial basis function kernels and positional embedding</p>
+            <p class='post-meta'>
+                10 April 2024
+                 · <a href="/blog/#Sampling">Sampling</a>
+            </p>
+        </header>
+        <div class='article'>
+            <h3 id="a-weight-space-view-of-linear-regression">A Weight-space View of Linear Regression</h3>
 
 <p>Bayesian linear regression <a class="citation" href="#GP_ML">(Rasmussen &amp; Williams, 2006)</a> is a linear model with Gaussian noise</p>
 
@@ -183,15 +176,14 @@
 </code></pre></div></div>
 
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="GP_ML">Rasmussen, C. E., &amp; Williams, C. K. I. (2006). Gaussian Processes for Machine Learning. <i>The MIT Press</i>.</span></li>
 <li><span id="random_features">Rahimi, A., &amp; Recht, B. (2007). Random Features for Large-Scale Kernel Machines. <i>NIPS</i>.</span></li>
 <li><span id="attention_need">Vaswani, A., S., N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., &amp; Polosukhin, I. (2017). Attention Is All You Need. <i>NIPS</i>.</span></li>
 <li><span id="num_embed">Gorishniy, Y., Rubachev, I., &amp; Babenko, A. (2022). On Embeddings for Numerical Features in Tabular Deep Learning. <i>NeurIPS</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

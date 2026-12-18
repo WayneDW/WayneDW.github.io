@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Feynman–Kac Formula Without the Mystery</h1>
-            <h4>A popular tool in finance and stochastic optimal control</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>15 March 2025</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a> · <a href="/blog/#Diffusion">Diffusion</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Feynman–Kac formula creates an intrinsic connection between PDE and SDE, making it a popular tool in finance, stochastic optimal control (SOC), and mathematical physics. This blog presents a few applications of the Feynman–Kac formula in different areas.</p>
+            <p class='subtitle'>A popular tool in finance and stochastic optimal control</p>
+            <p class='post-meta'>
+                15 March 2025
+                 · <a href="/blog/#Sampling">Sampling</a> · <a href="/blog/#Diffusion">Diffusion</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>Feynman–Kac formula creates an intrinsic connection between PDE and SDE, making it a popular tool in finance, stochastic optimal control (SOC), and mathematical physics. This blog presents a few applications of the Feynman–Kac formula in different areas.</p>
 
 <p>Assume a stochastic variable $\mathrm{X_t}$ follows a forward SDE (FSDE)</p>
 
@@ -167,9 +160,8 @@
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="Exarchos2018">Exarchos, I., &amp; Theodorou, E. A. (2018). Stochastic optimal control via forward and backward stochastic differential equations and importance sampling. <i>Automatica</i>, <i>87</i>, 159–165.</span></li>
 <li><span id="BM_StochasticCalc">Karatzas, I., &amp; Shreve, S. E. (2019). <i>Brownian Motion and Stochastic Calculus</i>. Springer.</span></li>
 <li><span id="DSB">De Bortoli, V., Thornton, J., Heng, J., &amp; Doucet, A. (2021). Diffusion Schrödinger Bridge with Applications to Score-Based Generative Modeling. <i>NeurIPS</i>.</span></li>
@@ -180,7 +172,7 @@
 <li><span id="heng2020controlled">Heng, J., Bishop, A. N., Deligiannidis, G., &amp; Doucet, A. (2020). Controlled Sequential Monte Carlo. <i>The Annals of Statistics</i>, <i>48</i>(5), 2904–2929.</span></li>
 <li><span id="language_tsmc">Zhao, S., Brekelmans, R., Makhzani, A., &amp; Grosse, R. (2024). Probabilistic Inference in Language Models via Twisted Sequential Monte Carlo. <i>ICML</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

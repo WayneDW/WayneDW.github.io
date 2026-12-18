@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Policy Gradients and Stochastic Control</h1>
-            <h4>Thoughts on diffusion model alignment</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>07 June 2025</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#RL">RL</a> · <a href="/blog/#Diffusion">Diffusion</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <h2 id="stochastic-control">Stochastic Control</h2>
+            <p class='subtitle'>Thoughts on diffusion model alignment</p>
+            <p class='post-meta'>
+                07 June 2025
+                 · <a href="/blog/#RL">RL</a> · <a href="/blog/#Diffusion">Diffusion</a>
+            </p>
+        </header>
+        <div class='article'>
+            <h2 id="stochastic-control">Stochastic Control</h2>
 
 <p>Consider a diffusion process described by</p>
 
@@ -220,9 +213,8 @@
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="tzen2019theoretical">Tzen, B., &amp; Raginsky, M. (2019). Theoretical Guarantees for Sampling and Inference in Generative Models with Latent Diffusions. <i>Proceedings of the 32nd Conference on Learning Theory (COLT)</i>, 3084–3114.</span></li>
 <li><span id="zhang2022path">Zhang, Q., &amp; Chen, Y. (2022). Path Integral Sampler: a stochastic control approach for sampling. <i>Proceedings of the International Conference on Learning Representations (ICLR)</i>.</span></li>
 <li><span id="domingo-enrich2024adjoint">Domingo‑Enrich, C., Drozdzal, M., Karrer, B., &amp; Chen, R. T. Q. (2025). Adjoint Matching: Fine-tuning Flow and Diffusion Generative Models with Memoryless Stochastic Optimal Control. <i>ICLR’25</i>.</span></li>
@@ -230,7 +222,7 @@
 <li><span id="TRPO">Schulman, J., Levine, S., Moritz, P., Jordan, M. I., &amp; Abbeel, P. (2015). Trust Region Policy Optimization. <i>ICML</i>, 1889–1897.</span></li>
 <li><span id="PPO">Schulman, J., Wolski, F., Dhariwal, P., Radford, A., &amp; Klimov, O. (2017). Proximal Policy Optimization Algorithms. <i>ArXiv Preprint ArXiv:1707.06347</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

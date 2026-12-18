@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Lyapunov Function for Poincaré Inequality</h1>
-            <h4>An inequality that unifies ODE, PDE, SDE, functional analysis, and Riemannian geometry.</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>01 June 2021</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Poincaré (spectral gap) inequality <a class="citation" href="#Bakry08">(Bakry et al., 2008)</a> is the first important family of functional inequalities that charaterizes the exponential convergence of a random variable towards the equilibrium.</p>
+            <p class='subtitle'>An inequality that unifies ODE, PDE, SDE, functional analysis, and Riemannian geometry.</p>
+            <p class='post-meta'>
+                01 June 2021
+                 · <a href="/blog/#Sampling">Sampling</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>Poincaré (spectral gap) inequality <a class="citation" href="#Bakry08">(Bakry et al., 2008)</a> is the first important family of functional inequalities that charaterizes the exponential convergence of a random variable towards the equilibrium.</p>
 
 <h2 id="langevin-diffusion">Langevin diffusion</h2>
 
@@ -228,12 +221,11 @@ In other words, the Poincaré inequality has a crude constant $\mathrm{C_p=\frac
 <p>[2] Obtaining a sharper estimate of Poincaré constant may require isoperimetric inequality.</p>
 
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="Bakry08">Bakry, D., F. Barthe, P. C., &amp; Guillin, A. (2008). A Simple Proof of the Poincaré Inequality for A Large Class of Probability Measures. <i>Electron. Comm. Probab.</i>, <i>13</i>, 60–66.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

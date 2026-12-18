@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Understanding Hamiltonian Monte Caro</h1>
-            <h4>An elegant sampler that utilizes Hamiltonian dynamics to propose new states in simulations.</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>01 November 2021</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Hamiltonian Monte Carlo <a class="citation" href="#Nea11">(Neal, 2011)</a> (HMC) is a popular Markov chain Monte Carlo (MCMC) algorithm to simulate from a probability distribution and is believed to be faster than the Metropolis Hasting algorithm <a class="citation" href="#MRRT53">(Metropolis, 1953)</a> and Langevin dynamics. However, the convergence properties are far less understood compared to its empirical successes.</p>
+            <p class='subtitle'>An elegant sampler that utilizes Hamiltonian dynamics to propose new states in simulations.</p>
+            <p class='post-meta'>
+                01 November 2021
+                 · <a href="/blog/#Sampling">Sampling</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>Hamiltonian Monte Carlo <a class="citation" href="#Nea11">(Neal, 2011)</a> (HMC) is a popular Markov chain Monte Carlo (MCMC) algorithm to simulate from a probability distribution and is believed to be faster than the Metropolis Hasting algorithm <a class="citation" href="#MRRT53">(Metropolis, 1953)</a> and Langevin dynamics. However, the convergence properties are far less understood compared to its empirical successes.</p>
 
 <p>In this blog, I will introduce a paper called Optimal Convergence Rate of Hamiltonian Monte Carlo for Strongly Logconcave Distributions <a class="citation" href="#CV19">(Zongchen Chen, 2019)</a>.</p>
 
@@ -255,9 +248,8 @@ Consider two ODEs for HMCs:</p>
 </code></pre></div></div>
 
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="Nea11">Neal, R. M. (2011). MCMC using Hamiltonian dynamics. <i>Handbook of Markov Chain Monte Carlo</i>.</span></li>
 <li><span id="MRRT53">Metropolis, et al. (1953). Equation of State Calculations by Fast Computing Machines. <i>Journal of Chemical Physics</i>.</span></li>
 <li><span id="CV19">Zongchen Chen, S. S. V. (2019). Optimal Convergence Rate of Hamiltonian Monte Carlo for Strongly Logconcave Distributions. <i>Approximation, Randomization, and Combinatorial Optimization. Algorithms and Techniques.</i></span></li>
@@ -265,7 +257,7 @@ Consider two ODEs for HMCs:</p>
 <li><span id="Che20">Fast mixing of Metropolized Hamiltonian Monte Carlo: Benefits of multi-step gradients. (2020). <i>Journal of Machine Learning Research</i>.</span></li>
 <li><span id="HG14">Hoffman, M. D. (2014). The No-U-Turn Sampler: Adaptively Setting Path Lengths in Hamiltonian Monte Carlo. <i>Journal of Machine Learning Research</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

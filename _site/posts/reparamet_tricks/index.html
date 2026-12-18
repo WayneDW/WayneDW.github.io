@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Generalized Reparametrization Tricks</h1>
-            <h4>Backpropagation of continuous and discrete random variables</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>09 August 2025</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Suppose we are interested in the marginal likelihood $\mathrm{p_{\theta}(x)}$. Consider a latent representation via variational autoencoder (VAE) <a class="citation" href="#kingma2013auto">(Kingma &amp; Welling, 2013)</a></p>
+            <p class='subtitle'>Backpropagation of continuous and discrete random variables</p>
+            <p class='post-meta'>
+                09 August 2025
+                 · <a href="/blog/#Sampling">Sampling</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>Suppose we are interested in the marginal likelihood $\mathrm{p_{\theta}(x)}$. Consider a latent representation via variational autoencoder (VAE) <a class="citation" href="#kingma2013auto">(Kingma &amp; Welling, 2013)</a></p>
 
 \[\begin{align}
 \mathrm{\log p_\theta(\mathbf{x})}
@@ -140,16 +133,15 @@
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="kingma2013auto">Kingma, D. P., &amp; Welling, M. (2013). Auto-Encoding Variational Bayes. <i>ArXiv Preprint ArXiv:1312.6114</i>.</span></li>
 <li><span id="song2021scorebased">Song, Y., Sohl-Dickstein, J., P. Kingma, D., Kumar, A., Ermon, S., &amp; Poole, B. (2021). Score-Based Generative Modeling through Stochastic Differential Equations. <i>International Conference on Learning Representations (ICLR)</i>.</span></li>
 <li><span id="gumbel1954extreme">Gumbel, E. J. (1954). <i>Statistical theory of extreme values and some practical applications: a series of lectures</i> (Number 33). US Govt. Print. Office.</span></li>
 <li><span id="jang2017categorical">Jang, E., Gu, S., &amp; Poole, B. (2017). Categorical Reparameterization with Gumbel-Softmax. <i>Proceedings of the 5th International Conference on Learning Representations (ICLR)</i>.</span></li>
 <li><span id="williams1992simple">Williams, R. J. (1992). Simple statistical gradient-following algorithms for connectionist reinforcement learning. <i>Machine Learning</i>, <i>8</i>(3–4), 229–256.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

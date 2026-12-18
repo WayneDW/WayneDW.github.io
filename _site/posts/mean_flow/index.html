@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Mean Flow: A Brief Introduction</h1>
-            <h4>One-step ultra-fast generations for images and videos</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>31 May 2025</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Diffusion">Diffusion</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Diffusion models <a class="citation" href="#song2021scorebased">(Song et al., 2021)</a> and flow matching <a class="citation" href="#LipmanChenBenHamuNKLe22">(Lipman et al., 2023)</a> have become the dominant paradigm for image and video generation. Although iterative refinement eases the optimization challenge, it results in slow sampling. A common acceleration approach is progressive distillation <a class="citation" href="#SalimansH22">(Salimans &amp; Ho, 2022)</a> <a class="citation" href="#LuoH0SZL23">(Luo et al., 2023)</a> <a class="citation" href="#YinG0SDFP24">(Yin et al., 2024)</a>, but it requires a pretrained teacher and offers limited flexibility.</p>
+            <p class='subtitle'>One-step ultra-fast generations for images and videos</p>
+            <p class='post-meta'>
+                31 May 2025
+                 · <a href="/blog/#Diffusion">Diffusion</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>Diffusion models <a class="citation" href="#song2021scorebased">(Song et al., 2021)</a> and flow matching <a class="citation" href="#LipmanChenBenHamuNKLe22">(Lipman et al., 2023)</a> have become the dominant paradigm for image and video generation. Although iterative refinement eases the optimization challenge, it results in slow sampling. A common acceleration approach is progressive distillation <a class="citation" href="#SalimansH22">(Salimans &amp; Ho, 2022)</a> <a class="citation" href="#LuoH0SZL23">(Luo et al., 2023)</a> <a class="citation" href="#YinG0SDFP24">(Yin et al., 2024)</a>, but it requires a pretrained teacher and offers limited flexibility.</p>
 
 <h3 id="consisteny-models">Consisteny Models</h3>
 
@@ -167,9 +160,8 @@
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="song2021scorebased">Song, Y., Sohl-Dickstein, J., P. Kingma, D., Kumar, A., Ermon, S., &amp; Poole, B. (2021). Score-Based Generative Modeling through Stochastic Differential Equations. <i>International Conference on Learning Representations (ICLR)</i>.</span></li>
 <li><span id="LipmanChenBenHamuNKLe22">Lipman, Y., Chen, R. T. Q., Ben-Hamu, H., Nickel, M., &amp; Le, M. (2023). Flow Matching for Generative Modeling. <i>ICLR</i>.</span></li>
 <li><span id="SalimansH22">Salimans, T., &amp; Ho, J. (2022). Progressive Distillation for Fast Sampling of Diffusion Models. <i>ICLR</i>.</span></li>
@@ -180,7 +172,7 @@
 <li><span id="GengD0BKH25">Geng, Z., Deng, M., Bai, X., Kolter, J. Z., &amp; He, K. (2025). Mean Flows for One-step Generative Modeling. <i>NeurIPS</i>.</span></li>
 <li><span id="neural_ode">Chen, R. T. Q., Rubanova, Y., Bettencourt, J., &amp; Duvenaud, D. (2018). Neural Ordinary Differential Equations. <i>NeurIPS</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

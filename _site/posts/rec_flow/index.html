@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Rectified Flow and Beyond</h1>
-            <h4>Does a straighter flow always yield more efficient transport?</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>09 March 2024</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Diffusion">Diffusion</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Diffusion models have demonstrated interesting applications, such as text-to-image generation (stable diffusion, DALLE), text-to-video generation (Sora), and text-to-audio generation. However, diffusion models often require tens or hundreds of steps in generation and is quite slow.</p>
+            <p class='subtitle'>Does a straighter flow always yield more efficient transport?</p>
+            <p class='post-meta'>
+                09 March 2024
+                 · <a href="/blog/#Diffusion">Diffusion</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>Diffusion models have demonstrated interesting applications, such as text-to-image generation (stable diffusion, DALLE), text-to-video generation (Sora), and text-to-audio generation. However, diffusion models often require tens or hundreds of steps in generation and is quite slow.</p>
 
 <h3 id="rectified-flow">Rectified Flow</h3>
 
@@ -139,9 +132,8 @@ where $t\in[0, 1]$, and $\mathrm{Z}_0\sim \mathrm{X}_0$. $\nu_t^{\star}$ is the 
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="rec_flow">Liu, X., Gong, C., &amp; Liu, Q. (2023). Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow. <i>ICLR</i>.</span></li>
 <li><span id="stability_ai_transformer">AI, S. (2024). Scaling Rectified Flow Transformers for High-Resolution Image Synthesis. <i>ArXiv:2403.03206v1</i>.</span></li>
 <li><span id="Optimal_transport">Villani, C. (2008). Optimal Transport: Old and New. <i>Springer</i>.</span></li>
@@ -150,7 +142,7 @@ where $t\in[0, 1]$, and $\mathrm{Z}_0\sim \mathrm{X}_0$. $\nu_t^{\star}$ is the 
 <li><span id="forward_backward_SDE">Chen, T., Liu, G.-H., &amp; Theodorou, E. A. (2022). Likelihood Training of Schrödinger Bridge using Forward-Backward SDEs Theory. <i>ICLR</i>.</span></li>
 <li><span id="multi_consistency_model">Heek, J., Hoogeboom, E., &amp; Salimans, T. (2024). Multistep Consistency Models. <i>ArXiv:2403.06807v1</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

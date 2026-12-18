@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Kalman Filter: The Core Ideas</h1>
-            <h4>A standard template for linear state-space models</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>02 April 2024</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <h3 id="recursive-least-squares">Recursive Least Squares</h3>
+            <p class='subtitle'>A standard template for linear state-space models</p>
+            <p class='post-meta'>
+                02 April 2024
+                 · <a href="/blog/#Sampling">Sampling</a>
+            </p>
+        </header>
+        <div class='article'>
+            <h3 id="recursive-least-squares">Recursive Least Squares</h3>
 
 <p>Consider linear regression</p>
 
@@ -388,15 +381,14 @@ Intuitively, we expect EnKF will converge to KF when $\mathrm{N} \rightarrow \in
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="bayes_filtering">Särkkä, S. (2023). <i>Bayesian Filtering and Smoothing</i>. Cambridge University Press.</span></li>
 <li><span id="e_kf">Katzfuss, M., Stroud, J. R., &amp; Wikle, C. K. (2016). Understanding the Ensemble Kalman Filter. <i>The American Statistician</i>, <i>Vol. 70, No.4</i>, 350–357.</span></li>
 <li><span id="AlJarrahJinHosseiniTaghvaei2024">Al-Jarrah, M., Jin, N., Hosseini, B., &amp; Taghvaei, A. (2024). Nonlinear Filtering with Brenier Optimal Transport Maps. <i>ICML</i>.</span></li>
 <li><span id="EnKF_sample_asymptotics">Gland, F. L., Monbet, V., &amp; Tran, V. (2011). Large Sample Asymptotics for the Ensemble Kalman Filter. <i>The Oxford Handbook of Nonlinear Filtering</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

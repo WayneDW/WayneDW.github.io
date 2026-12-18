@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Test-Time Training</h1>
-            <h4>Letting the model keep learning after deployment</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>10 December 2029</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Learning">Learning</a> · <a href="/blog/#Transformer">Transformer</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>TO DO</p>
+            <p class='subtitle'>Letting the model keep learning after deployment</p>
+            <p class='post-meta'>
+                10 December 2029
+                 · <a href="/blog/#Learning">Learning</a> · <a href="/blog/#Transformer">Transformer</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>TO DO</p>
 
 <!-- TODO: RSI? Swarms? Harness -->
 <!-- 
@@ -224,9 +217,8 @@ TTT is best understood not as a single trick but as a design space: *which data*
 ```
  -->
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="sun2020test">Sun, Y., Wang, X., Liu, Z., Miller, J., Efros, A. A., &amp; Hardt, M. (2020). Test-Time Training with Self-Supervision for Generalization under Distribution Shifts. <i>ICML</i>.</span></li>
 <li><span id="gandelsman2022test">Gandelsman, Y., Sun, Y., Chen, X., &amp; Efros, A. A. (2022). Test-Time Training with Masked Autoencoders. <i>NeurIPS</i>.</span></li>
 <li><span id="wang2021tent">Wang, D., Shelhamer, E., Liu, S., Olshausen, B., &amp; Darrell, T. (2021). Tent: Fully Test-Time Adaptation by Entropy Minimization. <i>ICLR</i>.</span></li>
@@ -244,7 +236,7 @@ TTT is best understood not as a single trick but as a design space: *which data*
 <li><span id="gozeten2025test">Gozeten, H. A., Ildiz, M. E., Zhang, X., Soltanolkotabi, M., Mondelli, M., &amp; Oymak, S. (2025). Test-Time Training Provably Improves Transformers as In-context Learners. <i>ICML</i>.</span></li>
 <li><span id="hubotter2026specialization">Hübotter, J., Wolf, P., Shevchenko, A., Jüni, D., Krause, A., &amp; Kur, G. (2026). Specialization after Generalization: Towards Understanding Test-Time Training in Foundation Models. <i>ICLR</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

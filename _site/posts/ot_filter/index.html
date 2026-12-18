@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>A Transport View of Filtering</h1>
-            <h4>Interpretating Bayes’ law via optimal transport for filtering problems</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>11 November 2024</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>This blog summarizes the works <a class="citation" href="#TaghvaeiHosseini2021">(Taghvaei &amp; Hosseini, 2021)</a> <a class="citation" href="#TaghvaeiHosseini2022">(Taghvaei &amp; Hosseini, 2022)</a> <a class="citation" href="#AlJarrahJinHosseiniTaghvaei2024">(Al-Jarrah et al., 2024)</a> that study an optimal transport perspective of the Bayes’ law for updating the conditional distribution of the state given new observations in filtering problems.</p>
+            <p class='subtitle'>Interpretating Bayes’ law via optimal transport for filtering problems</p>
+            <p class='post-meta'>
+                11 November 2024
+                 · <a href="/blog/#Sampling">Sampling</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>This blog summarizes the works <a class="citation" href="#TaghvaeiHosseini2021">(Taghvaei &amp; Hosseini, 2021)</a> <a class="citation" href="#TaghvaeiHosseini2022">(Taghvaei &amp; Hosseini, 2022)</a> <a class="citation" href="#AlJarrahJinHosseiniTaghvaei2024">(Al-Jarrah et al., 2024)</a> that study an optimal transport perspective of the Bayes’ law for updating the conditional distribution of the state given new observations in filtering problems.</p>
 
 <h3 id="preliminaries-on-optimal-transportation-ot-theory">Preliminaries on Optimal Transportation (OT) Theory</h3>
 
@@ -191,15 +184,14 @@ The solution to the min-max problem can be numerically approximated using stocha
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="TaghvaeiHosseini2021">Taghvaei, A., &amp; Hosseini, B. (2021). An Optimal Transport Formulation of the Ensemble Kalman Filter. <i>IEEE Transactions on Automatic Control</i>, <i>66</i>(7), 3197–3212.</span></li>
 <li><span id="TaghvaeiHosseini2022">Taghvaei, A., &amp; Hosseini, B. (2022). An Optimal Transport Formulation of Bayes’ Law for Nonlinear Filtering Algorithms. <i>Proceedings of the IEEE Conference on Decision and Control (CDC)</i>.</span></li>
 <li><span id="AlJarrahJinHosseiniTaghvaei2024">Al-Jarrah, M., Jin, N., Hosseini, B., &amp; Taghvaei, A. (2024). Nonlinear Filtering with Brenier Optimal Transport Maps. <i>ICML</i>.</span></li>
 <li><span id="PeyreCuturi2019">Peyré, G., &amp; Cuturi, M. (2019). <i>Computational Optimal Transport</i> (Numbers 5-6, pp. 355–607). Foundations and Trends in Machine Learning.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

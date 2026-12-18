@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>The Triangle of Flow, Diffusion, and PDE</h1>
-            <h4>Connections between probability flows, diffusions, and PDEs.</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>01 July 2023</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Diffusion">Diffusion</a> · <a href="/blog/#Sampling">Sampling</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <!-- https://math.meta.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference -->
+            <p class='subtitle'>Connections between probability flows, diffusions, and PDEs.</p>
+            <p class='post-meta'>
+                01 July 2023
+                 · <a href="/blog/#Diffusion">Diffusion</a> · <a href="/blog/#Sampling">Sampling</a>
+            </p>
+        </header>
+        <div class='article'>
+            <!-- https://math.meta.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference -->
 
 <h3 id="diffusion-process">Diffusion Process</h3>
 
@@ -205,9 +198,8 @@
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="oksendal2003stochastic">Øksendal, B. (2003). <i>Stochastic Differential Equations: An Introduction with Applications</i>. Springer.</span></li>
 <li><span id="provably_schrodinger_bridge">Chen, Y., Deng, W., Fang, S., Li, F., Yang, N., Zhang, Y., Rasul, K., Zhe, S., Schneider, A., &amp; Nevmyvaka, Y. (2023). Provably Convergent  Schrödinger Bridge with Applications to Probabilistic Time Series Imputation. <i>ICML</i>.</span></li>
 <li><span id="OT_applied_math">Santambrogio, F. (2015). <i>Optimal Transport for Applied Mathematicians: 
@@ -220,7 +212,7 @@
 Smoothing Splines. <i>Communications in Statistics-Simulation and Computation</i>, <i>18</i>(3), 1059–1076.</span></li>
 <li><span id="JKO98">Richard Jordan, F. O., David Kinderlehrer. (1998). The Variational Formulation of the Fokker-Planck Equation. <i>SIAM Journal on Mathematical Analysis</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

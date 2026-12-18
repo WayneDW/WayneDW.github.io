@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Finetuning with Sampling</h1>
-            <h4>MCMC avoids catastrophic forgetting in SFT</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>31 October 2026</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Supervised Fine-Tuning (SFT) equips LLMs with new knowledge and reasoning capabilities. However, off-policy expert demonstrations may have low likelihood under the base model, requiring substantial distributional shifts that can cause catastrophic forgetting. While techniques, such as experience replay, LoRA, and regularization help mitigate this issue, principled solutions remain elusive.</p>
+            <p class='subtitle'>MCMC avoids catastrophic forgetting in SFT</p>
+            <p class='post-meta'>
+                31 October 2026
+                 · <a href="/blog/#Sampling">Sampling</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>Supervised Fine-Tuning (SFT) equips LLMs with new knowledge and reasoning capabilities. However, off-policy expert demonstrations may have low likelihood under the base model, requiring substantial distributional shifts that can cause catastrophic forgetting. While techniques, such as experience replay, LoRA, and regularization help mitigate this issue, principled solutions remain elusive.</p>
 
 <h3 id="from-off-policy-demonstrations-to-on-policy-data-via-mcmc-karan-et-al-2026">From Off-Policy Demonstrations to On-Policy Data via MCMC <a class="citation" href="#karan2026finetuning">(Karan et al., 2026)</a></h3>
 
@@ -204,12 +197,11 @@ and otherwise keep \(\mathrm{x}\); then repeat.</li>
 </code></pre></div></div>
 
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="karan2026finetuning">Karan, A., Chen, S., &amp; Du, Y. (2026). Finetuning with Sampling: SFT Learns Better Than You Think. <i>Advances in Neural Information Processing Systems (NeurIPS)</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Inside the Transformers</h1>
-            <h4>Understanding the model architecture behind LLMs</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>01 September 2025</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Transformer">Transformer</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Transformers are the building blocks of modern large language and visions models and have transformed the way we work and create. At their core is the <em>attention mechanism</em> <a class="citation" href="#attention_need">(Vaswani et al., 2017)</a>, which captures complex temporal patterns and enables reasoning across sequences.</p>
+            <p class='subtitle'>Understanding the model architecture behind LLMs</p>
+            <p class='post-meta'>
+                01 September 2025
+                 · <a href="/blog/#Transformer">Transformer</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>Transformers are the building blocks of modern large language and visions models and have transformed the way we work and create. At their core is the <em>attention mechanism</em> <a class="citation" href="#attention_need">(Vaswani et al., 2017)</a>, which captures complex temporal patterns and enables reasoning across sequences.</p>
 
 <h2 id="softmax-attention">Softmax Attention</h2>
 
@@ -410,9 +403,8 @@
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="attention_need">Vaswani, A., S., N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., &amp; Polosukhin, I. (2017). Attention Is All You Need. <i>NIPS</i>.</span></li>
 <li><span id="devlin2019bert">Devlin, J., Chang, M.-W., Lee, K., &amp; Toutanova, K. (2019). BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding. <i>NAACL-HLT</i>.</span></li>
 <li><span id="pmlr-v119-bhojanapalli20a">Bhojanapalli, S., Yun, C., Rawat, A. S., Reddi, S., &amp; Kumar, S. (2020). Low-Rank Bottleneck in Multi-head Attention Models. <i>ICML</i>.</span></li>
@@ -443,7 +435,7 @@
 <li><span id="brown2020language_arxiv">Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., Neelakantan, A., Shyam, P., Sastry, G., Askell, A., Agarwal, S., Herbert-Voss, A., Krueger, G., Henighan, T., Child, R., Ramesh, A., Ziegler, D. M., Wu, J., Winter, C., … Amodei, D. (2020). Language Models are Few-Shot Learners. <i>ArXiv Preprint ArXiv:2005.14165</i>.</span></li>
 <li><span id="kaplan2020scaling">Kaplan, J., McCandlish, S., Henighan, T., Brown, T. B., Chess, B., Child, R., Gray, S., Radford, A., Wu, J., &amp; Amodei, D. (2020). Scaling Laws for Neural Language Models. <i>ArXiv Preprint ArXiv:2001.08361</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

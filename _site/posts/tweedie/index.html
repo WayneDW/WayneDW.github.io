@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Why Tweedie Formula Matters</h1>
-            <h4>A simple empirical Bayesian posterior estimate</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>05 January 2025</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a> · <a href="/blog/#Diffusion">Diffusion</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Tweedie’s formula <a class="citation" href="#Tweedie">(Efron, 2011)</a> is a key method in empirical Bayes to obtain the posterior estimate based on observed data. Assume we have a data $\mathrm{X_0}$ and a noisy measurement $\mathrm{X_1}$ which follow</p>
+            <p class='subtitle'>A simple empirical Bayesian posterior estimate</p>
+            <p class='post-meta'>
+                05 January 2025
+                 · <a href="/blog/#Sampling">Sampling</a> · <a href="/blog/#Diffusion">Diffusion</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>Tweedie’s formula <a class="citation" href="#Tweedie">(Efron, 2011)</a> is a key method in empirical Bayes to obtain the posterior estimate based on observed data. Assume we have a data $\mathrm{X_0}$ and a noisy measurement $\mathrm{X_1}$ which follow</p>
 
 \[\begin{align}
     \mathrm{X_1 = \alpha X_0 + \sigma Z},\label{transform}
@@ -163,9 +156,8 @@
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="Tweedie">Efron, B. (2011). Tweedie’s Formula and Selection Bias. <i>Journal of the American Statistical Association</i>, <i>106 (496)</i>, 1602–1614.</span></li>
 <li><span id="chung2023diffusion">Chung, H., Kim, J., McCann, M. T., Klasky, M. L., &amp; Ye, J. C. (2023). Diffusion Posterior Sampling for General Noisy Inverse Problems. <i>ICLR</i>.</span></li>
 <li><span id="score_sde">Song, Y., Sohl-Dickstein, J., Kingma, D. P., Kumar, A., Ermon, S., &amp; Poole, B. (2021). Score-Based Generative Modeling through Stochastic Differential Equations
@@ -174,7 +166,7 @@
 <li><span id="anderson1982reverse">Anderson, B. D. O. (1982). Reverse-time diffusion equation models. <i>Stochastic Processes and Their Applications</i>, <i>12</i>(3), 313–326.</span></li>
 <li><span id="meng2021estimating">Meng, C., Song, Y., Li, W., &amp; Ermon, S. (2021). Estimating High Order Gradients of the Data Distribution by Denoising. <i>Advances in Neural Information Processing Systems (NeurIPS)</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

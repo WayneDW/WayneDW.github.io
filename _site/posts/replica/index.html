@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Replica Exchange and Variance Reduction</h1>
-            <h4>Running multiple MCMCs at different temperatures to explore the solution thoroughly.</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>01 May 2021</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Variance-reduced sampling algorithms <a class="citation" href="#Dubey16">(Dubey et al., 2016)</a> <a class="citation" href="#Xu18">(Xu et al., 2018)</a> are not widely adopted in practice. Alternatively, we focus on the energy variance reduction to exploit exponential accelerations but no longer consider the gradient variance reduction.</p>
+            <p class='subtitle'>Running multiple MCMCs at different temperatures to explore the solution thoroughly.</p>
+            <p class='post-meta'>
+                01 May 2021
+                 · <a href="/blog/#Sampling">Sampling</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>Variance-reduced sampling algorithms <a class="citation" href="#Dubey16">(Dubey et al., 2016)</a> <a class="citation" href="#Xu18">(Xu et al., 2018)</a> are not widely adopted in practice. Alternatively, we focus on the energy variance reduction to exploit exponential accelerations but no longer consider the gradient variance reduction.</p>
 
 <p>To this end, we consider a standard sampling algorithm, the stochastic gradient Langevin dynamics (SGLD), which is a mini-batch numerical discretization of a stochastic differential equation (SDE) as follows:</p>
 
@@ -104,9 +97,8 @@ is still the unbiased estimator for $\mathrm{\sum_{i=1}^N L(x_i| \beta^{(h)})}$.
   <img src="/images/VR-reSGLD/reSGLD_vs_VR_reSGLD.gif" width="340" alt="Made with Angular" title="reSGLD vs VR-reSGLD" />
 </p>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="Dubey16">Dubey, A., Reddi, S. J., Póczos, B., Smola, A. J., Xing, E. P., &amp; Williamson, S. A. (2016). Variance Reduction in Stochastic Gradient Langevin Dynamics. <i>NeurIPS</i>.</span></li>
 <li><span id="Xu18">Xu, P., Chen, J., Zou, D., &amp; Gu, Q. (2018). Global Convergence of Langevin Dynamics Based Algorithms for Nonconvex Optimization. <i>NeurIPS</i>.</span></li>
 <li><span id="yin_zhu_10">Yin, G., &amp; Zhu, C. (2010). <i>Hybrid Switching Diffusions: Properties and Applications</i>. Springer.</span></li>
@@ -114,7 +106,7 @@ is still the unbiased estimator for $\mathrm{\sum_{i=1}^N L(x_i| \beta^{(h)})}$.
 <li><span id="deng2020">Deng, W., Feng, Q., Gao, L., Liang, F., &amp; Lin, G. (2020). Non-Convex Learning via Replica Exchange Stochastic Gradient MCMC. <i>ICML</i>.</span></li>
 <li><span id="deng_VR">Deng, W., Feng, Q., Karagiannis, G., Lin, G., &amp; Liang, F. (2021). Accelerating Convergence of Replica Exchange Stochastic Gradient MCMC via Variance Reduction. <i>ICLR</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

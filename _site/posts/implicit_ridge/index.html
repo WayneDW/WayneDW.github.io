@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Implicit Ridge Regularization</h1>
-            <h4>The optimal penalty can be zero or negative for real-world high dimensional data.</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>07 March 2024</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Transformer">Transformer</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <h3 id="ridge-regression-with-ngg-d-bias-variance-trade-off">Ridge Regression with $n\gg d$: Bias-variance trade-off</h3>
+            <p class='subtitle'>The optimal penalty can be zero or negative for real-world high dimensional data.</p>
+            <p class='post-meta'>
+                07 March 2024
+                 · <a href="/blog/#Transformer">Transformer</a>
+            </p>
+        </header>
+        <div class='article'>
+            <h3 id="ridge-regression-with-ngg-d-bias-variance-trade-off">Ridge Regression with $n\gg d$: Bias-variance trade-off</h3>
 
 <p>We study the ordinary linear regression</p>
 
@@ -172,13 +165,12 @@
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="implicit_ridge">Kobak, D., Lomond, J., &amp; Sanchez, B. (2020). Optimal Ridge Penalty for Real-world High-dimensional Data can be Zero or Negative due to the Implicit Ridge Regularization. <i>Journal of Machine Learning Research</i>.</span></li>
 <li><span id="fit_without_fear">Belkin, M. (2021). Fit Without Fear: Remarkable Mathematical Phenomena of Deep Learning through the Prism of Interpolation. <i>Acta Numerica</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

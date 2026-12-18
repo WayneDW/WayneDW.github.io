@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Girsanov and MLE</h1>
-            <h4>An application of Girsanov theorem in parameter estimation.</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>20 March 2023</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Diffusion">Diffusion</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <h3 id="maximum-likelihood-estimation">Maximum likelihood estimation</h3>
+            <p class='subtitle'>An application of Girsanov theorem in parameter estimation.</p>
+            <p class='post-meta'>
+                20 March 2023
+                 · <a href="/blog/#Diffusion">Diffusion</a>
+            </p>
+        </header>
+        <div class='article'>
+            <h3 id="maximum-likelihood-estimation">Maximum likelihood estimation</h3>
 
 <p>Given $N$ independent observations, the likelihood function given $\mathrm{\theta=(\mu, \sigma)}$ follows that</p>
 
@@ -114,13 +107,12 @@
 <p>Hint: 1) write the likelihood; 2) take the gradient.</p>
 
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="logconcave_sampling">Chewi, S. (2024). <i>Log-Concave Sampling</i>.</span></li>
 <li><span id="Grigorios_14">Pavliotis, G. A. (2014). Stochastic Processes and Applications: Diffusion Processes, the Fokker-Planck and Langevin Equations. <i>Texts in Applied Mathematics</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

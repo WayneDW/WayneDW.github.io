@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Sequence GAN Explained</h1>
-            <h4>Adversarial generations of discrete sequences</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>30 November 2025</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a> · <a href="/blog/#RL">RL</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Generative Adversarial Networks (GANs) <a class="citation" href="#goodfellow2014generative">(Goodfellow et al., 2014)</a> were once among the best generative models for image data. Their adversarial training enables the generator (\(\mathbf{G_{\theta}}\)) to produce high-fidelity samples that even a strong discriminator (\(\mathbf{D_{\phi}}\)) cannot distinguish. \(\mathbf{D_{\phi}}\) and \(\mathbf{G_{\theta}}\) play the minimax game:</p>
+            <p class='subtitle'>Adversarial generations of discrete sequences</p>
+            <p class='post-meta'>
+                30 November 2025
+                 · <a href="/blog/#Sampling">Sampling</a> · <a href="/blog/#RL">RL</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>Generative Adversarial Networks (GANs) <a class="citation" href="#goodfellow2014generative">(Goodfellow et al., 2014)</a> were once among the best generative models for image data. Their adversarial training enables the generator (\(\mathbf{G_{\theta}}\)) to produce high-fidelity samples that even a strong discriminator (\(\mathbf{D_{\phi}}\)) cannot distinguish. \(\mathbf{D_{\phi}}\) and \(\mathbf{G_{\theta}}\) play the minimax game:</p>
 
 \[\begin{align}
 &amp; \mathrm{\min_{G_{\theta}} \max_{D_{\phi}} \mathbb{E}_{x \sim p_{\text{data}}(x)} [\log D_{\phi}(x)]
@@ -153,9 +146,8 @@ https://arxiv.org/pdf/2311.18828 -->
 </code></pre></div></div>
 
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="goodfellow2014generative">Goodfellow, I. J., Pouget-Abadie, J., Mirza, M., Xu, B., Warde-Farley, D., Ozair, S., Courville, A., &amp; Bengio, Y. (2014). Generative Adversarial Networks. <i>Advances in Neural Information Processing Systems</i>, <i>27</i>.</span></li>
 <li><span id="yu2017seqgan">Yu, L., Zhang, W., Wang, J., &amp; Yu, Y. (2017). SeqGAN: Sequence Generative Adversarial Nets with Policy Gradient. <i>AAAI Conference on Artificial Intelligence (AAAI)</i>.</span></li>
 <li><span id="williams1992simple">Williams, R. J. (1992). Simple statistical gradient-following algorithms for connectionist reinforcement learning. <i>Machine Learning</i>, <i>8</i>(3–4), 229–256.</span></li>
@@ -165,7 +157,7 @@ https://arxiv.org/pdf/2311.18828 -->
 <li><span id="Cheng24_APO">Cheng, P., Yang, Y., Li, J., Dai, Y., Hu, T., Cao, P., Du, N., &amp; Li, X. (2024). Adversarial Preference Optimization: Enhancing Your Alignment via RM-LLM Game. <i>Findings of the Association for Computational Linguistics: ACL 2024</i>.</span></li>
 <li><span id="ho2016generative">Ho, J., &amp; Ermon, S. (2016). Generative Adversarial Imitation Learning. <i>Advances in Neural Information Processing Systems (NeurIPS)</i>, 4565–4573.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

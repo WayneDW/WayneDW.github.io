@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Coupling by Reflection (II)</h1>
-            <h4>A general coupling technique for characterizing a broad range of diffusions.</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>20 May 2023</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <h3 id="limitations-of-synchronous-coupling">Limitations of Synchronous Coupling</h3>
+            <p class='subtitle'>A general coupling technique for characterizing a broad range of diffusions.</p>
+            <p class='post-meta'>
+                20 May 2023
+                 · <a href="/blog/#Sampling">Sampling</a>
+            </p>
+        </header>
+        <div class='article'>
+            <h3 id="limitations-of-synchronous-coupling">Limitations of Synchronous Coupling</h3>
 
 <p>Given a $\kappa$-strongly convex drift $U$, we can apply the synchronous coupling for the diffusion process</p>
 
@@ -160,15 +153,14 @@
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="mufa_chen">Chen, M., &amp; Li, S. (1989). Coupling Methods for Multidimensional Diffusion Processes. <i>Annals of Probability</i>.</span></li>
 <li><span id="reflection_coupling">Eberle, A. (2011). Reflection Coupling and Wasserstein Contractivity without Convexity. <i>Comptes Rendus Mathematique</i>.</span></li>
 <li><span id="reflection_coupling_2">Eberle, A. (2016). Reflection couplings and contraction rates for diffusions. <i>Prob. Theo. Related. Fields</i>.</span></li>
 <li><span id="coupling_hmc">N. Bou-Rabee, A. E., &amp; Zimmer, R. (2020). Coupling and convergence for Hamiltonian Monte Carlo. <i>Annals of Applied Probability</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

@@ -9,26 +9,10 @@
     <meta name='author' content='Wei Deng'>
 
     <link href='/css/blog.css' rel='stylesheet'/>
-    <link href='/css/trac.css' rel='stylesheet'/>
-    <link href='/css/markdown.css' rel='stylesheet'/>
-
-    
-<script>
-  MathJax = {
-    tex: {
-      inlineMath: [['$', '$'], ['\\(', '\\)']],
-      displayMath: [ ['$$', '$$'], ["\\[","\\]"]],
-      tags: 'ams',
-      displayAlign: "center"
-    }
-  };
-  </script>
-  <script id="MathJax-script" async
-    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
-  </script>
-
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/pages.css' rel='stylesheet'/>
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,22 +24,13 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='home page'>
+        <header class='hero'>
             <h1>News</h1>
-            <h4></h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Oct, 2026. Invited Area Chair for <a href="https://icml.cc/">ICML 2027</a>.</p>
+            
+        </header>
+        <div class='page-body'>
+            <p>Oct, 2026. Invited Area Chair for <a href="https://icml.cc/">ICML 2027</a>.</p>
 
 <p>Sep, 2026. 🔥 <a href="https://arxiv.org/pdf/2609.38104">PPT</a> — 9B model ≈ GPT5/ Opus 4.5, no post-train, free on local desktop</p>
 
@@ -111,12 +86,8 @@
 <p>Oct, 2020. Invited Talk at <a href="https://sites.brown.edu/crunch-group/seminars/machine-learning-x-seminars/machine-learning-x-seminars-2020-2/">ML + X Seminar</a> at Brown University</p>
 
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
-            <ol class="bibliography"></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

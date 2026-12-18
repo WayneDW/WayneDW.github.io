@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Dynamic Importance Sampling and Beyond</h1>
-            <h4>Negative learning rates help escape local traps.</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>05 November 2020</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Point estimation tends to over-predict out-of-distribution samples <a class="citation" href="#Balaji17">(Lakshminarayanan et al., 2017)</a> and leads to unreliable predictions. Given a cat-dog classifier, can we predict flamingo as the <strong>unknown</strong> class?</p>
+            <p class='subtitle'>Negative learning rates help escape local traps.</p>
+            <p class='post-meta'>
+                05 November 2020
+                 · <a href="/blog/#Sampling">Sampling</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>Point estimation tends to over-predict out-of-distribution samples <a class="citation" href="#Balaji17">(Lakshminarayanan et al., 2017)</a> and leads to unreliable predictions. Given a cat-dog classifier, can we predict flamingo as the <strong>unknown</strong> class?</p>
 
 <p align="center">
     <img src="/images/cat_dog.png" width="400" />
@@ -175,9 +168,8 @@
 <p>For Chinese readers, you may also find this blog interesting <a href="https://zhuanlan.zhihu.com/p/267633636">知乎</a>.</p>
 
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="Balaji17">Lakshminarayanan, B., Pritzel, A., &amp; Blundell, C. (2017). Simple and Scalable Predictive Uncertainty Estimation using Deep Ensemble. <i>NeurIPS</i>.</span></li>
 <li><span id="YARIN_GAL_blog">Gal, Y. What My Deep Model Doesn’t Know... <i>Blog</i>.</span></li>
 <li><span id="Welling11">Welling, M., &amp; Teh, Y. W. (2011). Bayesian Learning via Stochastic Gradient Langevin Dynamics. <i>ICML</i>.</span></li>
@@ -185,7 +177,7 @@
 <li><span id="ruqi2020">Zhang, R., Li, C., Zhang, J., Chen, C., &amp; Wilson, A. G. (2020). Cyclical Stochastic Gradient MCMC for Bayesian Deep Learning. <i>ICLR</i>.</span></li>
 <li><span id="deng2020">Deng, W., Feng, Q., Gao, L., Liang, F., &amp; Lin, G. (2020). Non-Convex Learning via Replica Exchange Stochastic Gradient MCMC. <i>ICML</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

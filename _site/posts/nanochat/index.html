@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Notes on Training NanoChat</h1>
-            <h4>A practical walkthrough for building a tiny ChatGPT</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>15 November 2025</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Transformer">Transformer</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>ChatGPT is now part of everyday life, and Karpathy’s NanoGPT <a class="citation" href="#nanochat">(Karpathy, Oct 2025)</a> offers a minimal codebase for learning how a small GPT is trained. After studying NanoChat, I gathered the key techniques that helped me. These brief notes are for myself and anyone seeking a simple starting point to build a tiny ChatGPT.</p>
+            <p class='subtitle'>A practical walkthrough for building a tiny ChatGPT</p>
+            <p class='post-meta'>
+                15 November 2025
+                 · <a href="/blog/#Transformer">Transformer</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>ChatGPT is now part of everyday life, and Karpathy’s NanoGPT <a class="citation" href="#nanochat">(Karpathy, Oct 2025)</a> offers a minimal codebase for learning how a small GPT is trained. After studying NanoChat, I gathered the key techniques that helped me. These brief notes are for myself and anyone seeking a simple starting point to build a tiny ChatGPT.</p>
 
 <h2 id="nanogpt-model-engine-dataloader-tokenizer">nanogpt: Model, Engine, Dataloader, Tokenizer</h2>
 
@@ -1137,13 +1130,12 @@ $\mathrm{s_t}$ is its preceding prefix, and $\mathrm{A_t}$ denotes the <strong>t
 </code></pre></div></div>
 
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="nanochat">Karpathy, A. (Oct 2025Oct 2025). nanochat. <i>Https://Github.com/Karpathy/Nanochat</i>.</span></li>
 <li><span id="deepmind2023_compute_optimal_llm">Team, D. M. (2023). Training Compute-Optimal Large Language Models. <i>Advances in Neural Information Processing Systems (NeurIPS)</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

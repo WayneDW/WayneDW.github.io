@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Attention = Optimal Transport? Yes.</h1>
-            <h4>The backward pass is policy gradient</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>26 October 2025</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Transformer">Transformer</a> · <a href="/blog/#RL">RL</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>The attention module <a class="citation" href="#attention_need">(Vaswani et al., 2017)</a> is the computational engine behind modern LLMs, while <em>entropic optimal transport</em> (EOT) studies the efficient way to map one probability distribution to another.  At first glance, the two areas seem unrelated—but inspired by Elon’s work <a class="citation" href="#EOT_attention">(Litman, 2025)</a>, it is quite mind-blowing to discover that these two mechanisms are, in fact, mathematically equivalent.</p>
+            <p class='subtitle'>The backward pass is policy gradient</p>
+            <p class='post-meta'>
+                26 October 2025
+                 · <a href="/blog/#Transformer">Transformer</a> · <a href="/blog/#RL">RL</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>The attention module <a class="citation" href="#attention_need">(Vaswani et al., 2017)</a> is the computational engine behind modern LLMs, while <em>entropic optimal transport</em> (EOT) studies the efficient way to map one probability distribution to another.  At first glance, the two areas seem unrelated—but inspired by Elon’s work <a class="citation" href="#EOT_attention">(Litman, 2025)</a>, it is quite mind-blowing to discover that these two mechanisms are, in fact, mathematically equivalent.</p>
 
 <h2 id="forward-attention-pass-is-optimal-transport">Forward Attention Pass is Optimal Transport</h2>
 
@@ -160,14 +153,13 @@ a_i = \frac{1}{\sum_j \exp(-C_{ij}/\sqrt{d})}.}\]
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="attention_need">Vaswani, A., S., N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., &amp; Polosukhin, I. (2017). Attention Is All You Need. <i>NIPS</i>.</span></li>
 <li><span id="EOT_attention">Litman, E. (2025). Scaled-Dot-Product Attention as One-Sided Entropic Optimal Transport. <i>ArXiv:2508.08369v1</i>.</span></li>
 <li><span id="press2022train">Press, O., Smith, N. A., &amp; Lewis, M. (2022). Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation. <i>ICLR</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

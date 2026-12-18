@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Transformer Filter</h1>
-            <h4>Can a Transformer represent a Kalman filter?</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>15 April 2024</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Transformer">Transformer</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Transformers have achieved unprecedented successes in large language models. Transformers utilize non-recurrent structures and have achieved great efficiency in modeling long sequences. However, it is still not clear if transformers can model state-space models or Kalman filters with arbitrary accuracy.</p>
+            <p class='subtitle'>Can a Transformer represent a Kalman filter?</p>
+            <p class='post-meta'>
+                15 April 2024
+                 · <a href="/blog/#Transformer">Transformer</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>Transformers have achieved unprecedented successes in large language models. Transformers utilize non-recurrent structures and have achieved great efficiency in modeling long sequences. However, it is still not clear if transformers can model state-space models or Kalman filters with arbitrary accuracy.</p>
 
 <p>We follow <a class="citation" href="#Transformer_filter">(Goel &amp; Bartlett, 2023)</a> and study the basic properties of transformers in approximating the linear state-space models and Kalman filters. We show</p>
 
@@ -208,13 +201,12 @@
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="Transformer_filter">Goel, G., &amp; Bartlett, P. (2023). Can a Transformer Represent a Kalman Filter? <i>ArXiv: 2312.06937</i>.</span></li>
 <li><span id="bayes_filtering">Särkkä, S. (2023). <i>Bayesian Filtering and Smoothing</i>. Cambridge University Press.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

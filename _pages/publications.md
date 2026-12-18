@@ -1,5 +1,5 @@
 ---
-# layout: archive
+layout: page
 permalink: /publications/
 title: "Selected Publications"
 author_profile: true

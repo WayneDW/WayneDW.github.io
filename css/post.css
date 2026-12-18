@@ -1,0 +1,108 @@
+.post-page {
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.post-hero {
+  padding: 48px 0 28px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+.post-hero h1 {
+  font-size: clamp(30px, 4vw, 42px);
+  letter-spacing: -0.8px;
+  line-height: 1.2;
+  margin-bottom: 14px;
+}
+.post-hero .subtitle {
+  font-size: 18px;
+  max-width: 640px;
+}
+.post-hero .post-meta {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #9aa5b1;
+  margin: 16px 0 0;
+}
+.post-hero .post-meta a {
+  color: #66717e;
+  text-decoration: none;
+}
+.post-hero .post-meta a:hover {
+  color: #1a4b8b;
+  text-decoration: underline;
+}
+
+.post-page .article {
+  font-size: 16px;
+  line-height: 1.75;
+  color: #1f2933;
+  margin-top: 36px;
+}
+.post-page .article a {
+  color: #1a4b8b;
+  text-decoration: none;
+}
+.post-page .article a:hover {
+  text-decoration: underline;
+}
+.post-page .article h2,
+.post-page .article h3,
+.post-page .article h4 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 600;
+  color: #1f2933;
+  line-height: 1.35;
+}
+.post-page .article h3 {
+  font-size: 23px;
+  margin: 44px 0 14px;
+}
+.post-page .article h4 {
+  font-size: 19px;
+  margin: 32px 0 10px;
+}
+.post-page .article img {
+  max-width: 100%;
+  height: auto;
+}
+.post-page .article figcaption {
+  font-size: 14px;
+  color: #66717e;
+}
+.post-page .article code {
+  background: rgba(0, 0, 0, 0.04);
+  border-radius: 3px;
+  padding: 1px 4px;
+}
+.post-page .article pre code {
+  background: none;
+  padding: 0;
+}
+.post-page .article table {
+  margin: 0 auto;
+}
+
+.post-page #bibliography {
+  margin-top: 40px;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+.post-page #bibliography ol.bibliography {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #66717e;
+}
+.post-page #bibliography a {
+  color: #1a4b8b;
+}
+
+@media screen and (max-width: 700px) {
+  .post-page {
+    padding: 0 16px;
+  }
+  .post-hero {
+    padding: 32px 0 22px;
+  }
+}

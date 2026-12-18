@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,37 +42,27 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Multilevel Monte Carlo</h1>
-            <h4>A variance-minimized proposal with lookahead strategies</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>01 June 2050</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#State%20Space%20Model">State Space Model</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>“the action of re-weighting Markov kernels using nonnegative eigenfunctions is generically referred to as “twisting.””</p>
+            <p class='subtitle'>A variance-minimized proposal with lookahead strategies</p>
+            <p class='post-meta'>
+                01 June 2050
+                 · <a href="/blog/#State%20Space%20Model">State Space Model</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>“the action of re-weighting Markov kernels using nonnegative eigenfunctions is generically referred to as “twisting.””</p>
 
 \[E[\widetilde Z]=p(y_{0:k})\]
 
 <p>Z looks like some normalization constant (NC), why NC is also ….</p>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

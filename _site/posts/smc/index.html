@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,26 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Sequential Monte Carlo: A Quick Guide</h1>
-            <h4>A general framework for modeling nonlinear state-space models</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>08 February 2025</p>
-                </div>
-                
-                <div class='byline tags'>
-                    <p><a href="/blog/#Sampling">Sampling</a></p>
-                </div>
-                
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>Sequential Monte Carlo (SMC) is a general extension of particle filtering, which provides a flexible sampling framework for computing the posterior distribution of nonlinear state-space models.</p>
+            <p class='subtitle'>A general framework for modeling nonlinear state-space models</p>
+            <p class='post-meta'>
+                08 February 2025
+                 · <a href="/blog/#Sampling">Sampling</a>
+            </p>
+        </header>
+        <div class='article'>
+            <p>Sequential Monte Carlo (SMC) is a general extension of particle filtering, which provides a flexible sampling framework for computing the posterior distribution of nonlinear state-space models.</p>
 
 <!-- The target distribution given latent variables $$\mathrm{x_{1:t}=(x_1, \cdots, x_t)}$$ follows
 
@@ -327,9 +320,8 @@ The propose is optimized in a global sense. -->
 <span class="p">}</span>
 </code></pre></div></div>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="Andrieu2004Particle">Andrieu, C., Doucet, A., Singh, S. S., &amp; Tadić, V. B. (2004). Particle Methods for Change Detection, System Identification, and Control. <i>Proceedings of the IEEE</i>, <i>92</i>(3), 423–438.</span></li>
 <li><span id="bayes_filtering">Särkkä, S. (2023). <i>Bayesian Filtering and Smoothing</i>. Cambridge University Press.</span></li>
 <li><span id="bootstrap_SMC_lecture">Alenlöv, J. (2019-08-26). Sequential Monte Carlo methods. <i>Lecture 4</i>.</span></li>
@@ -340,7 +332,7 @@ The propose is optimized in a global sense. -->
 <li><span id="elements_smc">Naesseth, C. A., Lindsten, F., &amp; Schön, T. B. (2019). <i>Elements of Sequential Monte Carlo</i>. Foundations and Trends® in Machine Learning.</span></li>
 <li><span id="pmlr-v84-naesseth18a">Naesseth, C. A., Linderman, S. W., Ranganath, R., &amp; Blei, D. M. (2018). Variational Sequential Monte Carlo. <i>AISTATS</i>.</span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

@@ -11,6 +11,8 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     
 <script>
@@ -28,7 +30,7 @@
   </script>
 
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     <div class='nav'>
     <ul class='wrap'>
@@ -40,22 +42,17 @@
     </ul>
 </div>
 
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>Blogging for Self-Reflection and Sharing</h1>
-            <h4>Engaging in blog writing enriches my thinking and fosters the exchange of knowledge.</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>23 May 2050</p>
-                </div>
+            <p class='subtitle'>Engaging in blog writing enriches my thinking and fosters the exchange of knowledge.</p>
+            <p class='post-meta'>
+                23 May 2050
                 
-            </div>
-            <div class='clear'></div>
-        </div>
-    </div>
-    <div class='wrap article'>
-        <p>During the early stages of my Ph.D. career, I found myself overwhelmed as I delved into the intricate and enigmatic connections found within stochastic differential equations, partial differential equations, dynamical systems, functional analysis, and geometry. I was on the verge of giving up until I came across a series of enlightening slides and blogs that brought clarity to my thoughts.</p>
+            </p>
+        </header>
+        <div class='article'>
+            <p>During the early stages of my Ph.D. career, I found myself overwhelmed as I delved into the intricate and enigmatic connections found within stochastic differential equations, partial differential equations, dynamical systems, functional analysis, and geometry. I was on the verge of giving up until I came across a series of enlightening slides and blogs that brought clarity to my thoughts.</p>
 
 <!-- After graduation, I decided to maintain a blog to record my thoughts. I believe writing blogs has a few clear advantages. -->
 
@@ -87,12 +84,11 @@ I am not generating new knowledge, but rather devoted to disseminating the seldo
 
 <p>Thank you, Nan Jiang, Gregory Gundersen, and ChatGPT, for your assistance and suggestions in building this cool website.</p>
 
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        </div>
+        <div id='bibliography'>
             <ol class="bibliography"><li><span id="slowed_science">Chu, J. S. G., &amp; Evans, J. A. (2021). Slowed Canonical Progress in Large Fields of Science. <i>Proc. Natl. Acad. Sci.</i></span></li></ol>
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>

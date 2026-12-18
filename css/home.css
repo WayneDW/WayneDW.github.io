@@ -1,0 +1,165 @@
+.home-page {
+  background: #fbfaf7;
+  color: #1f2933;
+}
+.home-page .nav {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  margin-bottom: 0;
+  padding-bottom: 6px;
+}
+.home-page .nav ul {
+  text-align: center;
+}
+.home-page .nav ul li {
+  margin: 0 8px;
+}
+.home-page .nav a {
+  font-size: 13px;
+}
+
+.home {
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+.home a {
+  color: #1a4b8b;
+  text-decoration: none;
+}
+.home a:hover {
+  text-decoration: underline;
+}
+.home p {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+.hero {
+  text-align: center;
+  padding: 56px 0 32px;
+}
+.hero h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 600;
+  letter-spacing: -1.2px;
+  margin: 0 0 20px;
+  color: #1f2933;
+}
+.hero .subtitle {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 19px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #66717e;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.home .banner {
+  margin: 0 0 32px;
+}
+.home .banner img {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+}
+
+.home .section {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 28px 0;
+}
+.home .section-label {
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #66717e;
+  margin: 0 0 10px;
+}
+.home h2 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0 0 18px;
+  border: none;
+  padding: 0;
+}
+.home .highlight-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+.home .highlight p {
+  margin: 0;
+}
+
+.home .interests {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 28px;
+}
+.home .interests h3 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.home .interests p {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #52606d;
+  margin: 0;
+}
+.home .interests .item {
+  white-space: nowrap;
+}
+
+.home .footer {
+  text-align: center;
+}
+.home .links {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.home .links li + li::before {
+  content: '·';
+  color: #9aa5b1;
+  margin: 0 8px;
+}
+.home .about p {
+  font-size: 15px;
+  color: #52606d;
+  margin: 0 0 18px;
+}
+.home .quote {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 14px;
+  font-style: italic;
+  color: #66717e;
+  margin: 0;
+}
+.home .quote-author {
+  font-size: 14px;
+  color: #66717e;
+  margin: 4px 0 0;
+}
+
+@media screen and (max-width: 700px) {
+  .home {
+    padding: 0 16px;
+  }
+  .hero {
+    padding: 36px 0 24px;
+  }
+  .hero .subtitle {
+    font-size: 17px;
+  }
+  .home .interests {
+    grid-template-columns: 1fr;
+  }
+}

@@ -11,38 +11,30 @@
     <link href='/css/blog.css' rel='stylesheet'/>
     <link href='/css/trac.css' rel='stylesheet'/>
     <link href='/css/markdown.css' rel='stylesheet'/>
+    <link href='/css/home.css' rel='stylesheet'/>
+    <link href='/css/post.css' rel='stylesheet'/>
 
     {% include mathjax.html %}
 </head>
-<body>
+<body class='home-page'>
 <div class='content'>
     {% include nav.html %}
-    <div class='front-matter'>
-        <div class='wrap'>
+    <main class='post-page'>
+        <header class='hero post-hero'>
             <h1>{{ page.title }}</h1>
-            <h4>{{ page.subtitle }}</h4>
-            <div class='bylines'>
-                <div class='byline'>
-                    <!-- <h3>Published</h3> -->
-                    <p>{{ page.date |  date: '%d %B %Y' }}</p>
-                </div>
-                {% if page.categories.size > 0 %}
-                <div class='byline tags'>
-                    <p>{% for cat in page.categories %}<a href="/blog/#{{ cat | uri_escape }}">{{ cat }}</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>
-                </div>
-                {% endif %}
-            </div>
-            <div class='clear'></div>
+            {% if page.subtitle %}<p class='subtitle'>{{ page.subtitle }}</p>{% endif %}
+            <p class='post-meta'>
+                {{ page.date | date: '%d %B %Y' }}
+                {% for cat in page.categories %} · <a href="/blog/#{{ cat | uri_escape }}">{{ cat }}</a>{% endfor %}
+            </p>
+        </header>
+        <div class='article'>
+            {{ content }}
         </div>
-    </div>
-    <div class='wrap article'>
-        {{ content }}
-    </div>
-    <div id='bibliography'>
-        <div class='wrap'>
+        <div id='bibliography'>
             {% bibliography --cited %}
         </div>
-    </div>
+    </main>
 </div>
 </body>
 </html>
