@@ -8,10 +8,14 @@
   padding-bottom: 6px;
 }
 .home-page .nav ul {
-  text-align: center;
+  box-sizing: border-box;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 28px;
+  text-align: left;
 }
 .home-page .nav ul li {
-  margin: 0 8px;
+  margin: 0 16px 0 0;
 }
 .home-page .nav a {
   font-size: 13px;
