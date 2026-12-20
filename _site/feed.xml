@@ -1,58 +1,2254 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator><link href="https://www.weideng.org//feed.xml" rel="self" type="application/atom+xml" /><link href="https://www.weideng.org//" rel="alternate" type="text/html" /><updated>2026-12-20T08:11:06-08:00</updated><id>https://www.weideng.org//feed.xml</id><title type="html">Wei Deng / 邓伟</title><subtitle>Ph.D. candidate in Applied Math at Purdue University</subtitle><author><name>Wei Deng</name></author><entry><title type="html">Diffusion Models</title><link href="https://www.weideng.org//posts/diffusion_models/" rel="alternate" type="text/html" title="Diffusion Models" /><published>2050-12-25T00:00:00-08:00</published><updated>2050-12-25T00:00:00-08:00</updated><id>https://www.weideng.org//posts/diffusion</id><content type="html" xml:base="https://www.weideng.org//posts/diffusion_models/"><![CDATA[<p>VAE</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.3.4">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-12-20T08:15:29-08:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Wei Deng / 邓伟</title><subtitle>Ph.D. candidate in Applied Math at Purdue University</subtitle><author><name>Wei Deng</name></author><entry><title type="html">Inside Agentic RL</title><link href="http://localhost:4000/posts/agent-RL/" rel="alternate" type="text/html" title="Inside Agentic RL" /><published>2026-12-13T00:00:00-08:00</published><updated>2026-12-13T00:00:00-08:00</updated><id>http://localhost:4000/posts/agentic-RL</id><content type="html" xml:base="http://localhost:4000/posts/agent-RL/"><![CDATA[TBD 
 
-<p>Hierarchical VAE</p>
-
-<p>DDPM</p>
-
-<p>Song Yang</p>
-
-<p>$x_0$-parameterization via EDM</p>
-
-<p>Flow Matching/ SI</p>
-
-<p>Schrodinger bridge</p>]]></content><author><name>Wei Deng</name></author><category term="Diffusion" /><summary type="html"><![CDATA[VAE]]></summary></entry><entry><title type="html">KL Divergence Sampler</title><link href="https://www.weideng.org//posts/kl_sampling/" rel="alternate" type="text/html" title="KL Divergence Sampler" /><published>2050-11-30T00:00:00-08:00</published><updated>2050-11-30T00:00:00-08:00</updated><id>https://www.weideng.org//posts/KL-sampler</id><content type="html" xml:base="https://www.weideng.org//posts/kl_sampling/"><![CDATA[<p>TBD</p>
-
-<p>http://joschu.net/blog/kl-approx.html</p>]]></content><author><name>Wei Deng</name></author><category term="Sampling" /><summary type="html"><![CDATA[TBD]]></summary></entry><entry><title type="html">The Stochastic Control View of Attention Gradient</title><link href="https://www.weideng.org//posts/attention_SOC/" rel="alternate" type="text/html" title="The Stochastic Control View of Attention Gradient" /><published>2050-10-26T00:00:00-07:00</published><updated>2050-10-26T00:00:00-07:00</updated><id>https://www.weideng.org//posts/SOC-attention</id><content type="html" xml:base="https://www.weideng.org//posts/attention_SOC/"><![CDATA[<p>TBD</p>]]></content><author><name>Wei Deng</name></author><category term="Transformer" /><summary type="html"><![CDATA[TBD]]></summary></entry><entry><title type="html">Isoperimetric inequality</title><link href="https://www.weideng.org//posts/isoperimetric_inequality/" rel="alternate" type="text/html" title="Isoperimetric inequality" /><published>2050-10-01T00:00:00-07:00</published><updated>2050-10-01T00:00:00-07:00</updated><id>https://www.weideng.org//posts/Isoperimetric-inequality</id><content type="html" xml:base="https://www.weideng.org//posts/isoperimetric_inequality/"><![CDATA[<p>TBD</p>]]></content><author><name>Wei Deng</name></author><category term="Sampling" /><category term="Theory" /><summary type="html"><![CDATA[TBD]]></summary></entry><entry><title type="html">Recurrent Transformers</title><link href="https://www.weideng.org//posts/recurrent_transformers/" rel="alternate" type="text/html" title="Recurrent Transformers" /><published>2050-10-01T00:00:00-07:00</published><updated>2050-10-01T00:00:00-07:00</updated><id>https://www.weideng.org//posts/recurrent-transformers</id><content type="html" xml:base="https://www.weideng.org//posts/recurrent_transformers/"><![CDATA[<p>TBD</p>
-
-<p>https://lilianweng.github.io/posts/2021-09-25-train-large/</p>
-
-<p>bottleneck of data, solution: improve token efficiency</p>]]></content><author><name>Wei Deng</name></author><category term="Transformer" /><summary type="html"><![CDATA[TBD]]></summary></entry><entry><title type="html">Riemannian Hypothesis</title><link href="https://www.weideng.org//posts/riemannian_hypothesis/" rel="alternate" type="text/html" title="Riemannian Hypothesis" /><published>2050-10-01T00:00:00-07:00</published><updated>2050-10-01T00:00:00-07:00</updated><id>https://www.weideng.org//posts/manifold-hypothesis</id><content type="html" xml:base="https://www.weideng.org//posts/riemannian_hypothesis/"><![CDATA[<p>TBD</p>]]></content><author><name>Wei Deng</name></author><category term="Theory" /><summary type="html"><![CDATA[TBD]]></summary></entry><entry><title type="html">Stochastic Volatility</title><link href="https://www.weideng.org//posts/stochastic_volatility/" rel="alternate" type="text/html" title="Stochastic Volatility" /><published>2050-09-15T00:00:00-07:00</published><updated>2050-09-15T00:00:00-07:00</updated><id>https://www.weideng.org//posts/stochastic-volatility</id><content type="html" xml:base="https://www.weideng.org//posts/stochastic_volatility/"><![CDATA[<p>TBD</p>]]></content><author><name>Wei Deng</name></author><category term="Sampling" /><summary type="html"><![CDATA[TBD]]></summary></entry><entry><title type="html">Language Models</title><link href="https://www.weideng.org//posts/language_models/" rel="alternate" type="text/html" title="Language Models" /><published>2050-09-10T00:00:00-07:00</published><updated>2050-09-10T00:00:00-07:00</updated><id>https://www.weideng.org//posts/language-models</id><content type="html" xml:base="https://www.weideng.org//posts/language_models/"><![CDATA[<p>This is an ongoing blog where I explore and improve my understanding of the language models:</p>
-
-<p>I’ll keep sharing interesting topics I discover about language models over time.</p>
-
-<p>TBD</p>
-
-<p>BPE tokenizen</p>
-
-<h4 id="scaling-laws">Scaling laws</h4>
-
-<h5 id="the-flops-calculus-of-language-model-training">The flops calculus of Language Model Training</h5>
-
-<p>Will’s blog</p>
-
-<h4 id="distributed-training">Distributed Training</h4>
-
-<h4 id="prompting-techniques">Prompting techniques</h4>
-
-<ul>
-  <li>
-    <p>RAG</p>
-  </li>
-  <li>
-    <p>Context Engineering</p>
-  </li>
-</ul>
-
-<h4 id="llm-evaluations">LLM Evaluations</h4>
-
-<p>####</p>]]></content><author><name>Wei Deng</name></author><category term="Transformer" /><summary type="html"><![CDATA[This is an ongoing blog where I explore and improve my understanding of the language models:]]></summary></entry><entry><title type="html">Log Sobolev inequality</title><link href="https://www.weideng.org//posts/log_sobolev_inequality/" rel="alternate" type="text/html" title="Log Sobolev inequality" /><published>2050-09-01T00:00:00-07:00</published><updated>2050-09-01T00:00:00-07:00</updated><id>https://www.weideng.org//posts/log-Sobolev-inequality</id><content type="html" xml:base="https://www.weideng.org//posts/log_sobolev_inequality/"><![CDATA[<p>TBD</p>]]></content><author><name>Wei Deng</name></author><category term="Sampling" /><category term="Theory" /><summary type="html"><![CDATA[TBD]]></summary></entry><entry><title type="html">ZigZag Sampler</title><link href="https://www.weideng.org//posts/zigzag/" rel="alternate" type="text/html" title="ZigZag Sampler" /><published>2050-07-01T00:00:00-07:00</published><updated>2050-07-01T00:00:00-07:00</updated><id>https://www.weideng.org//posts/ZigZag_sampler</id><content type="html" xml:base="https://www.weideng.org//posts/zigzag/"><![CDATA[<!-- 
+Multi-turn Rollout、GRPO、Trajectory、Credit Assignment、Training Pipeline。
 
 
-  <a class="citation" href="#stochastic_process_applications">(Pavliotis, 2014)</a>
+Asynchronous
 
-  <!-- <a class="citation" href="#Variational_score_matching">(Huang et al., 2021)</a>
+Off-policy Correction、Importance Sampling、Variance Reduction、Policy Staleness、Trajectory Search
 
-  <a class="citation" href="#Albergo_unified_framework">(Albergo et al., 2023)</a>
 
-  <a class="citation" href="#score_sde">(Song et al., 2021)</a> -->
-<p>–&gt;</p>]]></content><author><name>Wei Deng</name></author><category term="Sampling" /><summary type="html"><![CDATA[&lt;!–]]></summary></entry></feed>
+Agent Lightning、veRL、AReaL、miles。]]></content><author><name>Wei Deng</name></author><category term="RL" /><category term="Agent" /><summary type="html"><![CDATA[TBD]]></summary></entry><entry><title type="html">Inside the Agent Harness</title><link href="http://localhost:4000/posts/agent-harness/" rel="alternate" type="text/html" title="Inside the Agent Harness" /><published>2026-12-13T00:00:00-08:00</published><updated>2026-12-13T00:00:00-08:00</updated><id>http://localhost:4000/posts/agent-harness</id><content type="html" xml:base="http://localhost:4000/posts/agent-harness/"><![CDATA[TBD
+
+
+https://github.com/deepseek-ai/deepseek-harness
+
+https://github.com/openai/codex]]></content><author><name>Wei Deng</name></author><category term="Agent" /><summary type="html"><![CDATA[TBD]]></summary></entry><entry><title type="html">How to Understand Monte Carlo Tree Search</title><link href="http://localhost:4000/posts/mcts_policy_opt/" rel="alternate" type="text/html" title="How to Understand Monte Carlo Tree Search" /><published>2026-11-30T00:00:00-08:00</published><updated>2026-11-30T00:00:00-08:00</updated><id>http://localhost:4000/posts/mcts-policy-optimization</id><content type="html" xml:base="http://localhost:4000/posts/mcts_policy_opt/"><![CDATA[AlphaZero {% cite silver2017alphazero %} and MuZero {% cite schrittwieser2020muzero %} combine deep RL with Monte-Carlo tree search (MCTS), but their action selection rule is handcrafted and only partially understood. {% cite grill2020monte %} shows this heuristic approximately solves a **regularized policy optimization** problem. 
+
+
+
+### How MCTS Works
+
+#### One Simulation in Four Steps
+
+Before taking an action from state $$\mathrm{x}$$, MCTS looks ahead by building a tree whose edges store visits and returns $$\mathrm{\big(n(x,a),\,Q(x,a)\big)}$$, using $$\mathrm{N_{sim}}$$ simulations, each with four steps {% cite kocsis2006bandit %}:
+
+* **Selection**: from the root, pick actions until a leaf.
+* **Expansion**: add a new child node to the leaf.
+* **Evaluation** (rollout): score the new node by a rollout or a value network $$\mathrm{v_\theta}$$.
+* **Backup** (backpropagation): along the visited path, update each edge's average return,
+
+$$\begin{align}
+\mathrm{Q(x,a)\leftarrow Q(x,a)+\frac{1}{n(x,a)+1}\big(G-Q(x,a)\big),\qquad n(x,a)\leftarrow n(x,a)+1},\notag
+\end{align}$$
+
+where $$\mathrm{G}$$ is the new noisy return below that edge.
+
+<div style="display: flex; justify-content: center; gap: 10px;">
+<figure style="text-align: center;">
+    <img src="/images/mcts_algorithm.png" width="720" />
+    <figcaption> Selection, expansion, evaluation, and backup in one MCTS simulation {% cite browne2012survey %}. </figcaption>
+</figure>
+</div>
+
+Each simulation is one root-to-leaf path; across simulations, high-value and under-visited branches get more visits (**best-first**, not DFS/BFS). After search, play the most visited root action.
+
+
+#### Each Node is a Bandit: UCB1 and UCT
+
+At one node, picking an action is like a bandit with unknown mean payoff. Greedy $$\mathrm{Q}$$ is risky, so UCB1 adds an uncertainty bonus that favors rarely tried arms:
+
+$$\begin{align}
+\mathrm{a^\star=\arg\max_a\bigg[Q(x,a)+c\sqrt{\frac{\log N}{n(x,a)}}\bigg]},\qquad \mathrm{N=\textstyle\sum_b n(x,b)}.\notag
+\end{align}$$
+
+The bonus shrinks like $$\mathrm{1/\sqrt{n}}$$ as the estimate gets sharper, while $$\mathrm{\log N}$$ keeps every arm revisited. Applying UCB1 at every node gives UCT (≈ MCTS + UCB1-as-selection) {% cite kocsis2006bandit %}.
+
+
+#### AlphaZero: PUCT with a Learned Prior
+
+UCT treats all actions equally — hopeless in Go with ~250 legal moves. AlphaZero instead uses **PUCT** (Predictor + UCT) {% cite rosin2011multi %}, which weights the bonus by a policy prior $$\mathrm{\pi_\theta}$$:
+
+$$\begin{align}\label{puct}
+\mathrm{a^\star=\arg\max_a \bigg[\underbrace{Q(x,a)}_{exploit}+\underbrace{c\cdot\pi_\theta(a\mid x)\cdot\frac{\sqrt{\sum_b n(x,b)}}{1+n(x,a)}}_{explore}\bigg]}.
+\end{align}$$
+
+* $$\mathrm{\pi_\theta}$$: where to explore (implausible moves get almost no visits).
+* $$\mathrm{1/(1+n)}$$: bonus decays as $$\mathrm{Q}$$ gets reliable.
+* $$\mathrm{\sqrt{N}}$$: neglected actions slowly regain priority.
+* $$\mathrm{c}$$: explore–exploit trade-off.
+
+**Toy example.** With $$\mathrm{c=1}$$, $$\mathrm{N=100}$$: A has $$\mathrm{(Q,\pi,n)=(0.50,0.6,80)}$$, B has $$\mathrm{(0.45,0.3,10)}$$. Scores:
+
+$$\begin{align}
+\mathrm{A: 0.50+0.6\cdot\frac{10}{81}\approx 0.57},\qquad \mathrm{B: 0.45+0.3\cdot\frac{10}{11}\approx 0.72}.\notag
+\end{align}$$
+
+B wins despite lower $$\mathrm{Q}$$, because it is under-visited relative to its prior.
+
+
+### MCTS as Regularized Policy Optimization
+
+#### The Policy Optimization Template
+
+Model-free policy optimization improves $$\mathrm{\pi_\theta}$$ one step at a time. Given a value vector $$\mathrm{q}$$ with $$\mathrm{q_a\approx Q(x,a)}$$, it picks a new action distribution $$\mathrm{\pi}$$ in the probability simplex $$\mathrm{\mathcal{S}=\{\pi\geq 0:\sum_a \pi(a)=1\}}$$, trading expected value against a penalty that keeps $$\mathrm{\pi}$$ near $$\mathrm{\pi_\theta}$$:
+
+$$\begin{align}
+\mathrm{\pi_{\theta'}=\arg\max_{\pi\in\mathcal{S}}\ q^\intercal \pi-\mathcal{R}(\pi, \pi_\theta)}.\notag
+\end{align}$$
+
+Setting $$\mathrm{\mathcal{R}=0}$$ gives classical policy iteration (greedy on $$\mathrm{q}$$), $$\mathrm{\mathcal{R}=-H(\pi)}$$ gives maximum-entropy RL (softmax), and a forward KL $$\mathrm{KL(\pi\Vert\pi_\theta)}$$ gives MPO-style trust regions {% cite abdolmaleki2018maximum %}.
+
+
+#### PUCT Solves a Reverse-KL Problem
+
+Define the empirical visit distribution and a multiplier with $$\mathrm{N=\sum_b n_b}$$:
+
+$$\begin{align}
+\mathrm{\hat\pi(a)=\frac{1+n_a}{\vert\mathcal{A}\vert+N}, \qquad \lambda_N=c\cdot\frac{\sqrt{N}}{\vert\mathcal{A}\vert+N}}.\notag
+\end{align}$$
+
+A simple algebra rewrites the selection rule \eqref{puct} as
+
+$$\begin{align}
+\mathrm{a^\star=\arg\max_a\bigg[q_a+\lambda_N\frac{\pi_\theta(a)}{\hat\pi(a)}\bigg]}.\notag
+\end{align}$$
+
+Now consider the regularized problem with a **reverse** KL penalty:
+
+$$\begin{align}\label{pibar}
+\mathrm{\bar\pi=\arg\max_{\pi\in\mathcal{S}}\ q^\intercal \pi-\lambda_N KL(\pi_\theta\Vert \pi)}.
+\end{align}$$
+
+Adding a multiplier $$\mathrm{\alpha}$$ for $$\mathrm{\sum_a \pi(a)=1}$$ and setting the derivative of the Lagrangian w.r.t. $$\mathrm{\pi(a)}$$ to zero:
+
+$$\begin{align}
+\mathrm{q_a+\lambda_N\frac{\pi_\theta(a)}{\pi(a)}-\alpha=0\ \ \Longrightarrow\ \ \bar\pi(a)=\lambda_N\frac{\pi_\theta(a)}{\alpha-q_a}},\notag
+\end{align}$$
+
+where $$\mathrm{\alpha>\max_a q_a}$$ normalizes $$\mathrm{\bar\pi}$$, unlike the softmax $$\mathrm{\pi_\theta e^{q/\lambda_N}}$$ from a forward KL. As $$\mathrm{\lambda_N=\tilde{O}(1/\sqrt{N})}$$ shrinks, $$\mathrm{\bar\pi}$$ shifts from the prior to the Q-values.
+
+#### Visit Counts Track the Solution
+
+{% cite grill2020monte %} shows that MCTS is chasing $$\mathrm{\bar\pi}$$ in two complementary ways:
+
+* **Gradient ascent on counts**: the selected action maximizes the partial derivative of the objective in \eqref{pibar} w.r.t. visit counts:
+
+$$\begin{align}
+\mathrm{a^\star=\arg\max_a \frac{\partial}{\partial n_a}\Big(q^\intercal\hat\pi-\lambda_N KL(\pi_\theta\Vert\hat\pi)\Big)}.\notag
+\end{align}$$
+
+* **Tracking**: the selected action is always under-visited, i.e. $$\mathrm{\hat\pi(a^\star)\leq\bar\pi(a^\star)}$$. If $$\mathrm{\bar\pi}$$ is held fixed, then
+
+$$\begin{align}
+\mathrm{\Vert\bar\pi-\hat\pi\Vert_\infty\leq\frac{\vert\mathcal{A}\vert-1}{\vert\mathcal{A}\vert+N}},\notag
+\end{align}$$
+
+which matches the best $$\mathrm{O(1/N)}$$ rate achievable by any count-based distribution.
+
+
+### Using the Exact Solution
+
+#### Recipe
+
+With few simulations, the visit distribution $$\mathrm{\hat\pi}$$ is a poor proxy for $$\mathrm{\bar\pi}$$: it is a ratio of small integers, and a newly found high-value action needs many extra visits before $$\mathrm{\hat\pi}$$ reflects it, while $$\mathrm{\bar\pi}$$ reads it from the Q-values at once. Since $$\mathrm{\bar\pi}$$ is cheap to compute, use it in place of $$\mathrm{\hat\pi}$$:
+
+1. **Compute $$\mathrm{\bar\pi}$$**: since $$\mathrm{\sum_a\bar\pi(a)}$$ is monotone in $$\mathrm{\alpha}$$, a few bisection steps find the $$\mathrm{\alpha}$$ that normalizes it.
+2. **Act**: sample the real action from $$\mathrm{\bar\pi}$$ at the root, instead of the visit counts.
+3. **Search**: inside the tree, sample actions from $$\mathrm{\bar\pi}$$ instead of the deterministic rule \eqref{puct}.
+4. **Learn**: minimize $$\mathrm{KL(\bar\pi\Vert\pi_\theta)}$$ at the root, so unvisited actions also get a learning signal.
+
+Using all three (**All**) turns both the tree search and the training into MPO-style regularized updates.
+
+
+#### Empirical Results
+
+Against MuZero, the gains are largest when the budget is small relative to the number of actions. On Ms Pacman with $$\mathrm{N_{sim}=5}$$, All clearly beats MuZero, and the two become comparable around $$\mathrm{N_{sim}\geq 24}$$; **Learn** drives the gains at 5 simulations, **Search** at 50. On DeepMind Control Suite, where discretized actions give a large branching factor, All again wins at low budgets and converges faster at higher ones.
+
+
+### Takeaway
+
+MCTS and model-free policy optimization are closer than they look: the AlphaZero search computes an approximate reverse-KL-regularized policy improvement with tree-estimated Q-values. Replacing visit counts with the exact solution removes their discretization noise and makes search robust at small simulation budgets, a regime that also matters for test-time search in LLM reasoning.
+
+For large action spaces, Sampled MuZero {% cite hubert2021learning %} searches over sampled actions with a corrected prior. For scarce data, EfficientZero {% cite ye2021mastering %} adds a self-supervised consistency loss to the learned model, reaching human-level Atari with two hours of gameplay.
+
+
+<br><br><br>
+
+### Citation
+
+{% raw %}
+```bibtex
+@misc{deng2026_mcts_policy_opt,
+  title   ={{How to Understand Monte Carlo Tree Search}},
+  author  ={Wei Deng, Claude},
+  journal ={A Sampler's Odyssey},
+  year    ={2026},
+  howpublished = {\url{https://www.weideng.org/posts/mcts_policy_opt/}}
+}
+```
+{% endraw %}]]></content><author><name>Wei Deng</name></author><category term="RL" /><category term="Search" /><summary type="html"><![CDATA[AlphaZero (Silver et al., 2017) and MuZero (Schrittwieser et al., 2020) combine deep RL with Monte-Carlo tree search (MCTS), but their action selection rule is handcrafted and only partially understood. (Grill et al., 2020) shows this heuristic approximately solves a regularized policy optimization problem.]]></summary></entry><entry><title type="html">Finetuning with Sampling</title><link href="http://localhost:4000/posts/sft-sampling/" rel="alternate" type="text/html" title="Finetuning with Sampling" /><published>2026-10-31T00:00:00-07:00</published><updated>2026-10-31T00:00:00-07:00</updated><id>http://localhost:4000/posts/sft-sampling</id><content type="html" xml:base="http://localhost:4000/posts/sft-sampling/"><![CDATA[Supervised Fine-Tuning (SFT) equips LLMs with new knowledge and reasoning capabilities. However, off-policy expert demonstrations may have low likelihood under the base model, requiring substantial distributional shifts that can cause catastrophic forgetting. While techniques, such as experience replay, LoRA, and regularization help mitigate this issue, principled solutions remain elusive.
+
+
+### From Off-Policy Demonstrations to On-Policy Data via MCMC {% cite karan2026finetuning %}
+
+
+Let $$\mathrm{p(x)}$$ denote the base model distribution over trajectories for a given question, and let $$\mathrm{C}$$ denote the set of correct trajectories that preserve the expert's information. Ideally, we want to sample trajectories that satisfy the correctness constraints while remaining as close as possible to the base model:
+
+$$\mathrm{\arg\min_{\pi:\,supp(\pi)\subseteq C}\, D_{KL}(\pi|p)}.$$
+
+Interestingly, the optimal distribution has a simple closed-form solution:
+
+$$
+\mathrm{p^*(x)=\frac{p(x)\,\mathbf{1}[x\in C]}{\sum_{x'}p(x')\,\mathbf{1}[x'\in C]}.}
+$$
+
+
+In other words, the ideal training distribution is the base model distribution conditioned on generating correct, information-preserving solutions $$\mathrm{p^*(x)=p_{base}(x\mid x\in C)}$$.
+
+
+Consider a simple example where the base model assigns probabilities
+
+$$\mathrm{p(a)=0.02,\quad p(b)=0.06,\quad p(c)=0.12,\quad p(d)=0.80,}$$
+
+where $$\mathrm{a,b,c}$$ are correct trajectories in $$\mathrm{C}$$ and $$\mathrm{d}$$ is incorrect.
+
+Conditioning on the set of correct trajectories $$\mathrm{C}$$ gives
+
+$$\mathrm{p_C(a)=0.1,\quad p_C(b)=0.3,\quad p_C(c)=0.6.}$$
+
+Instead of directly imitating an arbitrary expert trajectory, the projected distribution favors correct trajectories that are already more natural for the base model.
+
+### Sampling Expert-Guided Trajectories
+
+Directly sampling correct trajectories can be extremely inefficient when the model struggles with difficult problems. To address this issue, the authors introduce Projection Sampling, which uses expert demonstrations to guide the generation of new training trajectories.
+
+The solution is fairly simple. Given a current trajectory $$\mathrm{x}$$, an expert solution $$\mathrm{\tau}$$, and a base model $$\mathrm{p}$$.
+
+**Algorithm (Projection Sampling step).**
+1. Sample a cut index $$\mathrm{m}$$ uniformly from the positions of $$\mathrm{x}$$.
+2. Preserve the prefix $$\mathrm{x_{<m}}$$ and discard the suffix $$\mathrm{x_{\ge m}}$$.
+3. Form a proposal prompt that includes the question, the expert solution $$\mathrm{\tau}$$, and the prefix $$\mathrm{x_{<m}}$$.
+4. Sample a continuation from the base model in its own reasoning style:
+$$\mathrm{x'_t \sim p_{proposal}(x_t \mid x'_{<t}, \tau),\qquad m \le t \le T.}$$
+5. Accept the candidate $$\mathrm{x'}$$ with probability
+$$\mathrm{A(x',x)=\min\left\{1,\;\frac{p(x')}{p(x)}\frac{\kappa_C(x\mid x',\tau)}{\kappa_C(x'\mid x,\tau)}\right\},}$$
+and otherwise keep $$\mathrm{x}$$; then repeat.
+
+The third step is particularly important. Without expert guidance, the base model may struggle to complete a difficult reasoning problem **correctly**. By providing the expert solution as in-context information, the model can use knowledge it may not otherwise possess, while generating the continuation in its own words.
+
+After several sampling iterations, the generated trajectories become more compatible with the base model while retaining the information contained in the expert demonstrations.
+
+The resulting trajectories are then used for standard SFT, without changing the training objective.
+
+
+### Reasoning Performance
+
+Empirically, Projection Sampling improves over standard SFT. On chemistry (Qwen2.5-7B-Instruct), Sampling SFT reaches 66.0% vs. 61.8% for vanilla SFT, while retaining MMLU (69.2% vs. 58.6%). On harder math (Qwen2.5-3B), the gap is larger:
+
+<style>
+.perf-tables {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin: 0.6rem 0 0.8rem;
+}
+.perf-tables > div { flex: 1; min-width: 0; }
+.perf-tables .caption {
+  font-size: 0.85em;
+  font-weight: 600;
+  margin: 0 0 0.35rem;
+  text-align: center;
+}
+.perf-tables table {
+  display: table !important;
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82em;
+  line-height: 1.35;
+  margin: 0 !important;
+}
+.perf-tables th,
+.perf-tables td {
+  padding: 0.28rem 0.45rem !important;
+  border: 1px solid #d0d7de;
+}
+.perf-tables th { background: #f6f8fa; text-align: center; }
+.perf-tables td:not(:first-child) { text-align: right; }
+@media (max-width: 640px) {
+  .perf-tables { flex-direction: column; }
+}
+</style>
+
+<div class="perf-tables">
+  <div>
+    <div class="caption">Chemistry &amp; MMLU</div>
+    <table>
+      <thead>
+        <tr><th>Method</th><th>Chemistry</th><th>MMLU</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Base Model</td><td>34.3%</td><td>68.7%</td></tr>
+        <tr><td>SFT</td><td>61.8%</td><td>58.6%</td></tr>
+        <tr><td>OPSD</td><td>61.8%</td><td>65.1%</td></tr>
+        <tr><td><strong>Sampling SFT</strong></td><td><strong>66.0%</strong></td><td><strong>69.2%</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div>
+    <div class="caption">Mathematical Reasoning</div>
+    <table>
+      <thead>
+        <tr><th>Method</th><th>Math Acc.</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Base Model</td><td>31.5%</td></tr>
+        <tr><td>SFT</td><td>24.3%</td></tr>
+        <tr><td>GRPO</td><td>45.7%</td></tr>
+        <tr><td>UFT</td><td>47.0%</td></tr>
+        <tr><td><strong>Sampling SFT</strong></td><td><strong>49.5%</strong></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+Vanilla SFT underperforms the base model on math, while Sampling SFT beats GRPO and UFT; combining it with RL further reaches 54.5%.
+
+### Discussion
+
+The main takeaway is that the effectiveness of SFT depends not only on the correctness of expert demonstrations, but also on how compatible those demonstrations are with the model's existing distribution.
+
+Rather than designing a more complicated training objective, Projection Sampling improves the distribution of training data before applying standard SFT.
+
+
+One limitation is that expert-guided generation does not strictly guarantee correctness, and the theoretical distributional guarantees rely on idealized sampling assumptions.
+
+Nevertheless, the paper suggests a promising direction: instead of only asking how to train LLMs more effectively, we should also ask how to sample better data for training.
+
+<br><br><br>
+
+### Citation
+
+{% raw %}
+```bibtex
+@misc{deng2026_sft_sampling,
+  title   ={{Finetuning with Sampling}},
+  author  ={Wei Deng},
+  journal ={A Sampler's Odyssey},
+  year    ={2026},
+}
+```
+{% endraw %}]]></content><author><name>Wei Deng</name></author><category term="Sampling" /><summary type="html"><![CDATA[Supervised Fine-Tuning (SFT) equips LLMs with new knowledge and reasoning capabilities. However, off-policy expert demonstrations may have low likelihood under the base model, requiring substantial distributional shifts that can cause catastrophic forgetting. While techniques, such as experience replay, LoRA, and regularization help mitigate this issue, principled solutions remain elusive.]]></summary></entry><entry><title type="html">Finance Meets LLMs</title><link href="http://localhost:4000/posts/finance_llms/" rel="alternate" type="text/html" title="Finance Meets LLMs" /><published>2026-10-04T00:00:00-07:00</published><updated>2026-10-04T00:00:00-07:00</updated><id>http://localhost:4000/posts/finance-vs-llm</id><content type="html" xml:base="http://localhost:4000/posts/finance_llms/"><![CDATA[As a finance practitioner, and also an active researcher in LLMs, I’ve found many connections between the two fields, particularly in how they simulate possible future paths and assign value to outcomes.
+
+#### Key Similarity
+
+<style>
+.similarity-table {
+  display: table !important;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0 1.75rem;
+  font-size: 0.875em;
+  line-height: 1.45;
+  overflow: visible;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+}
+.similarity-table th,
+.similarity-table td {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #d0d7de;
+  vertical-align: top;
+  text-align: left;
+  background: #fff;
+}
+.similarity-table th:first-child,
+.similarity-table td:first-child {
+  width: 5.2rem;
+  max-width: 5.2rem;
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+  font-weight: 600;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  background: #f6f8fa;
+}
+.similarity-table th:not(:first-child),
+.similarity-table td:not(:first-child) {
+  width: auto;
+}
+.similarity-table th {
+  text-align: center;
+  font-weight: 700;
+  background: #f6f8fa;
+}
+.similarity-table tr:nth-child(2n) td:not(:first-child) {
+  background: #fafbfc;
+}
+@media (max-width: 640px) {
+  .similarity-table,
+  .similarity-table tbody,
+  .similarity-table tr,
+  .similarity-table th,
+  .similarity-table td {
+    display: block;
+    width: 100% !important;
+    white-space: normal;
+  }
+  .similarity-table th {
+    border-bottom: none;
+  }
+  .similarity-table td {
+    border-top: none;
+  }
+  .similarity-table tr + tr td:first-child {
+    border-top: 1px solid #d0d7de;
+  }
+}
+</style>
+
+<table class="similarity-table">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Finance</th>
+      <th>LLMs</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Simulator</td>
+      <td>Options: Heston, local vol, VolGAN; HFT/ market making: order book/ flow, queue dynamics.</td>
+      <td>A pretrained language model generates possible future token sequences.</td>
+    </tr>
+    <tr>
+      <td>Sampling</td>
+      <td>Monte Carlo price paths; order, cancellation, and execution events.</td>
+      <td>Inference / rollout samples many possible reasoning trajectories.</td>
+    </tr>
+    <tr>
+      <td>Reward</td>
+      <td>Option payoff; trading PnL adjusted for risk, costs, and market impact.</td>
+      <td>A reward or verifier assigns value to each generated trajectory.</td>
+    </tr>
+    <tr>
+      <td>Data</td>
+      <td>Massive market data, but rare regimes and high-value signals remain scarce.</td>
+      <td>Massive training data, but specialized, high-quality data remain scarce.</td>
+    </tr>
+    <tr>
+      <td>Scaling Laws</td>
+      <td>Excess Return: market, size, value, etc.</td>
+      <td>Intelligence: compute, model size, data.</td>
+    </tr>
+    <tr>
+      <td>Correlation</td>
+      <td>Asset diversification.</td>
+      <td>Attention is all you need.</td>
+    </tr>
+    <tr>
+      <td>Residual</td>
+      <td>Signals unexplained by factors.</td>
+      <td>Loops refine hidden states for reasoning.</td>
+    </tr>
+    <tr>
+      <td>Safety</td>
+      <td>Control tail risk through stress tests and risk limits.</td>
+      <td>Control harmful behavior.</td>
+    </tr>
+    <tr>
+      <td>Scale & Infra</td>
+      <td>Options: pricing speed, Greeks, etc; HFT: latency, networking, co-location.</td>
+      <td>Inference: throughput, bandwidth, parallelism, serving.</td>
+    </tr>
+  </tbody>
+</table>
+
+#### Key Difference
+
+<table class="similarity-table">
+  <thead>
+    <tr>
+      <th></th>
+      <th>Finance</th>
+      <th>LLMs</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Dimension</td>
+      <td>Traditionally low- to medium-dimensional.</td>
+      <td>Extremely high-dimensional</td>
+    </tr>
+    <tr>
+      <td>State space</td>
+      <td>Continuous in option; discrete / event-driven in HFT.</td>
+      <td>Discrete token space</td>
+    </tr>
+    <tr>
+      <td>Dynamics</td>
+      <td>Stochastic price dynamics or discrete market events.</td>
+      <td>Discrete autoregressive</td>
+    </tr>
+    <!-- <tr>
+      <td>Methods</td>
+      <td>Exploits smoothness with PDEs, Greeks, and numerical integration</td>
+      <td>Exploits learned structure with sampling, search, and reinforcement learning</td>
+    </tr> -->
+    <tr>
+      <td>Applications</td>
+      <td>Pricing, trading, hedging, and risk management</td>
+      <td>Reasoning, coding, and personal AI</td>
+    </tr>
+  </tbody>
+</table>
+
+
+### What They Can Learn from Each Other
+
+Finance can learn from LLMs by moving beyond individually calibrated, low-dimensional models toward high-dimensional, multimodal market simulators learned jointly across assets, signals, and market states.
+
+LLMs, in turn, can learn from finance by placing greater emphasis on safety, tail risk, uncertainty, stress testing, hard constraints, risk controls, and robustness when models fail.
+
+In short, LLMs can help finance model a larger world, while finance can help LLMs handle failure.
+
+
+#### Acknowledgment
+
+Thanks to ChatGPT for helping refine the ideas and wording in this post.
+
+
+### Citation
+
+{% raw %}
+```bibtex
+@misc{deng2026_finance_LLM,
+  title   ={{Finance Meets LLMs}},
+  author  ={Wei Deng},
+  journal ={A Sampler's Odyssey},
+  year    ={2026},
+  howpublished = {\url{https://www.weideng.org/posts/finance_llms/}}
+}
+```
+{% endraw %}
+
+<!-- 
+---
+
+#### Optimization & Allocation
+
+- **Finance**: portfolio optimization hedges risk across dissimilar (anti-correlated) assets  
+- **LLMs / Tech**: recommendation systems allocate similar items to similar users  
+
+Both are constrained allocation problems under uncertainty. -->
+
+
+<!-- 
+---
+
+#### State & Control
+
+- **Finance**: hidden latent state inferred from noisy prices  
+- **LLMs**: hidden activations inside deep neural networks  
+
+Finance infers the state; LLMs *are* the state. -->
+<!-- 
+---
+
+#### Fundamental analysis v.s. pretraining
+
+#### model training
+
+
+pretraining + fine-tuning. -->
+
+<!-- 
+continuous Market simulator of continuous prices, index.
+discrete token simulator of languages 
+
+
+RL: option pricing insurace purpose v.s. RLVR in LLM
+
+
+portfolio optimization similar/ anti-similar for de-risk or leverage? recommend similar items for similar people; v.s. tech de-risk? recommendation? 
+
+can be extremely techie: high freq trading nano seconds v.s. large scale pretraining how to conduct pipeline parallel etc.
+
+
+alpha beta earn money v.s. scaling law alpha beta predict final loss when to end. what is the optimal training tokens, costs. ...
+
+finance in hidden state; while LLM is the state
+
+
+Safety: finance min loss; LLM toxic words ...
+
+
+prompt engineering v.s. techinical analysis -->]]></content><author><name>Wei Deng</name></author><category term="Transformer" /><summary type="html"><![CDATA[As a finance practitioner, and also an active researcher in LLMs, I’ve found many connections between the two fields, particularly in how they simulate possible future paths and assign value to outcomes.]]></summary></entry><entry><title type="html">Power Sampling in LLMs</title><link href="http://localhost:4000/posts/power_samplers/" rel="alternate" type="text/html" title="Power Sampling in LLMs" /><published>2026-03-15T00:00:00-07:00</published><updated>2026-03-15T00:00:00-07:00</updated><id>http://localhost:4000/posts/power-sampler</id><content type="html" xml:base="http://localhost:4000/posts/power_samplers/"><![CDATA[GRPO {% cite shao2024deepseekmath %} has become a dominant RL method for improving reasoning in LLMs. However, it requires expensive training, hyperparameter tuning, and building ad-hoc reward functions, which often reduces sample diversity and generalization ability. A natural question is: Can we unlock the same reasoning performance without costly RL training?
+
+
+#### Sub-Optimal Sampling
+
+Our goal is to sample high-likelihood trajectories $$\mathrm{p(x_{0:T})}$$. Since we don't have look-ahead oracles, the likelihood is often approximated by **autoregressive property**:
+
+$$\mathrm{p(x_{0:T})=\Pi_{t=0}^T p(x_t\mid x_{<t})}.$$
+
+Despite the simplicity, decoding locally may be only sub-optimal. Consider a simple example of a length-2 sentence with the token vocabulary of $$\{a, b\}$$. The sequence probabilities become
+
+$$
+\begin{equation}
+\mathrm{p(aa)=0, \ \ p(ab)=0.45, \ \ p(ba)=0.25, \ \ p(bb)=0.3},\notag
+\end{equation}
+$$
+
+where we know that $$\mathrm{p(x_0=a)=0.45, p(x_0=b)=0.55}.$$ In this example, decoding the token $$\mathrm{b}$$ looks like the optimal solution, which is actually unreasonable since $$\mathrm{p(ab)}$$ has the highest probability.
+
+
+### Power Sampling
+
+To sample $$\mathrm{p(ab)}$$, {% cite karan2026reasoning %} proposed a simple recipe by sampling the power distribution $$\mathrm{p^{\alpha}}$$:
+
+<div style="display: flex; justify-content: center; align-items: flex-start; gap: 24px;">
+  <figure style="text-align: center; margin: 0;">
+    <img src="/images/sharpening_distribution_power_sample.png" width="424" height="287" />
+    <figcaption> A baby example for sharpened distribution {% cite karan2026reasoning %}.</figcaption>
+  </figure>
+</div>
+
+Take the above example, if we choose $$\mathrm{\alpha=2.0}$$, we have
+
+$$
+\begin{equation}
+\mathrm{p_{\text{power}}(x_0=a)\propto 0.45^2=0.2025 > p_{\text{power}}(x_0=b)\propto 0.25^2 + 0.3^2=0.1525}.\notag
+\end{equation}
+$$
+
+
+
+
+The sub-optimal decoding issue is easily solved by sampling from a sharpening distribution $$\mathrm{p^2}$$. By contrast, the well-known low-temperature sampling simulates $$\mathrm{p(x_t\mid x_{<t})^{\alpha}}$$ and fails in this case
+
+$$
+\begin{equation}
+\mathrm{p_{\text{low-temperature}}(x_0=a)\propto (0+0.45)^2=0.2025 < p_{\text{low-temperature}}(x_0=b)\propto (0.25 + 0.3)^2=0.3025}.\notag
+\end{equation}
+$$
+
+The above example shows that $$\mathrm{p^{\alpha}}$$ motivates future high-likelihood trajectories, while low-temperature sampling only focuses on the current token.
+
+
+#### Metropolis-Hastings
+
+
+For a general length, we first set a block size $$\mathrm{B}$$, e.g. 192, to save computations and denote $$\mathrm{\pi_k(x_{0:kB})\propto p(x_{0:kB})^\alpha}$$. To sample from $$\mathrm{\pi_{k+1}}$$, {% cite karan2026reasoning %} proposed to first initialize a base sample $$\mathrm{x^{(0)}\rightarrow x}$$: 
+
+$$\mathrm{x_t^{(0)}\sim p_{\text{proposal}}(x_t\mid x_{<t})} \quad \text{for} \ \ \mathrm{kB+1\leq t \leq (k+1)B}$$
+
+where $$\mathrm{p_{\text{proposal}}}$$ is a temperature-$$\mathrm{1/\alpha}$$ sampler from the base model.
+
+Next for a random $$\mathrm{m\in \{1, 2, \cdots, (k+1)B\}}$$, we accept the new sample $$\mathrm{x'}$$ 
+
+$$\mathrm{x_t'\sim p_{\text{proposal}}(x_t\mid x_{<t})} \quad \text{for} \ \ \mathrm{m\leq t \leq (k+1)B}$$
+
+
+
+with a probability $$\mathrm{1\wedge A(x', x)}$$ via the Metropolis-Hastings algorithm and repeat $$\mathrm{N_{\text{MCMC}}}$$ times
+
+### Reasoning Performance on Math500
+
+Empirically, power sampling significantly improves over the base model and achieves single-shot reasoning performance comparable to GRPO, without any post-training. Moreover, because it preserves sampling diversity, it delivers stronger Pass@k performance across multiple samples.
+
+$$
+\mathrm{A(x', x) \leftarrow \min \left\{ 1,\,
+\frac{\pi_k(x')}{\pi_k(x)} \cdot
+\frac{p_{\mathrm{proposal}}(x \mid x')}{p_{\mathrm{proposal}}(x' \mid x)}
+\right\}.}
+$$
+
+
+<div style="display: flex; justify-content: center; align-items: flex-start; gap: 24px;">
+  <figure style="text-align: center; margin: 0;">
+    <img src="/images/power_sampling_multi_shot.png" width="477" height="302" />
+    <figcaption> Multi-shot (Pass@k) reasoning on MATH500 {% cite karan2026reasoning %}.</figcaption>
+  </figure>
+</div>
+
+
+The following shows the impact of $\mathrm{\alpha, N_{\text{MCMC}}}$ where $\mathrm{\alpha, N_{\text{MCMC}}>1}$ significantly improves the performance.
+
+<div style="display: flex; justify-content: center; align-items: flex-start; gap: 24px;">
+  <figure style="text-align: center; margin: 0;">
+    <img src="/images/power_sampling_hp.png" width="626" height="237" />
+    <figcaption> Impact of $\alpha$ and $N_{\text{MCMC}}$ {% cite karan2026reasoning %}.</figcaption>
+  </figure>
+</div>
+
+
+
+<br><br><br>
+
+### Citation
+
+{% raw %}
+```bibtex
+@misc{deng2026_power,
+  title   ={{Power Sampling in LLMs}},
+  author  ={Wei Deng},
+  journal ={A Sampler's Odyssey},
+  year    ={2026},
+  howpublished = {\url{https://www.weideng.org/posts/power_samplers/}}
+}
+```
+{% endraw %}]]></content><author><name>Wei Deng</name></author><category term="[&quot;Sampling&quot;, &quot;Search&quot;]" /><summary type="html"><![CDATA[GRPO (Shao et al., 2024) has become a dominant RL method for improving reasoning in LLMs. However, it requires expensive training, hyperparameter tuning, and building ad-hoc reward functions, which often reduces sample diversity and generalization ability. A natural question is: Can we unlock the same reasoning performance without costly RL training?]]></summary></entry><entry><title type="html">Mixture of Experts: Essentials</title><link href="http://localhost:4000/posts/moe/" rel="alternate" type="text/html" title="Mixture of Experts: Essentials" /><published>2025-12-23T00:00:00-08:00</published><updated>2025-12-23T00:00:00-08:00</updated><id>http://localhost:4000/posts/moe</id><content type="html" xml:base="http://localhost:4000/posts/moe/"><![CDATA[**Mixture of experts (MoE)** scales model parameters and improves generation quality without increasing **per-token FLOPs**. Despite the name, MoE doesn't mean assembling human-like experts (e.g., finance or medicine). Instead, it replaces a big feedforward network (FFN) {% cite shazeer2017outrageously %} {% cite fedus2022switch %} {% cite deepseekv3_2024 %} {% cite openai_gptoss_github %} with many smaller blocks, where only a subset is activated for each token.
+
+
+<!-- <figure style="text-align: center;">
+    <img src="/images/DeepSeekMOE.png" width="434" height="244" />
+    <figcaption> MoE architecture of DeepSeek-V3 {% cite deepseekv3_2024 %}. </figcaption>
+</figure> -->
+
+
+<div style="display: flex; justify-content: center; align-items: flex-start; gap: 24px;">
+  <!-- <figure style="text-align: center; margin: 0;">
+    <img src="/images/moe_switch_transformer.png" width="347" height="195" />
+    <figcaption>MoE in Switch Transformer {% cite fedus2022switch %}.</figcaption>
+  </figure> -->
+
+  <!-- <figure style="text-align: center; margin: 0;">
+    <img src="/images/DeepSeekMOE2.png" width="325" height="195" />
+    <figcaption>MoE in DeepSeek-V3 {% cite deepseekv3_2024 %}.</figcaption>
+  </figure> -->
+  <figure style="text-align: center; margin: 0;">
+    <img src="/images/deepseekmoe2.png" width="549" height="233" />
+    <figcaption>MoE in DeepSeek-V3 {% cite deepseekv3_2024 %}.</figcaption>
+  </figure>
+</div>
+
+This sparsity significantly increases model capacity while keeping computation efficient. It enables faster and more scalable training, improves utilization of available FLOPs, and supports efficient parallelism by distributing experts across different devices.
+
+
+### Routing
+
+
+DeepSeekMoE introduces a hybrid design that combines shared experts with a gated mixture of routed experts:
+
+$$\begin{align}
+\mathbf{h}'_t
+&= \mathbf{u}_t
++ \sum_{i=1}^{N_s} \mathrm{FFN}^{(s)}_i(\mathbf{u}_t)
++ \sum_{i=1}^{N_r} g_{i,t}\,\mathrm{FFN}^{(r)}_i(\mathbf{u}_t), \notag \\[6pt]
+g_{i,t}
+&= \mathrm{Softmax}\!\left(\mathbf{u}_t^{\top} \mathbf{e}_i \mathrm{ \ with\ topK \ masking} \right), \notag \\
+% s_{i,t}
+% &= \mathrm{Sigmoid}\!\left(\mathbf{u}_t^{\top} \mathbf{e}_i\right). \notag
+\end{align}$$
+
+where $\mathbf{u_t}$ is the post-attention hidden state of the $t$-th token.
+
+Similarly, GPT-OSS {% cite openai_gptoss_github %} adopts a closely related routing mechanism:
+
+$$
+\begin{align}
+g_{i,t}
+&= \mathrm{Softmax}\!\left(z_{i,t} \mathrm{ \ with\ topK \ masking} \right) \notag \\
+z_{i,t}
+&= \mathbf{w}_i^{\top}\,\mathrm{RMSNorm}(\mathbf{x}_t) + b_i. \notag \\
+\end{align}$$
+
+### MoE in GPT-OSS
+
+In GPT-OSS, the MoE module is embedded directly inside the MLP block of each Transformer layer:
+
+```python
+class TransformerBlock(torch.nn.Module):
+    def __init__(self, ...):
+        super().__init__()
+        self.layer_idx = layer_idx
+        self.attn = AttentionBlock(config, layer_idx, device)
+        self.mlp = MLPBlock(config, device)
+
+    def forward(self, x):
+        x = self.attn(x)
+        x = self.mlp(x)
+        return x
+
+# Pre-normalization (RMSNorm)
+# Note: normalization adds <0.2% FLOPs but can reduce runtime by >20%;
+# bias is omitted for improved stability, consistent with modern Transformers.
+class RMSNorm(nn.Module):
+    def __init__(self, hidden_size, eps=1e-6):
+        super().__init__()
+        self.eps = eps
+        self.weight = nn.Parameter(torch.ones(hidden_size))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        # Root Mean Square normalization
+        rms = x.pow(2).mean(dim=-1, keepdim=True)
+        x = x * torch.rsqrt(rms + self.eps)
+        return self.weight * x
+```
+
+Below is a simplified version of GPT-OSS MoE in the MLPBlock, focusing on core routing and expert computations:
+
+```python
+class MLPBlock(nn.Module):
+    def __init__(self, hidden_size, intermediate_size, num_experts, experts_per_token, swiglu_limit):
+        super().__init__()
+        self.num_experts = num_experts
+        self.experts_per_token = experts_per_token
+        self.swiglu_limit = swiglu_limit
+
+        self.norm = RMSNorm(hidden_size) 
+        self.gate = nn.Linear(hidden_size, num_experts)
+
+        # Expert parameters (maybe loaded from checkpoint)
+        self.mlp1_weight = nn.Parameter(torch.empty(num_experts, 2 * intermediate_size, hidden_size))
+        self.mlp1_bias   = nn.Parameter(torch.empty(num_experts, 2 * intermediate_size))
+        self.mlp2_weight = nn.Parameter(torch.empty(num_experts, hidden_size, intermediate_size))
+        self.mlp2_bias   = nn.Parameter(torch.empty(num_experts, hidden_size))
+
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        u = self.norm(x)                              
+        logits = self.gate(u)                          
+
+        topk = torch.topk(logits, k=self.experts_per_token, dim=-1, sorted=True)
+        expert_idx = topk.indices                         
+        expert_w   = F.softmax(topk.values, dim=-1)       
+
+        W1 = self.mlp1_weight[expert_idx]                 # [B, K, 2M, H]
+        b1 = self.mlp1_bias[expert_idx]                   # [B, K, 2M]
+        h  = torch.einsum("bekh,bh->bek", W1, u) + b1     # [B, K, 2M]
+        h  = swiglu(h, limit=self.swiglu_limit)           # [B, K, M]
+
+        W2 = self.mlp2_weight[expert_idx]                 # [B, K, H, M]
+        b2 = self.mlp2_bias[expert_idx]                   # [B, K, H]
+        y  = torch.einsum("bekhm,bekm->bekh", W2, h) + b2 # [B, K, H]
+
+        out = torch.einsum("bekh,bek->bh", y, expert_w)   # [B, H]
+        return x + out
+```
+
+
+### Routing with REINFORCE
+
+
+The routing decision in MoE models can be formulated as a reinforcement learning (RL) problem, where the router acts as a policy that selects a subset of experts for each token based on its hidden representation, and downstream task performance provides the reward signal {% cite clark2022unified %}. While policy-gradient methods such as REINFORCE offer a principled formulation, they suffer from high variance, slow convergence, and poor scalability in large language models. 
+
+Alternative approaches include formulating routing as an optimal transport problem to achieve balanced expert assignment, or introducing stochastic perturbations {% cite shazeer2017outrageously %} to the gating mechanism to improve load balance and training stability.
+
+
+### Load Balancing
+
+A key challenge in MoE models is the load imbalance, where a few experts receive most tokens. To mitigate this issue, a differentiable load-balancing loss is commonly added to encourage uniform utilization and stable training {% cite fedus2022switch %}.
+
+$$
+\mathrm{\mathcal{L}_{\text{lb}}
+= \alpha K \sum_{k=1}^K \langle f_k, P_k \rangle,}
+$$
+
+where $\mathrm{f_k=\mathrm{Avg}(\mathbb{1}(\text{Argmax}(p(x))=k))}$ is the fraction of tokens routed to expert $k$ and $\mathrm{P_k=\mathrm{Avg}(p_k(x))}$ is the average fraction for expert $k$ in a batch.
+
+
+### Fine-Tuning
+
+
+During RL fine-tuning, MoE models can exhibit poor generalization due to over-specialized routing, policy collapse, or distribution shift amplified by sparse activation. Preventing overfitting in this regime remains an open problem. In practice, effective strategies include using more diverse fine-tuning data, constraining routing dynamics, and maintaining shared expert capacity.
+
+
+
+### Citation
+
+{% raw %}
+```bibtex
+@misc{deng2025MoE,
+  title   ={{Mixture of Experts: Essentials}},
+  author  ={Wei Deng},
+  journal ={A Sampler's Odyssey},
+  year    ={2025},
+  howpublished = {\url{https://weideng.org/posts/moe}}
+}
+```
+{% endraw %}]]></content><author><name>Wei Deng</name></author><category term="Transformer" /><summary type="html"><![CDATA[Mixture of experts (MoE) scales model parameters and improves generation quality without increasing per-token FLOPs. Despite the name, MoE doesn’t mean assembling human-like experts (e.g., finance or medicine). Instead, it replaces a big feedforward network (FFN) (Shazeer et al., 2017) (Fedus et al., 2022) (Team, 2024) (OpenAI, 2025) with many smaller blocks, where only a subset is activated for each token.]]></summary></entry><entry><title type="html">Sequence GAN Explained</title><link href="http://localhost:4000/posts/seqGAN/" rel="alternate" type="text/html" title="Sequence GAN Explained" /><published>2025-11-30T00:00:00-08:00</published><updated>2025-11-30T00:00:00-08:00</updated><id>http://localhost:4000/posts/seqGAN</id><content type="html" xml:base="http://localhost:4000/posts/seqGAN/"><![CDATA[Generative Adversarial Networks (GANs) {% cite goodfellow2014generative %} were once among the best generative models for image data. Their adversarial training enables the generator ($$\mathbf{G_{\theta}}$$) to produce high-fidelity samples that even a strong discriminator ($$\mathbf{D_{\phi}}$$) cannot distinguish. $$\mathbf{D_{\phi}}$$ and $$\mathbf{G_{\theta}}$$ play the minimax game:
+
+$$
+\begin{align}
+& \mathrm{\min_{G_{\theta}} \max_{D_{\phi}} \mathbb{E}_{x \sim p_{\text{data}}(x)} [\log D_{\phi}(x)]
++ \mathbb{E}_{z\sim G_{\theta}} [\log(1 - D_{\phi}(z))]}. \notag
+\end{align}
+$$
+
+ Despite this success, however, its generation of **discrete sequences** remains poorly understood due to:
+
+1. The loss of $$\mathbf{D_{\phi}}$$ from $$\mathbf{G_{\theta}}$$ samples is **non-differentiable** on discrete data;
+2. $$\mathbf{D_{\phi}}$$ cannot evaluate an **intermediate** state $$\mathrm{z_{1:t}}$$ unless $$\mathrm{t}$$ reaches the full sequence length $$\mathrm{T}$$. 
+
+
+### Sequence Generative Adversarial Nets (SeqGAN)
+
+
+SeqGAN resolves these issues by modeling the generator $$\mathbf{G_{\theta}}$$ as a policy model for sequence generation and using the discriminator $$\mathbf{D_{\phi}}$$ to provide the reward signal.
+
+**Intermediate state $$\mathrm{z_{1:t}}$$**: SeqGAN performs Monte Carlo rollouts using the policy model $$\mathrm{G_{\theta}}$$ to sample the remaining steps such as 
+
+$$
+\begin{align}
+& \mathrm{\{z_{1:T}^n\}_{n=1}^N \sim \text{Rollout}^{G_{\theta}}(z_{1:t}), \text{where}\ \  z_{1:t}^n=z_{1:t}}. \notag
+\end{align}
+$$
+
+<figure style="text-align: center;">
+    <img src="/images/seqGAN.png" width="550" height="200" />
+    <figcaption> $\mathbf{G_{\theta}}$ acts as a sequence-generation policy (trained by policy gradient); $\mathbf{D_{\phi}}$ provides the reward signals (trained by real and generated data) {% cite yu2017seqgan %}. </figcaption>
+</figure>
+
+**Non-differentiability**: Policy gradient methods {% cite williams1992simple %} are proposed to train $$\mathbf{G_{\theta}}$$ by shifting from the gradient of discrete actions to the probability space using the log-derivative trick:
+
+$$
+\begin{align}
+& \nabla_{\theta} \mathrm{\mathbb{E}_{z_{t}\sim G_{\theta}(\cdot\mid z_{1:t-1})}[D_{\phi}^t(z_{1:t})]=\mathbb{E}_{z_{t}\sim G_{\theta}(\cdot\mid z_{1:t-1})}[D_{\phi}^t(z_{1:t}) \nabla_{\theta} \log G_{\theta}(z_t\mid z_{1:t-1})]}, \label{pg}
+\end{align}
+$$
+
+where $$\mathrm{D_{\phi}^t}$$ is the intermediate reward signal estimated from Monte Carlo rollout samples:
+
+$$
+\begin{align}
+& \mathrm{D^t_{\phi}(z_{1:t})} = \begin{cases}
+\displaystyle 
+\mathrm{\frac{1}{N} \sum_{n=1}^N D_{\phi}(z_{1:T}^n),
+\quad z^{n}_{1:T} \sim \mathrm{Rollout}^{G_\theta}(z_{1:t})}, & \mathrm{t < T} \\[10pt]
+\mathrm{D_\phi(z_{1:t})}, & \mathrm{t = T.}
+\end{cases} \notag
+\end{align}
+$$
+
+The optimization of $$\mathbf{G_{\theta}}$$ is equivalent to maximizing the reward using policy gradients, as implied by \eqref{pg}:
+
+$$
+\begin{align}
+& \mathrm{R(\theta)=\sum_{t=1}^T \mathbb{E}_{z_{t}\sim G_{\theta}(\cdot\mid z_{1:t-1})}[D_{\phi}^t(z_{1:t})] \iff \nabla_{\theta} R(\theta)=\sum_{t=1}^T \mathbb{E}_{z_{t}\sim G_{\theta}(\cdot\mid z_{1:t-1})}[D_{\phi}^t(z_{1:t})\nabla_{\theta} \log G_{\theta}(z_t\mid z_{1:t-1})]}. \notag
+\end{align}
+$$
+
+
+
+
+
+
+<!-- On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes
+
+One-step Diffusion with Distribution Matching Distillation 
+https://arxiv.org/pdf/2311.18828 -->
+
+<!-- SeqGAN: Sequence Generative Adversarial Nets with Policy Gradient -->
+
+### Applications in On-Policy Distillation
+
+The above framework finds perfect applications in on-policy distillation {% cite ye2025blackbox %} {% cite zheng2025ultrafast %} to enable the distillation of domain-expert models or ultra-fast generators.
+
+The generator (policy model) can be the student LLM (fine-tuned Qwen) or dLLM; the discriminator(reward model) is the tweaked generator model with an extra prediction head; GPT or LLaDA can be the teacher model. The policy learning can be further enhanced by GRPO {% cite shao2024deepseekmath %} to reduce the variance.
+
+### Applications in Adversarial Preference Optimization (APO)
+
+
+Adversarial Preference Optimization (APO) {% cite Cheng24_APO %} introduces a SeqGAN-style or GAIL {% cite ho2016generative %} adversarial loop into modern LLM alignment. Instead of using a fixed reward model (RM), APO lets the policy (LLM) and reward model co-evolve: the LLM generates high-reward responses while the RM discriminates between golden data and model samples.
+
+APO formulates a Wasserstein GAN-like minimax objective:
+
+$$
+\begin{align}
+\mathrm{\min_{r_\phi}\max_{\pi_\theta}\ 
+\mathbb{E}_{y\sim\pi_\theta} \big[ r_\phi(x,y) \big]
+-
+\mathbb{E}_{y\sim P_{\text{gold}}} \big[ r_\phi(x,y) \big].}
+\end{align}
+$$
+
+Training alternates between updating the RM with real vs. model responses and updating the LLM with offline preference-optimization methods (DPO, RRHF, GRPO), requiring no extra human labels. Conceptually, APO is a preference-driven analog of SeqGAN/ GAIL, leveraging adversarial learning to align sequence models.
+
+
+<br><br><br>
+
+### Citation
+
+{% raw %}
+```bibtex
+@misc{deng2025seqGAN,
+  title   ={{Sequence GAN Explained}},
+  author  ={Wei Deng},
+  journal ={A Sampler's Odyssey},
+  year    ={2025},
+  howpublished = {\url{https://weideng.org/posts/seqGAN}}
+}
+```
+{% endraw %}]]></content><author><name>Wei Deng</name></author><category term="[&quot;Sampling&quot;, &quot;RL&quot;]" /><summary type="html"><![CDATA[Generative Adversarial Networks (GANs) (Goodfellow et al., 2014) were once among the best generative models for image data. Their adversarial training enables the generator (\(\mathbf{G_{\theta}}\)) to produce high-fidelity samples that even a strong discriminator (\(\mathbf{D_{\phi}}\)) cannot distinguish. \(\mathbf{D_{\phi}}\) and \(\mathbf{G_{\theta}}\) play the minimax game:]]></summary></entry><entry><title type="html">Notes on Training NanoChat</title><link href="http://localhost:4000/posts/nanochat/" rel="alternate" type="text/html" title="Notes on Training NanoChat" /><published>2025-11-15T00:00:00-08:00</published><updated>2025-11-15T00:00:00-08:00</updated><id>http://localhost:4000/posts/nanochat</id><content type="html" xml:base="http://localhost:4000/posts/nanochat/"><![CDATA[ChatGPT is now part of everyday life, and Karpathy’s NanoGPT {% cite nanochat %} offers a minimal codebase for learning how a small GPT is trained. After studying NanoChat, I gathered the key techniques that helped me. These brief notes are for myself and anyone seeking a simple starting point to build a tiny ChatGPT.
+
+
+## nanogpt: Model, Engine, Dataloader, Tokenizer
+
+
+### gpt.py: Inside the Lightweight GPT Architecture
+
+
+**MQA + RoPE** NanoChat employs multi-query attention (MQA) [\[Link\]](https://www.weideng.org/posts/inside_transformers/) to significantly reduce KV cache memory usage during inference. It further incorporates rotary positional embeddings (RoPE) to enhance long-context generalization and enable extrapolation to unseen sequence lengths.
+
+```python
+@dataclass
+class GPTConfig:
+    ...
+    # n_kv_head == n_head: MHA
+    # n_kv_head <  n_head: MQA
+    n_head: int = 6 # number of query heads
+    n_kv_head: int = 6 # number of key/value heads (MQA)
+
+def apply_rotary_emb(x, cos, sin):
+    assert x.ndim == 4  # multihead attention
+    d = x.shape[3] // 2
+    x1, x2 = x[..., :d], x[..., d:] # split up last time into two halves
+    y1 = x1 * cos + x2 * sin # rotate pairs of dims
+    y2 = x1 * (-sin) + x2 * cos
+    out = torch.cat([y1, y2], 3) # re-assemble
+    out = out.to(x.dtype) # ensure input/output dtypes match
+    return out
+
+class CausalSelfAttention(nn.Module):
+    def __init__(self, config, layer_idx):
+        ...
+        self.c_q = nn.Linear(self.n_embd, self.n_head * self.head_dim, bias=False)
+        self.c_k = nn.Linear(self.n_embd, self.n_kv_head * self.head_dim, bias=False)
+        self.c_v = nn.Linear(self.n_embd, self.n_kv_head * self.head_dim, bias=False)
+        self.c_proj = nn.Linear(self.n_embd, self.n_embd, bias=False)
+
+    def forward(self, x, cos_sin, kv_cache):
+        B, T, C = x.size()
+        # training:  T = sequence length
+        # inference: T = 1, usually
+
+        # Project the input to get queries, keys, and values
+        q = self.c_q(x).view(B, T, self.n_head, self.head_dim)
+        k = self.c_k(x).view(B, T, self.n_kv_head, self.head_dim)
+        v = self.c_v(x).view(B, T, self.n_kv_head, self.head_dim)
+
+        # Apply Rotary Embeddings to queries and keys to get relative positional encoding
+        cos, sin = cos_sin
+        q, k = apply_rotary_emb(q, cos, sin), apply_rotary_emb(k, cos, sin) # QK rotary embedding
+        q, k = norm(q), norm(k) # QK norm
+        # make head be batch dim, i.e. (B, T, H, D) -> (B, H, T, D)
+        q, k, v = q.transpose(1, 2), k.transpose(1, 2), v.transpose(1, 2) 
+        is_inference = kv_cache is not None
+        if is_inference:
+            k, v = kv_cache.insert_kv(self.layer_idx, k, v)
+        # Equivalent manual implementation would be:
+        #   att = q @ k.transpose(-2, -1) / sqrt(D)
+        #   mask = torch.triu(
+        #       torch.ones(T, T, device=att.device),
+        #       diagonal=1
+        #   ).bool()
+        #
+        #   att = att.masked_fill(mask, -inf)
+        #   att = softmax(att)
+        #   y = att @ v
+        y = F.scaled_dot_product_attention(q, k, v, 
+                                           is_causal=not is_inference, 
+                                           enable_gqa=(self.n_kv_head != self.n_head)) 
+        y = y.transpose(1, 2).contiguous().view(B, T, C)
+        y = self.c_proj(y)
+        return y
+```
+
+**AdamW + Muon** NanoChat adopts a hybrid optimization strategy, using AdamW for the lightweight parameters in the embedding and output layers, and the SVD-inspired Muon optimizer for smoother and more stable training of the Transformer blocks.
+
+```python
+class Block(nn.Module):
+    def __init__(self, config, layer_idx):
+        super().__init__()
+        self.attn = CausalSelfAttention(config, layer_idx)
+        self.mlp = MLP(config)
+
+    def forward(self, x, cos_sin, kv_cache):
+        x = x + self.attn(norm(x), cos_sin, kv_cache)
+        x = x + self.mlp(norm(x))
+        return x
+
+class GPT(nn.Module):
+    def __init__(self, config):
+        ...
+        self.transformer = nn.ModuleDict({
+            "wte": nn.Embedding(config.vocab_size, config.n_embd),
+            "h": nn.ModuleList([Block(config, layer_idx) for layer_idx in range(config.n_layer)]),
+        })
+        self.lm_head = nn.Linear(config.n_embd, config.vocab_size, bias=False) # pay attention, output is vocab_size
+    
+    def setup_optimizers(self, unembedding_lr=0.004, embedding_lr=0.2, matrix_lr=0.02, weight_decay=0.0):
+        ...
+        matrix_params = list(self.transformer.h.parameters())
+        embedding_params = list(self.transformer.wte.parameters())
+        lm_head_params = list(self.lm_head.parameters())
+        # Scale the LR for the AdamW parameters by ∝1/√dmodel (having tuned the LRs for 768 dim model)
+        dmodel_lr_scale = (model_dim / 768) ** -0.5
+        adam_groups = [
+            dict(params=lm_head_params, lr=unembedding_lr * dmodel_lr_scale),
+            dict(params=embedding_params, lr=embedding_lr * dmodel_lr_scale),
+        ]
+        ...
+        adamw_optimizer = AdamWFactory(adam_groups, **adamw_kwargs)
+        ...
+        muon_optimizer = MuonFactory(matrix_params, **muon_kwargs)
+        optimizers = [adamw_optimizer, muon_optimizer]
+        ...
+        return optimizers
+```
+
+### engine.py: Running the Chat Engine
+
+The Engine class handles autoregressive text generation with efficient KV-cache reuse and multi-sample decoding. It also supports tool-augmented generation — detecting `<|python_start|>` and `<|python_end|>` code blocks, safely evaluating expressions via a built-in calculator, and injecting the computed results back into the output stream.
+
+
+
+```python
+class RowState:
+    # Per-row state tracking during generation
+    def __init__(self, current_tokens=None):
+        ...
+        # Why do we need forced_tokens: allow to inject non-model outputs into the token stream 
+        # For a prompt: <|python_start|>2 + 3 * (4 - 1)<|python_end|>
+        # The engine detects this Python block, evaluates it → 11,
+        # and encodes that result as tokens:
+        self.forced_tokens = deque() # Queue of tokens to force inject 
+        ...
+        self.python_expr_tokens = [] # Tokens of the current python expression
+
+class Engine:
+    @torch.inference_mode() # disables gradient tracking and reduces memory + compute overhead
+    def generate(self, tokens, num_samples=1, max_tokens=None, temperature=1.0, top_k=None, seed=42):
+        ...
+        # Get the special tokens we need to coordinate the tool use state machine
+        get_special = lambda s: self.tokenizer.encode_special(s)
+        python_start = get_special("<|python_start|>") # <|.|> ensures just one token
+        python_end = get_special("<|python_end|>")
+        output_start = get_special("<|output_start|>")
+        output_end = get_special("<|output_end|>")
+        assistant_end = get_special("<|assistant_end|>") # if sampled, ends row
+        bos = self.tokenizer.get_bos_token_id() # if sampled, ends row
+
+        # 1) Run a batch 1 prefill of the prompt tokens
+        m = self.model.config
+        kv_model_kwargs = {"num_heads": m.n_kv_head, "head_dim": m.n_embd // m.n_head, "num_layers": m.n_layer}
+        kv_cache_prefill = KVCache( 
+            batch_size=1,
+            seq_len=len(tokens),
+            **kv_model_kwargs,
+        ) # only need one KV cache since there is only one prompt
+        ids = torch.tensor([tokens], dtype=torch.long, device=device)
+        logits = self.model.forward(ids, kv_cache=kv_cache_prefill)
+        logits = logits[:, -1, :]
+        next_ids = sample_next_token(logits, rng, temperature, top_k)  # (B, 1)
+        sampled_tokens = next_ids[:, 0].tolist() # tokens if batch > 1 otherwise token
+
+        # 2) Replicate the KV cache for each sample/row
+        kv_length_hint = (len(tokens) + max_tokens) if max_tokens is not None else self.model.config.sequence_len
+        kv_cache_decode = KVCache(
+            batch_size=num_samples,
+            seq_len=kv_length_hint, # use max_tokens instead of len(tokens)+1 to avoid re-initialize everytime
+            **kv_model_kwargs,
+        )
+        kv_cache_decode.prefill(kv_cache_prefill)
+        del kv_cache_prefill # no need to keep this memory around
+
+        # 3) Initialize states for each sample
+        row_states = [RowState(tokens.copy()) for _ in range(num_samples)] # different memory addresses
+
+        # 4) Main generation loop
+        num_generated = 0
+        first_iteration = True
+        while True:
+            # Stop condition: max tokens reached or all rows are completed
+            ...
+
+            # Get sampled tokens - either from prefill or from forward pass
+            if not first_iteration:
+                ...
+                # Forward the model and get the next token for each row
+                logits = self.model.forward(ids, kv_cache=kv_cache_decode)  # (B, T, vocab_size)
+                logits = logits[:, -1, :]  # (B, vocab_size) at last time step
+                next_ids = sample_next_token(logits, rng, temperature, top_k)  # (B, 1)
+                sampled_tokens = next_ids[:, 0].tolist()
+
+            # Process each row: choose the next token, update state, optional tool use
+            token_column = [] # contains the next token id along each row
+            for i, state in enumerate(row_states):
+                # Select the next token in this row
+                is_forced = len(state.forced_tokens) > 0 # tokens waiting to be forced in deque?
+                ...
+                next_token = state.forced_tokens.popleft() if is_forced else sampled_tokens[i]
+                token_column.append(next_token)
+                # Update the state of this row to include the next token
+                state.current_tokens.append(next_token)
+                # On <|assistant_end|> or <|bos|>, mark the row as completed
+                if next_token == assistant_end or next_token == bos:
+                    state.completed = True
+                # Handle tool logic
+                if next_token == python_start:
+                    state.in_python_block = True
+                    state.python_expr_tokens = []
+                elif next_token == python_end and state.in_python_block:
+                    state.in_python_block = False
+                    if state.python_expr_tokens:
+                        expr = self.tokenizer.decode(state.python_expr_tokens)
+                        result = use_calculator(expr) # avoid __import__('os').system('rm -rf /') ...
+                        if result is not None:
+                            result_tokens = self.tokenizer.encode(str(result))
+                            state.forced_tokens.append(output_start)
+                            state.forced_tokens.extend(result_tokens)
+                            state.forced_tokens.append(output_end)
+                    state.python_expr_tokens = []
+                elif state.in_python_block:
+                    state.python_expr_tokens.append(next_token)
+            ...
+            ids = torch.tensor(token_column, dtype=torch.long, device=device).unsqueeze(1)
+```
+
+#### tokenizer.py: Reducing the Tokenizer Space
+
+English has ~170k common words and adding variants, punctuation, slang, numbers, and code tokens leads to millions of unique words, which ends up with a huge embedding matrix. BPE tokenizers reuse subwords (like comput, ation) to cover the space compactly — typically 30k–100k tokens total.
+
+Here’s a quick view of how BPE learns. Take the tiny dataset `hello hello` and `world hello`. The tokenizer begins at the character level: `h e l l o`, etc. It then repeatedly merges the **most frequent** adjacent characters—first `l l → ll` (3 times), then `e ll → ell`, then `h ell → hell`, and so on. After a few rounds, `hello` becomes a single token. The same process turns `world` into a token. In the end, BPE discovers `hello` and `world` as its core learned units.
+
+Here is an OpenAI link that shows [how tokenizer works](https://platform.openai.com/tokenizer).
+
+```python
+SPLIT_PATTERN = (
+    r"""'(?i:[sdmt]|ll|ve|re)|[^\r\n\p{L}\p{N}]?+\p{L}+|\p{N}{1,2}| """
+    r"""?[^\s\p{L}\p{N}]++[\r\n]*|\s*[\r\n]|\s+(?!\S)|\s+"""
+)
+...
+@classmethod
+def train_from_iterator(cls, text_iterator, vocab_size):
+    # train from an iterator of text
+    tokenizer = HFTokenizer(BPE(
+        byte_fallback=True, # needed!
+        unk_token=None,
+        fuse_unk=False,
+    ))
+    tokenizer.normalizer = None
+    gpt4_split_regex = Regex(SPLIT_PATTERN) # huggingface demands that you wrap it in Regex!!
+    tokenizer.pre_tokenizer = pre_tokenizers.Sequence([
+        pre_tokenizers.Split(pattern=gpt4_split_regex, behavior="isolated", invert=False),
+        pre_tokenizers.ByteLevel(add_prefix_space=False, use_regex=False)
+    ])
+    # Decoder: ByteLevel (it pairs together with the ByteLevel pre-tokenizer)
+    tokenizer.decoder = decoders.ByteLevel()
+    ...
+    trainer = BpeTrainer(
+        vocab_size=vocab_size,
+        show_progress=True,
+        min_frequency=0, # no minimum frequency
+        initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
+        special_tokens=SPECIAL_TOKENS,
+    )
+    # Kick off the training
+    tokenizer.train_from_iterator(text_iterator, trainer)
+    return cls(tokenizer)
+```
+
+### dataloader.py: From Parquet Files to Tokenizer Batches
+
+```python
+# 1) Parquet files (indexed by pq_idx)
+#     pq_idx = 0  →  part-00000.parquet
+#     pq_idx = 1  →  part-00001.parquet
+#     pq_idx = 2  →  part-00002.parquet   ← example below
+
+# 2) Zoom into part-00002.parquet (pq_idx = 2)
+#     ┌── part-00002.parquet ────────────────────────────────┐
+#     │ RowGroup 0 (rg_idx = 0) → text: [t0,  ..., t9]       │
+#     │ RowGroup 1 (rg_idx = 1) → text: [t10, ..., t19]      │
+#     │ RowGroup 2 (rg_idx = 2) → text: [t20, ..., t29]      │
+#     │ RowGroup 3 (rg_idx = 3) → text: [t30, ..., t39]      │
+#     └──────────────────────────────────────────────────────┘
+#     (Each RowGroup is just a list of text lines.)
+
+# 3) Distributed training (world_size = 2)
+#     GPU0 (rank = 0) → picks RowGroups: 0, 2, ...
+#     GPU1 (rank = 1) → picks RowGroups: 1, 3, ...
+
+#     Example for GPU0:
+#         rg_idx = 0
+#         batch = [t0, t1, t2, ..., t9]       # 10 text lines
+
+
+# 4) Split one RowGroup into small doc_batches (for tokenizer)
+#     Suppose tokenizer_batch_size = 4.
+#     Then batch (10 lines) becomes:
+#         batch[0:4]  → doc_batch_0
+#         batch[4:8]  → doc_batch_1
+#         batch[8:10] → doc_batch_2
+#     Each doc_batch is sent to:
+#         tokenizer.encode(doc_batch)
+
+def tokenizing_distributed_data_loader_with_state(
+    B, T, split, tokenizer_threads=4, tokenizer_batch_size=128, device="cuda", resume_state_dict=None
+):
+    ...
+    ddp, ddp_rank, ddp_local_rank, ddp_world_size = get_dist_info()
+    def document_batches():
+        parquet_paths = list_parquet_files()
+        ...
+        resume_pq_idx = resume_state_dict["pq_idx"] if resume_state_dict is not None else 0
+        resume_rg_idx = resume_state_dict["rg_idx"] if resume_state_dict is not None else None
+        pq_idx = resume_pq_idx # we kick off parquet files at the resume index (or by default just 0)
+        while True: # iterate infinitely (multi-epoch)
+            while pq_idx < len(parquet_paths): # iterate over all parquet files
+                filepath = parquet_paths[pq_idx]
+                pf = pq.ParquetFile(filepath)
+                # Start from resume point if resuming on same file, otherwise from DDP rank
+                # I know this state resumption is a little bit tricky and a little bit hacky... sigh.
+                if resume_rg_idx is not None:
+                    base_idx = resume_rg_idx // ddp_world_size # in units of ddp_world_size
+                    base_idx += 1 # advance by 1 so that we definitely don't repeat data after resuming
+                    rg_idx = base_idx * ddp_world_size + ddp_rank
+                    resume_rg_idx = None # set to None as we only want to do this a single time
+                else:
+                    rg_idx = ddp_rank
+                while rg_idx < pf.num_row_groups:
+                    rg = pf.read_row_group(rg_idx)
+                    batch = rg.column('text').to_pylist() # each batch is a parquet group, e.g. 1024 rows
+                    # the tokenizer encode might want to go in even smaller batches, e.g. 128 rows
+                    for i in range(0, len(batch), tokenizer_batch_size):
+                        yield batch[i:i+tokenizer_batch_size], (pq_idx, rg_idx)
+                    rg_idx += ddp_world_size # advance to the next row group (in DDP)
+                pq_idx += 1 # advance to the next parquet file
+```
+
+This code streams raw text from Parquet files and tokenizes it into one long continuous token sequence. They take a chunk of tokens, use scratch[:-1] as the input, and use scratch[1:] (the same tokens shifted one step) as the labels.
+```python
+def tokenizing_distributed_data_loader_with_state():
+    ...
+    batches = document_batches()
+    needed_tokens = B * T + 1 # +1 is because we also need the target at the last token
+    ...
+    token_buffer = deque() # we stream tokens on the right and pop from the left
+    while True:
+        # Accumulate enough tokens for one iteration before yielding.
+        while len(token_buffer) < needed_tokens:
+            doc_batch, (pq_idx, rg_idx) = next(batches)
+            token_lists = tokenizer.encode(doc_batch, prepend=bos_token, num_threads=tokenizer_threads)
+            for tokens in token_lists:
+                token_buffer.extend(tokens)
+        # Move tokens from the deque into the scratch buffer
+        tokens = [token_buffer.popleft() for _ in range(needed_tokens)]
+        ...
+        scratch = torch.tensor(tokens, dtype=torch.long, pin_memory=use_cuda_optimizations) 
+        # Create the inputs/targets as 1D tensors
+        inputs_cpu = scratch[:-1]
+        targets_cpu = scratch[1:]
+        # Reshape to 2D and move to GPU async
+        inputs = inputs_cpu.view(B, T).to(device=device, non_blocking=use_cuda_optimizations)
+        targets = targets_cpu.view(B, T).to(device=device, non_blocking=use_cuda_optimizations)
+        state_dict = {"pq_idx": pq_idx, "rg_idx": rg_idx} # for approximately resume training
+        yield inputs, targets, state_dict
+```
+
+
+
+
+### execution.py: Sandboxed Code Execution
+
+
+```python
+def _unsafe_execute(code: str, timeout: float, maximum_memory_bytes: Optional[int], result_dict):
+    """Execute code in a subprocess with safety guards. Results are written to result_dict."""
+    ...
+
+def execute_code(
+    code: str,
+    timeout: float = 5.0, # 5 seconds default
+    maximum_memory_bytes: Optional[int] = 256 * 1024 * 1024, # 256MB default
+) -> ExecutionResult:
+    """
+    Execute Python code in a sandboxed environment.
+
+    Example:
+        >>> result = execute_code("print('hello world')")
+        >>> result.success
+        True
+        >>> result.stdout
+        'hello world\\n'
+    """
+
+    manager = multiprocessing.Manager()
+    result_dict = manager.dict()
+
+    p = multiprocessing.Process(
+        target=_unsafe_execute,
+        args=(code, timeout, maximum_memory_bytes, result_dict)
+    )
+    p.start()
+    p.join(timeout=timeout + 1)
+
+    if p.is_alive():
+        p.kill()
+        return ExecutionResult(
+            success=False,
+            stdout="",
+            stderr="",
+            error="Execution timed out (process killed)",
+            timeout=True,
+            memory_exceeded=False,
+        )
+    ...
+    return ExecutionResult(
+        success=result_dict["success"],
+        stdout=result_dict["stdout"],
+        stderr=result_dict["stderr"],
+        error=result_dict["error"],
+        timeout=result_dict["timeout"],
+        memory_exceeded=result_dict["memory_exceeded"],
+    )
+```
+
+
+### core_eval.py: Task Evaluation Logic
+
+
+```python
+# 1) For each data example (item)
+#     Optionally sample few-shot examples (excluding this item).
+
+# 2) Render prompts (depends on task_type)
+#     - MC:
+#         [Context] + Delimiter + Choice A
+#         [Context] + Delimiter + Choice B
+#         ...
+#     - Schema:
+#         Context_1 + Delimiter + Continuation
+#         Context_2 + Delimiter + Continuation
+#         ...
+#     - LM:
+#         prompt_without = Context + Delimiter
+#         prompt_with    = Context + Delimiter + Continuation
+
+# 3) Tokenize prompts and locate the continuation span
+#     - MC:    continuation = tokens after common prefix
+#     - Schema: continuation = tokens in common suffix
+#     - LM:     continuation = tokens added by prompt_with
+
+#     Produce:
+#         tokens, start_idx[i], end_idx[i]
+
+# 4) Batch + pad sequences
+#     input_ids = stack_sequences(tokens)
+#     If model has max_seq_len → crop from left and shift indices.
+
+# 5) Forward model
+#     losses, predictions = forward_model(model, input_ids)
+#     losses:      per-token cross entropy
+#     predictions: argmax tokens
+
+# 6) Decide correctness
+#     - LM:
+#         Compare predicted continuation tokens with ground truth.
+#     - MC / Schema:
+#         For each option:
+#             score_i = mean(losses[i, si-1 : ei-1])
+#         Pick lowest score; compare with gold.
+
+# 7) Distributed evaluation
+#     Each rank handles a stride of examples.
+#     dist.all_reduce to combine results.
+#     Final accuracy = mean(correct).
+```
+
+#### loss_eval.py: Byte-Normalized Loss
+
+The loss computes bits-per-byte (BPB) by summing token NLLs and normalizing by the total raw-text bytes represented by valid targets. It excludes special tokens and ignore_index entries to keep the metric tokenizer-independent.
+
+
+## scripts: Training, Mid-train, SFT, RL, and Eval Pipeline
+
+
+### base_train.py: Base Pretrain Script
+
+
+<figure style="text-align: center;">
+    <img src="/images/model_pars_vs_FLOPs.png" width="600" height="321" />
+    <figcaption> Scaling Laws: Model parameters v.s. FLOPs {% cite deepmind2023_compute_optimal_llm %}. </figcaption>
+</figure>
+
+#### Budget Planning
+
+
+```bash
+batch_per_gpu = 64 sequences
+seq_len = 2048
+world_size = 8 GPUs
+grad_accum_steps = 1
+```
+
+By Chinchilla scaling laws {% cite deepmind2023_compute_optimal_llm %}, to train a 1B model, we can choose 
+
+```bash
+Model: 1B params
+Data:  ~20B tokens # scaling law
+Compute: ~10^20 FLOPs # scaling law - figure
+
+world_size = 8 GPUs
+batch_per_gpu = 64 sequences
+seq_len = 2048
+grad_accum_steps = 1
+```
+
+
+Then tokens per training step:
+
+$$
+\begin{align}
+    &\text{Training compute per token: } \mathrm{FLOPs/token} \approx 6 \times 10^9 \notag \\
+    &\text{Tokens per step: } 8 \times 64 \times 2048 \approx 10^6 \notag \\
+    &\text{Compute per step: FLOPs/token} \times \text{Tokens per step} \approx 6 \times 10^{15} \notag \\
+    &\text{8 H100 FLOPs per step: } 8 \times 10^{15} \notag \\
+    &\text{MFU: } \frac{6 \times 10^{15}}{8 \times 10^{15}} \approx 75\%. \notag
+\end{align}
+$$
+
+The num_iterations can be set to
+
+$$\begin{align}
+    \text{steps}=\frac{20,000,000,000}{1,048,576​}≈19,100. \notag
+\end{align}$$
+
+A more comprehensive cost evaluation can be seen in [\[Link\]](https://github.com/mosaicml/llm-foundry/tree/main/scripts/train/benchmarking).
+
+The peak performance of NVIDIA GPU is shown in the datasheet of [\[Link\]](https://www.nvidia.com/en-us/data-center/h100/).
+
+#### FLOPS are not runtime (CS 336, Tatsu)
+
+| Class | FLOP | Runtime | 
+|:--------:|:--------:|:---------:|
+| Tensor contraction | 99.5% | 61.0% |  
+| Stat. normalization | 0.17% | 25.5% |  
+| Element-wise | 0.03% | 13.5% |  
+
+
+
+```python
+if num_iterations > 0:
+    print0(f"Using user-provided number of iterations: {num_iterations:,}")
+elif target_flops > 0:
+    # calculate the number of iterations from the target flops
+    num_iterations = round(target_flops / (num_flops_per_token * total_batch_size))
+    print0(f"Calculated number of iterations from target FLOPs: {num_iterations:,}")
+elif target_param_data_ratio > 0:
+    # calculate the number of iterations from the target param data ratio
+    target_tokens = target_param_data_ratio * num_params
+    num_iterations = target_tokens // total_batch_size
+    print0(f"Calculated number of iterations from target data:param ratio: {num_iterations:,}")
+else:
+    raise ValueError("No training horizon specified")
+total_tokens = total_batch_size * num_iterations
+print0(f"Total number of training tokens: {total_tokens:,}")
+print0(f"Tokens : Params ratio: {total_batch_size * num_iterations / num_params:.2f}") # Chinchilla is ~20
+print0(f"Total training FLOPs estimate: {num_flops_per_token * total_tokens:e}")
+```
+
+Hyperparameters
+
+Learning rate schedule
+```bash
+1. gently warm up the learning rate
+2. keep it flat at its maximum for most of training
+3. linearly decay it to a small final value for stable convergence.
+```
+Momentum schedule Muon optimizer: 0.85 to stabilize early training
+```python
+def get_muon_momentum(it):
+    frac = min(it / 300, 1)
+    momentum = (1 - frac) * 0.85 + frac * 0.95
+    return momentum
+```
+
+
+The **main training loop** runs the full training process:
+
+
+- *1. Gradient Accumulation*
+
+- *2. Automatic Mixed Precision (AMP)*
+
+Use `torch.autocast` with bfloat16 to speed up training and reduce memory usage.
+
+- *3. Learning-Rate Scheduling + Muon Momentum Warmup* 
+
+- *4. Gradient Clipping*
+
+- *5. Next-Batch Prefetching*
+
+CPU loads the next batch while GPU computes the current one:
+
+```python
+with autocast_ctx:
+    loss = model(x, y)
+loss.backward()
+
+x, y, dataloader_state_dict = next(train_loader)
+```
+
+- *6. Distributed Synchronization (DDP all_reduce + synchronize)*
+
+Because mid-training uses a mixture task with variable-length conversations, each GPU may reach the end of its portion of the dataset at different times. Without $$\text{dist.all_reduce(last_step_tensor, MAX)}$$, one GPU may stop (because it hit the dataset end) while others continue training — causing the entire distributed job to deadlock. This reduction broadcasts the earliest stop signal so all GPUs exit the loop together.
+
+- *7. torch.compile*
+
+- *8. Evaluation Hooks*
+
+```bash
+1. evaluates validation bpb;
+2. computes the CORE metric;
+3. samples model outputs for eye-ball sanity check
+4. save checkpoints.
+```
+
+- *9. EMA*
+It keeps a smoothed training loss using an exponential moving average (EMA):
+```python
+smooth_train_loss = ema_beta * smooth_train_loss + (1 - ema_beta) * train_loss.item()
+```
+
+- *10. Checkpointing with Full Training State*
+
+```bash
+1. model weights
+2. optimizer states
+3. data loader state
+4. loop state (loss, time, etc.) to fully resume training.
+```
+
+After every step, it calls *synchronize()* and logs key stats (loss, throughput, MFU, FLOPs, etc.) and continues until all planned iterations are completed.
+
+
+### mid_train.py: Skill-Oriented LM Refinement (Next-Token Style)
+<!-- 
+Pretraining focuses on next-token prediction, whereas SFT uses labeled instruction–response pairs to teach models how to follow user prompts, such as producing exact answers in GSM8K or code that passes unit tests in MBPP.a -->
+
+
+```python
+train_dataset = TaskMixture([
+    SmolTalk(split="train"), # 460K rows of general conversations
+    MMLU(subset="auxiliary_train", split="train"), # 100K rows of multiple choice problems drawn from ARC, MC_TEST, OBQA, RACE
+    GSM8K(subset="main", split="train"), # 8K rows teaching simple math and (calculator) tool use
+    CustomJSON(filepath=identity_conversations_filepath), # 1000 rows of synthetic identity conversations
+    CustomJSON(filepath=identity_conversations_filepath), # let's do 2 epochs of these
+    SimpleSpelling(size=200000, split="train"), # 200K rows of Simple Spelling (e.g. spell the word 'apple')
+    SpellingBee(size=80000, split="train"), # 80K rows of Spelling Bee (e.g. how many 'r' are in 'strawberry'?)
+]) # total: 460K + 100K + 8K + 200K + 80K = 848K rows
+```
+
+
+
+
+
+
+
+Techniques used in **the mid-training loop**:
+
+- *1. Gradient Accumulation*
+
+- *2. Automatic Mixed Precision (AMP)*
+
+Use `torch.autocast` with bfloat16 to speed up training and reduce memory usage.
+
+- *3. Learning-Rate Scheduling + Muon Momentum Warmup*
+
+Flat for first 80% of progress, then linear decay to 0
+
+init_lr_frac = 1.0
+
+- *4. Gradient Clipping*
+
+- *5. Next-Batch Prefetching*
+
+CPU loads the next batch while GPU computes the current one:
+
+```python
+with autocast_ctx:
+    loss = model(x, y)
+loss.backward()
+
+# Prefetch the next batch while GPU is still busy
+x, y = next(train_loader)
+```
+
+- *6. Distributed Synchronization (DDP all_reduce + synchronize)*
+
+Because mid-training uses a mixture task with variable-length conversations, each GPU may reach the end of its portion of the dataset at different times. Without $$\text{dist.all_reduce(last_step_tensor, MAX)}$$, one GPU may stop (because it hit the dataset end) while others continue training — causing the entire distributed job to deadlock. This reduction broadcasts the earliest stop signal so all GPUs exit the loop together.
+
+- *7. torch.compile*
+
+- *8. Multi-Task Training Mixture*
+
+- *9. EMA*
+It keeps a smoothed training loss using an exponential moving average (EMA):
+```python
+smooth_train_loss = ema_beta * smooth_train_loss + (1 - ema_beta) * train_loss.item()
+```
+
+
+### chat_sft.py: Supervised Fine-Tuning (SFT) for Chat
+
+Pretrain/mid-train data:
+```bash
+Input:  "The capital of France is Pa"
+Target: "r"
+```
+
+SFT data
+```bash
+Input:  "<user> What is the capital of France?"
+Output: "<assistant> The capital of France is Paris."
+Target tokens = assistant’s answer only.
+```
+
+Data mixture is smaller and more “exam/chat” flavored:
+```python
+train_ds = TaskMixture([
+    ARC("ARC-Easy", "train"),
+    ARC("ARC-Challenge", "train"),
+    GSM8K("main", "train"),
+    SmolTalk("train", stop=10_000),
+    CustomJSON(identity_conversations),
+    SimpleSpelling(size=300),
+    SpellingBee(size=300),
+])
+```
+
+
+Techniques used in **the SFT loop**:
+
+- *1. Gradient Accumulation*
+
+- *2. Automatic Mixed Precision (AMP)*
+
+- *3. Learning-Rate Scheduling + Small SFT LR*
+
+init_lr_frac = 0.02. Then linearly decays to 0 over all SFT steps.
+
+- *4. Assistant-Only Supervision (Masked Targets)*
+
+Only assistant tokens contribute to the loss; other tokens are masked to -1:
+```python
+pad_token_id = tokenizer.encode_special("<|assistant_end|>")
+
+ids, mask = tokenizer.render_conversation(doc)
+...
+row_targets = ids_tensor[1:]
+mask_tensor = torch.tensor(mask[1:], dtype=torch.long)
+row_targets[mask_tensor == 0] = -1  # ignore non-assistant positions
+
+```
+- *5. Variable-Length Conversation Batching with Padding*
+
+```python
+ncols = max(len(ids) for ids, mask in batch) - 1
+inputs = torch.full((nrows, ncols), pad_token_id, dtype=torch.long)
+targets = torch.full((nrows, ncols), -1, dtype=torch.long)
+
+# fill row-by-row, shorter rows remain padded
+inputs[i, :n-1] = ids_tensor[:-1]
+targets[i, :n-1] = row_targets
+```
+
+- *6. Distributed Training + Aggregation (DDP all_reduce)*
+
+```python
+num_tokens += (train_targets >= 0).sum()
+if ddp:
+    dist.all_reduce(num_tokens, op=dist.ReduceOp.SUM)
+```
+
+- *7. Periodic Validation on Chat Data*
+
+- *8. Inline Task Metrics (MMLU, ARC) via Engine*
+
+
+### chat_rl.py: Reinforcement learning on GSM8K via "GRPO" (REINFORCE)
+
+The core logic implements a lightweight GRPO objective with no trust region and no PPO ratio/clip.
+
+$$\begin{align}
+\mathrm{\max_{\theta} \;\; 
+\mathbb{E}_{\mathbf{a} \sim \pi_\theta}\Bigg[
+\sum_{t=1}^{T} \mathbf{1}_{\text{mask}_t=1} A_t \,\log \pi_\theta(a_t \mid s_t)
+\Bigg]},\notag
+\end{align}$$
+
+where $$\mathrm{A_t = R - \mu}$$, $\mathrm{a_t}$ is the generated token at step $\mathrm{t}$, 
+$\mathrm{s_t}$ is its preceding prefix, and $\mathrm{A_t}$ denotes the **token-level** advantage, we still need mask since we only evaluate the generated answers.
+
+```python
+def get_input_target_reward_advatnage_batch():
+    ...
+    for sampling_step in range(num_sampling_steps):
+        ...
+        generated_token_sequences.extend(generated_token_sequences_batch)
+        masks.extend(masks_batch)
+    # Calculate the rewards for each sample
+    rewards = []
+    for sample_tokens in generated_token_sequences:
+        generated_tokens = sample_tokens[prefix_length:]
+        generated_text = tokenizer.decode(generated_tokens)
+        reward = train_task.reward(conversation, generated_text)
+        rewards.append(reward)
+    # Pad the sequences so that their lengths (in time) match
+    padded_generated_token_sequences = ...
+    padded_masks = ...
+    # Stack up the sequences and masks into PyTorch tensors
+    ids = torch.tensor(padded_generated_token_sequences, dtype=torch.long, device=device)
+    mask_ids = torch.tensor(padded_masks, dtype=torch.long, device=device)
+    # Generate autoregressive inputs and targets to the Transformer
+    inputs = ids[:, :-1]
+    targets = ids[:, 1:].clone() # clone to avoid in-place modification:
+    targets[mask_ids[:, 1:] == 0] = -1 # <-- inplace modification right here. -1 is the ignore index
+    rewards = torch.tensor(rewards, dtype=torch.float, device=device)
+    # Calculate the advantages by simply subtracting the mean (instead of z-score (x-mu)/sigma)
+    mu = rewards.mean()
+    advantages = rewards - mu
+    # yield inputs/targets as (B, T) of ids and rewards as (B,) of floats
+    yield generated_token_sequences, inputs, targets, rewards, advantages
+```
+
+
+Evaluate a model on GSM8K by computing pass@k style stats:
+```python
+def run_gsm8k_eval(..., num_samples=1, max_completion_tokens=256, temperature=0.0, top_k=50):
+    for idx in range(ddp_rank, max_examples, ddp_world_size):
+        conversation = task[idx]
+        '''
+        U: What is 2+3?
+        A: 2+3=5.
+        U: What is 2+7?
+        '''
+        tokens = tokenizer.render_for_completion(conversation)
+        '''
+        <user> What is 2+3?
+        <assistant> 2+3=5.
+        <user> What is 2+7?
+        <assistant>    ← model will generate here
+        '''
+        prefix_length = len(tokens)
+        ...
+        generated_token_sequences, masks = engine.generate_batch(
+            tokens,
+            num_samples=num_samples,
+            max_tokens=max_completion_tokens,
+            temperature=temperature,
+            top_k=top_k
+        )
+        # Check each sample for correctness
+        outcomes = []
+        for sample_tokens in generated_token_sequences:
+            generated_tokens = sample_tokens[prefix_length:]
+            generated_text = tokenizer.decode(generated_tokens)
+            is_correct = task.evaluate(conversation, generated_text)
+            outcomes.append({"is_correct": is_correct})
+        # A bit bloated because I wanted to do more complex logging at one point.
+        record = {"idx": idx, "outcomes": outcomes}
+        yield record
+```
+
+
+The core training loop follows
+
+```python
+examples_per_rank = examples_per_step // ddp_world_size # per GPU
+batch_iterator = get_batch()
+for step in range(num_steps):    
+    ...
+    # Forward/Backward on rollouts over multiple examples in the dataset
+    for example_step in range(examples_per_rank):
+        sequences_all, inputs_all, targets_all, rewards_all, advantages_all = next(batch_iterator)
+        model.train() # ensure the model is in train mode
+        ...
+        for pass_idx in range(num_passes):
+            # Pluck out the batch for this pass
+            b0, b1 = pass_idx * device_batch_size, (pass_idx + 1) * device_batch_size
+            inputs = inputs_all[b0:b1]
+            targets = targets_all[b0:b1]
+            rewards = rewards_all[b0:b1]
+            advantages = advantages_all[b0:b1]
+            # Calculate log probabilities. Note that the loss calculates NLL = -logp, so we negate
+            with autocast_ctx:
+                logp = -model(inputs, targets, loss_reduction='none').view_as(inputs) # (B, T)
+            # Calculate the PG objective. ignore_index=-1 ensures that invalid tokens have loss 0.
+            pg_obj = (logp * advantages.unsqueeze(-1)).sum()
+            # normalize by the number of valid tokens, number of passes, and examples_per_rank
+            num_valid = (targets >= 0).sum().clamp(min=1)
+            pg_obj = pg_obj / (num_valid * num_passes * examples_per_rank)
+            loss = -pg_obj
+            loss.backward()
+    ...
+    for opt in optimizers: # then step the optimizers
+        opt.step()
+```
+
+
+- *1. Rollout with Multiple Samples per Prompt*
+
+Generate several completions per input using $$\text{engine.generate_batch(num_samples=device_batch_size, top_k=top_k,..)}$$
+
+- *2. Create a reproducible per-rollout RNG seed by hashing*
+
+```python
+seed = hash((step, example_idx, sampling_step)) & 0x7FFFFFFF # positive half of int32
+```
+- *2. Automatic Mixed Precision (AMP)*
+
+```python
+with autocast_ctx:
+    ...
+```
+
+- *3. Masked LM-Style Targets with Ignore Index*
+
+Prompt tokens and padding are masked out.
+
+```python
+targets[mask_ids[:, 1:] == 0] = -1
+```
+
+- *4. Distributed Aggregation of Metrics (DDP all_reduce)*
+
+```python
+dist.all_reduce(mean_reward_tensor, AVG)
+```
+
+- *5. Variable-Length Sequence Padding*
+
+- *6. Evaluator for Pass@k Metrics*
+
+
+### Comparison: Pretrain vs Mid-Train vs SFT vs RL
+
+| Category | **Pretrain** | **Mid-Train** | **SFT** | **RL (GRPO)** |
+|:--------:|:--------:|:---------:|:---:|:----------:|
+| **Script** | `base_train.py` | `mid_train.py` | `chat_sft.py` | `chat_rl.py` |
+| **Data** | `Massive corpus` | `SmolTalk, GSM8K, ...` | `CustomJSON, GSM8K, ...` | `Prompts + rollouts` |
+| **Rows** | `20B tokens for 1B model` | `848K` | `23K` | ✗ |
+| **Target** | `Next tokens (MT)` | `MT` | `Masked MT` | `Generated answer tokens` |
+| **LR** | `warm up + flat (most) + linear decay to small` | `Flat (most) + linear decay to 0` | `Start from small` | `Start from mid-small` |
+| **Masking** | ✗ | ✗ | `Mask non-assistant` | `Mask prompt & padding` |
+| **Sampling** | ✗ | ✗ | ✗ | ✓ |
+| **Rewards** | ✗ | ✗ | ✗ | ✓ |
+| **Sequence** | `Fixed` | `Fixed` | `Variable` | `Variable rollouts` |
+| **Areas** | `General Knowledge` | `Math, QA, skills` | `Instruction following, chat` | `Correctness, logic` |
+
+
+#### Future Works
+
+NanoGPT does not include the following components:
+
+- LoRA
+- MoE
+- FlashAttention
+
+
+
+<br><br><br>
+
+### Citation
+
+{% raw %}
+```bibtex
+@misc{deng2025nanochat,
+  title   ={{Practical Notes on Training NanoChat}},
+  author  ={Wei Deng},
+  journal ={A Sampler's Odyssey},
+  year    ={2025},
+  howpublished = {\url{https://weideng.org/posts/nanochat}}
+}
+```
+{% endraw %}]]></content><author><name>Wei Deng</name></author><category term="Transformer" /><summary type="html"><![CDATA[ChatGPT is now part of everyday life, and Karpathy’s NanoGPT (Karpathy, Oct 2025) offers a minimal codebase for learning how a small GPT is trained. After studying NanoChat, I gathered the key techniques that helped me. These brief notes are for myself and anyone seeking a simple starting point to build a tiny ChatGPT.]]></summary></entry><entry><title type="html">Flow Matching: A Minimal Guide</title><link href="http://localhost:4000/posts/flow_matching/" rel="alternate" type="text/html" title="Flow Matching: A Minimal Guide" /><published>2025-11-10T00:00:00-08:00</published><updated>2025-11-10T00:00:00-08:00</updated><id>http://localhost:4000/posts/flow-matching</id><content type="html" xml:base="http://localhost:4000/posts/flow_matching/"><![CDATA[Flow Matching (FM) {% cite flow_match %} has seen impressive success in image and video generation [\[Link\]](https://ai.meta.com/research/movie-gen/). The key idea is to train a neural network to learn the underlying vector (velocity) field that deterministically pushes particles along this transport path.
+
+<figure style="text-align: center;">
+    <img src="/images/flow_diffusion_CTMC.png" width="646" height="145" />
+    <figcaption> Four continuous-time processes from prior to data. The left 3 figures are in continuous state space and the right one is a jump process in discrete state space {% cite Lipman2024FlowMatchingGuideCode %}. </figcaption>
+</figure>
+
+## Continuous State Space
+
+### Problem setup
+Consider a **vector field** $$\mathrm{v_t : \mathbb{R}^d \to \mathbb{R}^d}$$ and define its **flow map** $$\mathrm{\phi_t}$$ as the solution of the ODE
+
+$$
+\begin{equation}
+\mathrm{\frac{d}{dt}\phi_t(x) = v_t(\phi_t(x)), \quad \phi_0(x) = x}.\notag
+\end{equation}
+$$
+
+Let $$\mathrm{p_0}$$ and $$\mathrm{p_1}$$ be the prior and data distributions, respectively. The marginal probability $$\mathrm{p_t:=[\phi_t]_\# p_0}$$ is defined as the **pushforward** of $$\mathrm{p_0}$$ under $$\mathrm{\phi_t}$$. Equivalently, by change-of-variables [\[Link\]](https://www.cs.ubc.ca/~murphyk/Teaching/Stat406-Spring08/homework/changeOfVariablesHandout.pdf): 
+
+$$
+\begin{equation}
+\mathrm{p_t(x) = p_0(\phi_t^{-1}(x)) \mid \det \nabla \phi_t^{-1}(x) \mid.}
+\end{equation}
+$$
+
+The marginal probability $$\mathrm{p_t}$$ satisfies the **continuity equation** (see Theorem 1 {% cite neural_ode %}):
+
+$$
+\begin{equation}
+\mathrm{\frac{d}{d t} p_t(x)
+= - \nabla_x \cdot \big( v_t(x)\, p_t(x) \big).}\notag
+\end{equation}
+$$
+
+To approximate the true vector field $$\mathrm{v_t(x)}$$ via a parameterized $$\mathrm{v_{\theta}(t, x)}$$, the ideal regression loss is:
+
+$$
+\begin{equation}
+\mathrm{\mathcal{L}_{\mathrm{FM}}(\theta)= \mathbb{E}_{t \sim \mathcal{U}[0,1],\, x \sim p_t}\big[ \| v_\theta(t,x) - v_t(x) \|^2 \big]}.\notag
+\end{equation}
+$$
+
+This is, however, **intractable**, since both $$\mathrm{p_t}$$ and $$\mathrm{v_t}$$ are unknown.
+
+### Conditional Flow Matching (CFM)
+
+To make the loss more tractable, we introduce a conditioning variable $$\mathrm{x_1\sim p_1}$$ and define a **conditional flow map** $$\mathrm{\psi_t(\cdot \mid x_1)}$$ along with a **conditional vector field** $$\mathrm{v_t(x \mid x_1)}$$  satisfying
+
+$$
+\begin{align}
+\mathrm{p_t(\cdot\mid x_1)} &\mathrm{= [\psi_t]_\# p_0(\cdot|x_1)=(\psi_t)_\# p_0.}\label{map_psi} \\
+\mathrm{\frac{\mathrm{d}}{\mathrm{d}t} \psi_t(x \mid x_1)} &\mathrm{= v_t\big( \psi_t(x \mid x_1) \mid x_1 \big)},
+\quad 
+\psi_0(x \mid x_1) = x.\label{flow_eqn}\\
+\end{align}
+$$
+
+The unconditional velocity field can then be expressed as a conditional expectation:
+
+$$
+\begin{equation}
+\mathrm{v_t(x)=\int v_t(x \mid x_1) \dfrac{p_t(x\mid x_1) q(x_1)}{p_t(x)}dx_1}.\notag
+\end{equation}
+$$
+
+Recall that $$\mathrm{\psi_t}$$ pushes the prior distribution from $\mathrm{p_0}$ to $\mathrm{p_t(\cdot\mid x_1)}$ in \eqref{map_psi}. We can re-define the CFM loss:
+
+$$
+\begin{align}
+\mathrm{\mathcal{L}_{\mathrm{CFM}}(\theta)}&\ = \ \ \ \mathrm{\mathbb{E}_{t,\, x_1\sim p_1,\ x \sim p_t(\cdot|x_1)}\big[ \| v_\theta(t,x) - v_t(x\mid x_1) \|^2 \big]} \notag\\
+                                  &\mathrm{\overset{\text{Eq.}\eqref{map_psi}}{=}\mathbb{E}_{t,\, x_1\sim p_1,\, x_0 \sim p_0}\Big[\big\|v_\theta\big(t, \psi_t(x_0 \mid x_1)\big)-
+v_t\big( \psi_t(x_0 \mid x_1) \mid x_1 \big)\big\|^2\Big]}\notag \\
+                                  &\mathrm{\overset{\text{Eq.}\eqref{flow_eqn}}{=}\mathbb{E}_{t,\, x_1\sim p_1,\, x_0 \sim p_0}\Big[\big\|v_\theta\big(t, \psi_t(x_0 \mid x_1)\big)-
+\frac{\mathrm{d}}{\mathrm{d}t} \psi_t(x_0 \mid x_1)\big\|^2\Big].} \notag \\
+\end{align}
+$$
+
+
+By regressing $$\mathrm{v_{\theta}}$$ to match the conditional vector field, we obtain an unbiased estimator of the FM loss.
+
+### Special Flow Maps
+
+Consider a map $$\mathrm{\psi_t(x\mid x_1)} \mathrm{=\sigma_t(x_1) x + \mu_t(x_1)}$$. Taking time gradient and combining Eq.\eqref{flow_eqn}, we have 
+
+$$
+\begin{align}
+\mathrm{\dfrac{d }{dt}\psi_t(x\mid x_1)} &\mathrm{=\sigma_t'(x_1) x + \mu_t'(x_1)=v_t\big( \psi_t(x \mid x_1) \mid x_1 \big)}. \notag \\
+\end{align}
+$$
+
+Replacing $\mathrm{\psi_t(x \mid x_1)}$ with $\mathrm{x}$, s.t. $$\mathrm{\psi_t^{-1}(x \mid x_1):=\dfrac{x-\mu_t(x_1)}{\sigma_t(x_1)}}$$, we have
+
+$$
+\begin{align}
+\mathrm{v_t\big(x \mid x_1 \big)} &\mathrm{=\sigma_t'(x_1) \bigg(\dfrac{x-\mu_t(x_1)}{\sigma_t(x_1)}\bigg) + \mu_t'(x_1)}. \label{vector_field_formula} \\
+\end{align}
+$$
+
+**Connections to Diffusion Models**: For VE-SDE {% cite song2021scorebased %}, we have $$\mathrm{p_t(x)=N(x\mid x_1, \sigma_{1-t}^2I)},$$ the conditional vector field follows $$\mathrm{v_t(x\mid x_1)=-\frac{\sigma_{1-t}'}{\sigma_{1-t}}(x-x_1)}$$ via Eq.\eqref{vector_field_formula}. For VP-SDE, the conditional probability follows
+$$\begin{equation}
+\mathrm{p_t(x \mid x_1)
+= N\!\left(
+x \,\middle|\, \alpha_{1-t} x_1,\,
+(1 - \alpha_{1-t}^2) I
+\right)}\notag
+\end{equation}$$, where $$\mathrm{\alpha_t = e^{-\tfrac{1}{2}\int_0^t \beta(s)\,ds}}$$. The vector field can be derived in the same way.
+
+
+**Connections to Optimal Transport (OT)**: Consider the OT flow map:
+
+$$\begin{equation}\boxed{\mathrm{\psi_t(x\mid x_1)=(1-t)x+tx_1}}.\notag\end{equation}$$
+
+which corresponds to a displacement map $$\mathrm{p_t=[(1-t)id+t\psi]_* p_0}$$. The conditional vector field follows $$\mathrm{v_t(x\mid x_1)=\dfrac{x_1-x}{1-t}}$$. The simplified CFM loss function follows that
+
+$$
+\begin{align}
+\boxed{\mathrm{\mathcal{L}_{\mathrm{CFM-OT}}(\theta)=\mathbb{E}_{t,\, x_1\sim p_1,\, x_0 \sim p_0}\Big[\big\|v_\theta\big(t, \psi_t(x_0 \mid x_1)\big)-
+(x_1-x_0)\big\|^2\Big]}}. \notag \\
+\end{align}
+$$
+
+#### Network Parameterization
+
+In diffusion models, noise prediction {% cite song2021scorebased %} learns to predict the added noise $$\mathrm{v_t(x \mid x_0)=p_t(x\mid x_0)}$$, while data prediction {% cite karras2022elucidating %} learns to recover the clean data $$\mathrm{v_t(x \mid x_1)=p_t(x\mid x_1)}$$ directly. They’re mathematically equivalent, but the denoiser view often makes training more stable and easier to control.
+
+
+## Discrete State Spaces
+
+### Problem setup
+
+Consider a sequence $$\mathrm{x=\{x^1, \cdots, x^d\}\in \mathcal{S}}$$, where $\mathcal{S}$ is the discrete state space, $\mathrm{x^i\in \mathcal{V}}$ is a **token** or coordinate and $$\mathcal{V}$$ is a **vocabulary** $$\mathrm{\{1, 2, \cdots, V\}}$$. We define the sequence-level $$\mathrm{\delta(x,y)=1}$$ if $$\mathrm{x=y}$$ and 0 otherwise. It is also used in token-level s.t. $$\mathrm{\delta(x^i, y^i)}$$ for some $$\mathrm{x^i, y^i\in \mathcal{V}}$$.
+
+
+### Continuous-time Markov Chain (CTMC)
+
+For a CTMC, a random variable $$\mathrm{(X_t)_{0\leq t\leq 1}}$$ induces a transition kernel $$\mathrm{p_{t+h\mid t}}$$ defined as
+
+$$
+\begin{align}
+&\mathrm{p_{t+h\mid t}(y\mid x):=\mathbb{P}(X_{t+h}=y\mid X_t=x)=\delta(y, x)+h v_t(y, x)+o(h), \quad \mathbb{P}(X_0=x)=p(x)}, \notag
+\end{align}
+$$
+
+where $\mathrm{v_t(y, x)}$ denotes the transition rate or velocity field from state $$\mathrm{x\in \mathcal{S}}$$ to $$\mathrm{y\in \mathcal{S}}$$:
+
+$$
+\begin{align}
+&\mathrm{v_t(y, x)\geq 0 \text{ for all } y\neq x, \text{  and  } \sum_y v_t(y, x)=0.} \label{u_limit} 
+\end{align}
+$$
+
+
+The marginal probability $$\mathrm{p_t}$$ for the random variable $$\mathrm{(X_t)_{0\leq t\leq 1}}$$ satisfies the Kolmogorov forward equation
+
+$$
+\begin{align}
+\mathrm{\dfrac{d}{dt}p_t(y)}&\mathrm{=\sum_x v_t(y, x)p_t(x)} \label{v_def} \\
+&\mathrm{=\sum_{x\neq y} v_t(y, x)p_t(x) + v_t(y, y)p_t(y)} \notag \\
+&\mathrm{\overset{\eqref{u_limit}}{=}\underbrace{\sum_{x\neq y} v_t(y, x)p_t(x)}_{\text{incoming flux}}-\underbrace{\sum_{x\neq y} v_t(x, y)p_t(y)}_{\text{outgoing flux}}}. \notag
+\end{align}
+$$
+
+
+
+#### State Transitions with At-most One Token
+
+Note that naïve transitions from $$\mathrm{x}$$  to all possible states $$\mathrm{y}$$ result in a huge output dimension $${\mathrm{\textbf{V}^d}}$$. We introduce **factorized velocities** that only allow transitions affecting **at most one token**:
+
+$$
+\begin{align}
+&\mathrm{v_t(y, x)=\sum_i \delta(y^{\bar i}, x^{\bar i}) v_t^i(y^i, x)}, \label{factor_u} 
+\end{align}
+$$
+
+where $$\mathrm{\bar i=(1, \cdots, i-1, i+1, \cdots, d)}$$. It thus suffices to model $$\mathrm{v_t^i(y^i, x)}$$ instead of $$\mathrm{v_t(y, x)}$$ and the modeling complexity is significantly reduced from $${\mathrm{\textbf{V}^d}}$$ to $${\mathrm{\textbf{V}d}}$$.
+
+
+<figure style="text-align: center;">
+    <img src="/images/ctmc.png" width="504" height="187" />
+    <figcaption> General state transitions (left) vs. at-most-one-token transitions (right) {% cite Lipman2024FlowMatchingGuideCode %}. </figcaption>
+</figure>
+
+Given  $$\mathrm{X_0\sim p_0}$$ and the factorized paths and velocities, we can sample $$\mathrm{X_t}$$ using the Euler method 
+
+$$
+\begin{align}
+\mathrm{\mathbb{P}(X_{t+h}=y\mid X_t=x)}&=\mathrm{\delta(y, x)+h v_t(y, x) +o(h)} \notag \\
+&\overset{\eqref{factor_u}}{=}\mathrm{\delta(y, x)+h \sum_i \delta(y^{\bar i}, x^{\bar i}) v_t^i(y^i, x) + o(h)} \notag \\
+&=\prod_i \bigg[\mathrm{\delta(y^i, x^i)+h v_t^i(y^i, x) + o(h)}\bigg], \notag
+\end{align}
+$$
+
+where the last equality follows from $$\mathrm{\prod_i (a^i + hb^i)=\prod_i a^i + h\sum_i \big(\prod_{j\neq i} a^j\big)b^i + o(h)}$$.
+
+### Conditional Velocity
+
+Analogous to the continuous case, {% cite Gat2024DiscreteFlowMatching %} introduced the **conditional** velocity field s.t. 
+
+$$
+\begin{align}
+\mathrm{v_t(y, x)=\sum_{x_0,x_1} v_t(y, x\mid x_0, x_1)p_{0, 1\mid t}(x_0, x_1 \mid x)=\mathbb{E}[v_t(y, X_t\mid X_0, X_1)\mid X_t=x]}, \notag \\
+\end{align}
+$$
+
+where $$\mathrm{p_{0, 1\mid t}(x_0, x_1\mid x)=\dfrac{p_{t\mid 0, 1}(x\mid x_0, x_1) p_{X_0, X_1}(x_0, x_1)}{p_t(x)}}$$.
+
+The **factorized conditional path** assumes that
+
+$$
+\begin{align}
+\mathrm{p_{t\mid 0, 1} (x\mid x_0, x_1)}&\mathrm{=\prod_i p_{t\mid 0, 1}^i (x^i \mid x_0, x_1)}, \notag \\
+\end{align}
+$$
+
+where each $$\mathrm{p_{t\mid 0, 1}^i (x^i \mid x_0, x_1)}$$ follows an interpolation schedule $$\mathrm{(\kappa_t)_{t\in[0, 1]}}$$ and $$\mathrm{\kappa_0=0, \kappa_1=1}$$ 
+
+$$
+\begin{align}
+&\boxed{\mathrm{p_{t\mid 0, 1}^i (x^i \mid x_0, x_1)=(1-\kappa_t)\delta(x^i, x_0^i)+\kappa_t \delta(x^i, x_1^i)}}. \label{mixture_entry}
+\end{align}
+$$
+
+A random variable $$\mathrm{X_t^i\sim p_{t\mid 0, 1}^i}$$ follows
+
+$$
+\begin{align}
+\boxed{
+\mathrm{
+X_t^i = (1 - B_t)\,x_0^i + B_t\,x_1^i, \qquad B_t \sim \mathrm{Bernoulli}(\kappa_t).
+}
+}
+\end{align}$$
+
+
+The dynamics of the conditional marginal probability $$\mathrm{p_t^i}$$ then satisfies {% cite Lipman2024FlowMatchingGuideCode %}
+
+$$
+\begin{align}
+\mathrm{\dfrac{d}{dt} p_{t\mid 0, 1}^i(y^i\mid x_0, x_1)}&\overset{\eqref{mixture_entry}}{=}\mathrm{\dot{\kappa_t}\bigg[\delta(y^i, x_1^i)-\delta(y^i, x_0^i)\bigg]} \notag \\
+&\overset{\eqref{mixture_entry}}{=}\mathrm{\dot{\kappa_t}\bigg[\delta(y^i, x_1^i)-\dfrac{p_{t\mid 0, 1}^i(y^i\mid x_0, x_1)-\kappa_t\delta(y^i, x_1^i)}{1-\kappa_t}\bigg]} \notag \\
+&=\mathrm{\frac{\dot{\kappa_t}}{1-\kappa_t}\bigg[\delta(y^i, x_1^i)-p_{t\mid 0, 1}^i(y^i\mid x_0, x_1)\bigg]} \notag \\
+&=\mathrm{\sum_{x^i}\frac{\dot{\kappa_t}}{1-\kappa_t}\bigg[\delta(y^i, x_1^i)-\delta(y^i, x^i)\bigg]p_{t\mid 0,1}^i(x^i\mid x_0, x_1)}. \notag \\
+\end{align}
+$$
+
+Thus, the conditional velocity follows by Eq.\eqref{v_def}
+
+$$
+\begin{align}
+\boxed{\mathrm{v_t^i(y^i, x^i\mid x_0, x_1)=\frac{\dot{\kappa_t}}{1-\kappa_t}\bigg[\delta(y^i, x_1^i)-\delta(y^i, x^i)\bigg]}}. \notag \\
+\end{align}
+$$
+
+However, constructing **probability-preserving velocities** remains challenging and typically requires additional learning of $$\mathrm{p_{0\mid t}^i}$$ {% cite Lipman2024FlowMatchingGuideCode %}.
+
+#### Velocity Parameterization
+
+$$
+\begin{align}
+\mathrm{v_t(y, x)}&=\mathrm{\sum_{x_0,x_1} v_t(y, x\mid x_0, x_1)p_{0, 1\mid t}(x_0, x_1 \mid x)} \notag \\
+&=\mathrm{\sum_{x_1^i} v_t(y, x\mid x_0, x_1)p^i_{1\mid t}(x_1^i \mid x)}, \notag \\
+\end{align}
+$$
+
+where $$\mathrm{p^i_{1\mid t}(x_1 \mid x)=\sum_{x_0, x_1^{\bar i}} p_{0, 1\mid t}(x_0, x_1 \mid x)=\mathbb{E}\big[\delta(x_1^i, X_1^i)\mid X_t=x\big]}$$.
+
+Hence, one may learn $$\mathrm{v_t^i(y^i, x)}$$ via a parametrized model $$\mathrm{p_{1\mid t}^{\theta, i}(x_1^i\mid x)}$$ as the data prediction.
+A suitable **conditional matching loss** is
+
+$$
+\begin{align}
+\mathrm{\mathcal{L}_{CM}(\theta)=\mathbb{E}_{t, X_0, X_1, X_t} D_{X_t}\bigg(\delta(\cdot, X_1^i), p_{1\mid t}^{\theta, i}(\cdot \mid X_t)\bigg)}. \notag \\
+\end{align}
+$$
+
+
+
+
+
+<br><br><br>
+
+### Citation
+
+{% raw %}
+```bibtex
+@misc{deng2025flowmatching,
+  title   ={{Flow Matching: A Minimal Guide}},
+  author  ={Wei Deng},
+  journal ={A Sampler's Odyssey},
+  year    ={2025},
+  howpublished = {\url{https://www.weideng.org/posts/flow_matching/}}
+}
+```
+{% endraw %}]]></content><author><name>Wei Deng</name></author><category term="Diffusion" /><summary type="html"><![CDATA[Flow Matching (FM) (Lipman et al., 2023) has seen impressive success in image and video generation [Link]. The key idea is to train a neural network to learn the underlying vector (velocity) field that deterministically pushes particles along this transport path.]]></summary></entry></feed>
