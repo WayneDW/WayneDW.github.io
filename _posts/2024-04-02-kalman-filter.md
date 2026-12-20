@@ -23,7 +23,7 @@ $$\begin{align}
 \widehat\beta_n = (\mathrm{X}_n^\intercal \mathrm{X}_n)^{-1} \mathrm{X}_n^\intercal \mathrm{Y}_n, \label{solution_n}  
 \end{align}$$
 
-where $$\mathrm{X}_n=\begin{bmatrix}\mathrm{x}_1 \\ \mathrm{x}_2 \\ \cdots \\ \mathrm{x}_n \end{bmatrix}$$ is a $n\times d$ matrix and $$\mathrm{Y}_n=\begin{bmatrix}\mathrm{y}_1 \\ \mathrm{y}_2 \\ \cdots \\ \mathrm{y}_n \end{bmatrix} \in \mathrm{R}^n$$.
+where $$\mathrm{X}_n=\begin{bmatrix}\mathrm{x}_1 \\ \mathrm{x}_2 \\ \cdots \\ \mathrm{x}_n \end{bmatrix}$$ is an $n\times d$ matrix and $$\mathrm{Y}_n=\begin{bmatrix}\mathrm{y}_1 \\ \mathrm{y}_2 \\ \cdots \\ \mathrm{y}_n \end{bmatrix} \in \mathrm{R}^n$$.
 
 Consider online learning when we have a new $\mathrm{x}_{n+1}$, the solution can be updated as follows
 
@@ -58,9 +58,9 @@ $$\begin{align}
 &=\widehat\beta_n + \mathrm{K}_{n+1} (\mathrm{y}_{n+1} - \mathrm{x}_{n+1}\widehat\beta_n), \notag \\
 \end{align}$$
 
-where the third equality follow by repeatly using $$\mathrm{K}_{n+1} \mathrm{S}_{n+1} =\mathrm{P}_n \mathrm{x}_{n+1}^\intercal$$ in \eqref{def_K} for the right three items and the last equality follows by $$\mathrm{S}_{n+1}=1 + \mathrm{x}_{n+1} \mathrm{P}_n \mathrm{x}_n^\intercal$$ above Eq.\eqref{P_solution}.
+where the third equality follows by repeatedly using $$\mathrm{K}_{n+1} \mathrm{S}_{n+1} =\mathrm{P}_n \mathrm{x}_{n+1}^\intercal$$ in \eqref{def_K} for the right three items and the last equality follows by $$\mathrm{S}_{n+1}=1 + \mathrm{x}_{n+1} \mathrm{P}_n \mathrm{x}_{n+1}^\intercal$$ above Eq.\eqref{P_solution}.
 
-To summarize, the update scheme for recursive least squares follow that
+To summarize, the update scheme for recursive least squares follows that
 
 $$\begin{align}
 \widehat\beta_{n+1}&=\widehat\beta_n + \mathrm{K}_{n+1} (\mathrm{y}_{n+1} - \mathrm{x}_{n+1}\widehat\beta_n)\notag\\
@@ -111,7 +111,7 @@ $$\begin{align}
 $$\begin{align}
 \mathrm{P(x_n|y_{1:n-1})}&=\mathrm{N(x_n|u_n^-, P_n^-)}\notag \\
 \mathrm{P(x_n|y_{1:n})}&=\mathrm{N(x_n|u_n, P_n)}\notag \\
-\mathrm{P(y_n|y_{1:n-1})}&=\mathrm{N(y_n|H_n u_n, S_n)}.\notag
+\mathrm{P(y_n|y_{1:n-1})}&=\mathrm{N(y_n|H_n u_n^-, S_n)}.\notag
 \end{align}$$
 
 The prediction step follows
@@ -130,7 +130,7 @@ $$\begin{align}
 \mathrm{P_n} &= \mathrm{P_n^- - K_n S_n K_n^\intercal} \notag,
 \end{align}$$
 
-where $\mathrm{K_n}$ is the Kalman gain matrix of size $d\times p$. Note that since storing and inverting the matrix is quite expensive when $d$ or $p$ is large. Approximations are inevitable. 
+where $\mathrm{K_n}$ is the Kalman gain matrix of size $d\times p$. Note that since storing and inverting the matrix is quite expensive when $d$ or $p$ is large, approximations are inevitable. 
 
 
 
@@ -167,14 +167,14 @@ $$\begin{align}
 
 $$\begin{align}
 \mathrm{P(x_n, y_n|y_{1:n-1})}&\mathrm{=P(y_n|x_n) P(x_n|y_{1:n-1}),} \notag\\
-                        &=\mathrm{N(y_n|H_n x_n, R_n) N(u_n^-, P_n^-)}\notag\\
+                        &=\mathrm{N(y_n|H_n x_n, R_n) N(x_n|u_n^-, P_n^-)}\notag\\
                              &=\mathrm{N}\bigg(\begin{bmatrix}\mathrm{x_n}\\ \mathrm{y_n} \end{bmatrix}\bigg| \mathrm{u}'', \mathrm{P}''\bigg),\notag\\
 \end{align}$$
 
 where 
 
 $$\begin{align}
-\mathrm{u}''=\begin{bmatrix} \mathrm{u}_n' \\ \mathrm{H_n^- u_n^-} \end{bmatrix}, \qquad \mathrm{P}''=\begin{bmatrix} \mathrm{P}_n^- & \mathrm{P}_n^- \mathrm{H_n^\intercal} \\ \mathrm{H_n P_n^-} & \mathrm{H_n P_n^- H_n^\intercal + R_n} \end{bmatrix}.\notag
+\mathrm{u}''=\begin{bmatrix} \mathrm{u}_n^- \\ \mathrm{H_n u_n^-} \end{bmatrix}, \qquad \mathrm{P}''=\begin{bmatrix} \mathrm{P}_n^- & \mathrm{P}_n^- \mathrm{H_n^\intercal} \\ \mathrm{H_n P_n^-} & \mathrm{H_n P_n^- H_n^\intercal + R_n} \end{bmatrix}.\notag
 \end{align}$$
 
 (III) By Lemma A.2, we have
@@ -224,7 +224,7 @@ For more studies on the MLE estimates of $\mathrm{A, H, Q, R}$, we refer interes
 
 $$\begin{align}
 (\mathrm{x}; \mathrm{y})&\sim \mathrm{N}\bigg(\begin{bmatrix}\mathrm{m} \\ \mathrm{Hm+u}\end{bmatrix}, \begin{bmatrix}\mathrm{P} & \mathrm{PH^\intercal} \\ \mathrm{HP} & \mathrm{HPH^\intercal +R}\end{bmatrix}\bigg) \notag\\
-\mathrm{y}&\sim \mathrm{N}(\mathrm{H}\mathrm{M}+\mathrm{u}, \mathrm{H}\mathrm{P}\mathrm{H}^\intercal + \mathrm{R}).\notag
+\mathrm{y}&\sim \mathrm{N}(\mathrm{H}\mathrm{m}+\mathrm{u}, \mathrm{H}\mathrm{P}\mathrm{H}^\intercal + \mathrm{R}).\notag
 \end{align}$$
 
 given that 
@@ -234,7 +234,7 @@ $$\begin{align}
 \mathrm{y|x} &\sim \mathrm{N}(\mathrm{H}\mathrm{x}+\mathrm{u}, \mathrm{R}).\notag
 \end{align}$$
 
-**Proof** $$\mathrm{Var[y]}$$ can be solved by Lemma A.3. For the diagonal, we have
+**Proof** $$\mathrm{Var[y]}$$ can be solved by Lemma A.3. For the off-diagonal, we have
 
 $$\begin{align}
 \mathrm{Cov(x, y)}&=\mathrm{E[xy^\textcolor{blue}{\intercal}]-E[x]E[y]}\notag \\
@@ -257,7 +257,7 @@ $$\begin{align}
 **Proof** Denote by $\mathrm{\bar x=x-a}$ and $\mathrm{\bar y=y-b}$. The key lies in constructing a vector $\mathrm{\bar z}=\mathrm{M \bar x+N\bar y}$ s.t. $\mathrm{Cov(\bar z, \bar y)=M Cov(\bar x,\bar y)+N Cov(\bar y,\bar y)=0}$. It suffices to fix $\mathrm{M=I \ \text{and}\ N=-C B^{-1}}$.
 
 
-Now we have $\mathrm{\bar z=\bar x-C B^{-1} \bar y,\ \  \bar x=\bar z+C B^{-1} \bar y}$. Since $\mathrm{E(Z)=0}$, we have
+Now we have $\mathrm{\bar z=\bar x-C B^{-1} \bar y,\ \  \bar x=\bar z+C B^{-1} \bar y}$. Since $\mathrm{E(\bar z)=0}$, we have
 $$\begin{align}
 \mathrm{E[\bar x|\bar y]}&=\mathrm{E[\bar z+C B^{-1} \bar y|\bar y]} = \mathrm{E[\bar z]+C B^{-1} \bar y=C B^{-1} \bar y}, \quad \mathrm{E[x|y]=a+C B^{-1} (y-b)} \notag.\\
 \end{align}$$
@@ -286,7 +286,7 @@ We further have
 $$\begin{align}
 \mathrm{Var[y]=E[y^2] - E[y]^2}&\mathrm{=E\bigg[Var[y|x] + E[y|x]^2\bigg]-E[y]^2}\notag \\
                                 &=\mathrm{E[Var[y|x] + E[y|x]^2]-E[E[y|x]]^2}\notag \\
-                                &=\mathrm{E[Var[y|x]] + E[E[y|x]^2]-E[[y|x]]^2}\notag \\
+                                &=\mathrm{E[Var[y|x]] + E[E[y|x]^2]-E[E[y|x]]^2}\notag \\
                                 &=\mathrm{E[Var[y|x]] + Var[E[y|x]]}.\notag
 \end{align}$$
 

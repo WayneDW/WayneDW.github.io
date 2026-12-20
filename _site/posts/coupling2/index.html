@@ -73,7 +73,7 @@
 
 <p>Define the coupling time $\mathrm{T_c=\inf \{ t\geq 0  | X_t =Y_t \}}$. By definition, we know that $\mathrm{X_t=Y_t}$ for $\mathrm{t\geq T_c}$ <a class="citation" href="#mufa_chen">(Chen &amp; Li, 1989)</a> <a class="citation" href="#reflection_coupling">(Eberle, 2011)</a> <a class="citation" href="#reflection_coupling_2">(Eberle, 2016)</a>  <a class="citation" href="#coupling_hmc">(N. Bou-Rabee &amp; Zimmer, 2020)</a>. When the drift term $U$ is zero, we observe that $\mathrm{\|X_t-Y_t\|}$ remains fixed for any $t$ and synchronous coupling doesn’t induce any contraction.</p>
 
-<p>Let’s explore an alternative coupling where the Brownian motion moves in the opposite direction. We anticipate with some probability the processes will merge [Why?].</p>
+<p>Instead, let $Y$ mirror the Brownian steps of $X$, like two walkers moving in opposite directions. Their distance then fluctuates randomly until the two processes meet; after that, the reflection switches off ($e_t=0$ below) and they share the same noise and move together. Hence the meeting time controls the convergence: $\mathrm{\|\mathcal{L}(X_t)-\mathcal{L}(Y_t)\|_{TV}\leq \mathbb{P}(T_c&gt;t)}$.</p>
 
 \[\begin{align}
   \mathrm{\mathrm{d}X_t} &amp;\mathrm{= U(X_t)\mathrm{d}t+\mathrm{d}W_t}\notag\\
@@ -126,17 +126,31 @@
 \mathrm{f''(G_t)\leq \frac{1}{4} G_t \cdot\kappa(G_t) f'(G_t)}.\notag
 \end{align}\]
 
-<p>The worst case is given by $\mathrm{f(R)=\int_0^{R} f’(s) \mathrm{d}s}$, where $f’$ is solved by Grönwall’s inequality</p>
+<p>We also need $f$ to be a valid distance: $f(0)=0$, $f’&gt;0$, and $f$ concave. Taking $\kappa$ itself would make $f’$ grow in the convex region ($\kappa&gt;0$) and break concavity, so we only penalize the non-convex part $\kappa^-=\max(-\kappa, 0)$. Since $-\kappa^-\leq \kappa$, it suffices to solve the equality case $f’‘(r)=-\frac{1}{4} r\cdot\kappa^-(r) f’(r)$, which gives</p>
 
 \[\begin{align}
-\mathrm{f'(R)}&amp;\mathrm{=\exp\bigg\{\int_0^R\frac{1}{4} s \cdot\kappa(s) \mathrm{d}s\bigg\}}.\notag
+\mathrm{f'(R)}&amp;\mathrm{=\exp\bigg\{-\int_0^R\frac{1}{4} s \cdot\kappa^-(s) \mathrm{d}s\bigg\}, \qquad f(R)=\int_0^{R} f'(s) \mathrm{d}s}.\notag
 \end{align}\]
+
+<p>Then $f’\in(0, 1]$ is non-increasing, so $f$ is concave and $f(r)\leq r$. If $\kappa\geq 0$ outside a ball of radius $R_0$, $f’$ stays constant beyond $R_0$, so $f’(R_0)\, r\leq f(r)\leq r$, i.e., $f$ is equivalent to the Euclidean distance. However, $c=0$ only yields non-expansion</p>
+
+\[\begin{align}
+\mathrm{\mathbb{E}[f(\|X_t-Y_t\|)] \leq f(\|X_0-Y_0\|)},\notag
+\end{align}\]
+
+<p>without an exponential rate. It serves as the base for the case $c&gt;0$.</p>
 
 <h4 id="extension-to-c0">Extension to $c&gt;0$</h4>
 
-<p>We aim to obtain the following dimension-independent bound in $R, L, K\in [0, \infty)$ <a class="citation" href="#reflection_coupling">(Eberle, 2011)</a>.</p>
+<p>We aim to obtain the following dimension-independent bound in $R, L, K\in [0, \infty)$ <a class="citation" href="#reflection_coupling">(Eberle, 2011)</a></p>
 
-<p>The general idea is to permit strong convexity outside of a ball with a given radius, within which local non-convexity is allowed.</p>
+\[\begin{align}
+\mathrm{\mathbb{E}\|X_t-Y_t\|\leq C\cdot e^{-c t}\cdot \|X_0-Y_0\|},\notag
+\end{align}\]
+
+<p>where the constants $C$ and $c$ depend only on $R$, $L$, and $K$, but not on the dimension. For a gradient drift $U=-\nabla V$, roughly $\nabla^2 V\succeq -L\cdot \mathrm{I}$ inside a ball of radius $R$ and $\nabla^2 V\succeq K\cdot \mathrm{I}$ outside: $L$ bounds how fast the non-convexity can push the two processes apart, while $K$ is the strong-convexity constant that pulls them back together.</p>
+
+<p>The general idea is to permit strong convexity (with constant $K$) outside of a ball of radius $R$, within which local non-convexity (of strength $L$) is allowed.</p>
 
 \[\begin{align}
 \mathrm{\langle U(X_t)-U(Y_t), X_t-Y_t\rangle \leq \big(L\cdot\mathbb{I}_{[\|X_t-Y_t\|&lt; R]} - K\cdot\mathbb{I}_{[\|X_t-Y_t\|\geq R]}\big)\|X_t-Y_t\|^2}.\notag
@@ -144,7 +158,7 @@
 
 <p>In terms of $\kappa$, this means $\kappa(r)\geq -2L$ for $r&lt;R$ and $\kappa(r)\geq 2K$ for $r\geq R$. The idea of <a class="citation" href="#reflection_coupling_2">(Eberle, 2016)</a> is to keep the $c=0$ solution as a base and multiply it by a slowly decreasing factor, which creates the extra $-c\cdot f$ term.</p>
 
-<p><strong>Base.</strong> Only the non-convex part matters, so we set $\kappa^-=\max(-\kappa, 0)$ and</p>
+<p><strong>Base.</strong> Take the $c=0$ solution as $\varphi$ and its integral as $\Phi$</p>
 
 \[\begin{align}
 \mathrm{\varphi(r)=\exp\bigg\{-\int_0^r\frac{1}{4} s \cdot\kappa^-(s) \mathrm{d}s\bigg\}, \qquad \Phi(r)=\int_0^r \varphi(s)\mathrm{d}s}.\notag
@@ -152,19 +166,26 @@
 
 <p>$\varphi$ is non-increasing and stays constant for $r\geq R$, so $\varphi(r)\geq \varphi(R)\geq \exp(-LR^2/4)$.</p>
 
-<p><strong>Correction.</strong> For some $R_1\geq R$, define</p>
+<p><strong>Correction.</strong> The base $f’=\varphi$ only cancels the non-convexity and gives non-expansion. To get contraction, we bend $f$ slightly more by setting $f’=\varphi\cdot g$ with a decreasing factor $g$: the extra term $\varphi g’$ in $f’’$ produces the $-c\cdot f$ term, while $g\geq\frac{1}{2}$ keeps $f$ comparable to the distance.</p>
+
+<p>For some $R_1\geq R$, define the following, where $c$ is chosen so that $g\geq g(R_1)=\frac{1}{2}$:</p>
 
 \[\begin{align}
 \mathrm{g(r)=1-\frac{c}{2}\int_0^{r\wedge R_1}\frac{\Phi(s)}{\varphi(s)}\mathrm{d}s, \qquad f(r)=\int_0^r \varphi(s) g(s)\mathrm{d}s, \qquad \frac{1}{c}=\int_0^{R_1}\frac{\Phi(s)}{\varphi(s)}\mathrm{d}s}.\notag
 \end{align}\]
 
-<p>The choice of $c$ makes $g$ decrease from $1$ to $\frac{1}{2}$. For $r&lt;R_1$, using $\varphi’=-\frac{1}{4}r\kappa^-\varphi$, $\varphi g’=-\frac{c}{2}\Phi$, and $f\leq \Phi$, we get</p>
+<ul>
+  <li>
+    <p><strong>For $r&lt;R_1$:</strong> using $\varphi’=-\frac{1}{4}r\kappa^-\varphi$, $\varphi g’=-\frac{c}{2}\Phi$, and $f\leq \Phi$, we get the supermartingale condition</p>
 
 \[\begin{align}
-\mathrm{2f''(r)-\frac{1}{2} r \cdot\kappa(r) f'(r)\leq -c\cdot\Phi(r)\leq -c\cdot f(r)},\notag
+\mathrm{2f''(r)-\frac{1}{2} r \cdot\kappa(r) f'(r)\leq -c\cdot\Phi(r)\leq -c\cdot f(r)}.\notag
 \end{align}\]
-
-<p>which is exactly the supermartingale condition. For $r\geq R_1$, $f$ is linear and the condition follows from $\kappa\geq 2K$ once $R_1$ is large enough; <a class="citation" href="#reflection_coupling_2">(Eberle, 2016)</a> takes $R_1(R_1-R)=4/K$.</p>
+  </li>
+  <li>
+    <p><strong>For $r\geq R_1$:</strong> $f$ is linear and the condition follows from $\kappa\geq 2K$ once $R_1$ is large enough; <a class="citation" href="#reflection_coupling_2">(Eberle, 2016)</a> takes $R_1(R_1-R)=4/K$.</p>
+  </li>
+</ul>
 
 <p><strong>Result.</strong> Since $g\in[\frac{1}{2}, 1]$ and $\varphi\in[\varphi(R), 1]$, $f$ is equivalent to the Euclidean distance, $\frac{1}{2}\varphi(R)\, r\leq f(r)\leq r$. Hence</p>
 

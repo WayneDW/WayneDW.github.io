@@ -52,7 +52,7 @@
             </p>
         </header>
         <div class='article'>
-            <p>Diffusion models have demonstrated interesting applications, such as text-to-image generation (stable diffusion, DALLE), text-to-video generation (Sora), and text-to-audio generation. However, diffusion models often require tens or hundreds of steps in generation and is quite slow.</p>
+            <p>Diffusion models have demonstrated interesting applications, such as text-to-image generation (stable diffusion, DALLE), text-to-video generation (Sora), and text-to-audio generation. However, diffusion models often require tens or hundreds of steps in generation and are quite slow.</p>
 
 <h3 id="rectified-flow">Rectified Flow</h3>
 
@@ -67,7 +67,7 @@ where $t\in[0, 1]$, and $\mathrm{Z}_0\sim \mathrm{X}_0$. $\nu_t^{\star}$ is the 
     \inf_{\nu} \int_0^1 \mathbb{E}\bigg[ \big\|\mathrm{X}_1 - \mathrm{X}_0 - \nu_t(\mathrm{X}_t, t) \big\|_2^2 \bigg] \mathrm{d} t.\label{obj}
 \end{align}\]
 
-<p>where $\mathrm{X}_t = t \mathrm{X}_0 + (1-t) \mathrm{X}_1$. The solution of Eq.\eqref{obj} is a straight line interpolation between $\mathrm{X}_0$ and $\mathrm{X}_1$ such that</p>
+<p>where $\mathrm{X}_t = t \mathrm{X}_1 + (1-t) \mathrm{X}_0$. The solution of Eq.\eqref{obj} is a straight line interpolation between $\mathrm{X}_0$ and $\mathrm{X}_1$ such that</p>
 
 \[\begin{align}
     \nu_t^{\star}(z)=\mathbb{E}\bigg[ \mathrm{X}_1 - \mathrm{X}_0 | \mathrm{X}_t = z\bigg].\label{velocity_field}
@@ -115,9 +115,9 @@ where $t\in[0, 1]$, and $\mathrm{Z}_0\sim \mathrm{X}_0$. $\nu_t^{\star}$ is the 
 
 <p><strong>Formulation</strong>: The extension to general transport cost function looks a bit more complex than the Schrödinger bridge formulation, where the latter <a class="citation" href="#forward_backward_SDE">(Chen et al., 2022)</a> is really elegant for optimizing general (convex/ non-convex) transport cost functions.</p>
 
-<p><strong>Flow or diffusion</strong>: Similar to SGD, RecFlow utilizes the randomness in mini-batch simulation and appears to be scalable for real-world datasets. This brings us a question if the manually injected noise via diffusion models are really needed. In my opinion, diffusion model may still outperform flow models in training due to the ease of annealing.</p>
+<p><strong>Flow or diffusion</strong>: Similar to SGD, RecFlow utilizes the randomness in mini-batch simulation and appears to be scalable for real-world datasets. This brings us a question if the manually injected noise via diffusion models is really needed. In my opinion, diffusion model may still outperform flow models in training due to the ease of annealing.</p>
 
-<p><strong>Straight v.s. non-straight flows</strong>: I am not fully convinced if displacement interpolantion is always the goal for general non-linear transport due to energy barriers. Empirically, we often observe a decent model with 12-16 NFEs, but a much worse model when we further decrease NFE and we have to resort to hacky tricks and distillation. Such empirical findings also motivate the study of <a class="citation" href="#multi_consistency_model">(Heek et al., 2024)</a>.</p>
+<p><strong>Straight v.s. non-straight flows</strong>: I am not fully convinced if displacement interpolation is always the goal for general non-linear transport due to energy barriers. Empirically, we often observe a decent model with 12-16 NFEs, but a much worse model when we further decrease NFE and we have to resort to hacky tricks and distillation. Such empirical findings also motivate the study of <a class="citation" href="#multi_consistency_model">(Heek et al., 2024)</a>.</p>
 
 <p><br /><br /><br /></p>
 

@@ -381,7 +381,7 @@
 </span>                <span class="n">pq_idx</span> <span class="o">+=</span> <span class="mi">1</span> <span class="c1"># advance to the next parquet file
 </span></code></pre></div></div>
 
-<p>This code streams raw text from Parquet files, tokenizes it into one long continuous token sequence. They take a chunk of tokens, use scratch[:-1] as the input, and use scratch[1:] (the same tokens shifted one step) as the labels.</p>
+<p>This code streams raw text from Parquet files and tokenizes it into one long continuous token sequence. They take a chunk of tokens, use scratch[:-1] as the input, and use scratch[1:] (the same tokens shifted one step) as the labels.</p>
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">tokenizing_distributed_data_loader_with_state</span><span class="p">():</span>
     <span class="bp">...</span>
     <span class="n">batches</span> <span class="o">=</span> <span class="nf">document_batches</span><span class="p">()</span>
@@ -696,7 +696,7 @@ It keeps a smoothed training loss using an exponential moving average (EMA):
 4. loop state <span class="o">(</span>loss, <span class="nb">time</span>, etc.<span class="o">)</span> to fully resume training.
 </code></pre></div></div>
 
-<p>After every step, it <em>synchronize()</em> and logs key stats (loss, throughput, MFU, FLOPs, etc.) and continues until all planned iterations are completed.</p>
+<p>After every step, it calls <em>synchronize()</em> and logs key stats (loss, throughput, MFU, FLOPs, etc.) and continues until all planned iterations are completed.</p>
 
 <h3 id="mid_trainpy-skill-oriented-lm-refinement-next-token-style">mid_train.py: Skill-Oriented LM Refinement (Next-Token Style)</h3>
 <!-- 

@@ -183,12 +183,12 @@ z_{i,t}
 
 <h3 id="load-balancing">Load Balancing</h3>
 
-<p>A key challenge in MoE models is the load imbalance, where a few experts receive most tokens. To avoid mitigate this issue, a differentiable load-balancing loss is commonly added to encourage uniform utilization and stable training <a class="citation" href="#fedus2022switch">(Fedus et al., 2022)</a>.</p>
+<p>A key challenge in MoE models is the load imbalance, where a few experts receive most tokens. To mitigate this issue, a differentiable load-balancing loss is commonly added to encourage uniform utilization and stable training <a class="citation" href="#fedus2022switch">(Fedus et al., 2022)</a>.</p>
 
 \[\mathrm{\mathcal{L}_{\text{lb}}
-= \alpha K \sum_{k=1}^K \langle f_k, P_j \rangle,}\]
+= \alpha K \sum_{k=1}^K \langle f_k, P_k \rangle,}\]
 
-<p>where $\mathrm{f_k=\mathrm{Avg}(\mathbb{1}(\text{Argmax}(p(x))=k))}$ is the fraction of tokens routed to expert $k$ and $\mathrm{P_j=\mathrm{Avg}(p_k(x))}$ is the average fraction for expert $k$ in a batch.</p>
+<p>where $\mathrm{f_k=\mathrm{Avg}(\mathbb{1}(\text{Argmax}(p(x))=k))}$ is the fraction of tokens routed to expert $k$ and $\mathrm{P_k=\mathrm{Avg}(p_k(x))}$ is the average fraction for expert $k$ in a batch.</p>
 
 <h3 id="fine-tuning">Fine-Tuning</h3>
 

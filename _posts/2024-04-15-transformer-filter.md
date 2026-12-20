@@ -11,7 +11,7 @@ Transformers have achieved unprecedented successes in large language models. Tra
 We follow {% cite Transformer_filter %} and study the basic properties of transformers in approximating the linear state-space models and Kalman filters. We show
 
 $$\begin{align}
-\text{Softmax self-attention}\supseteq \text{Gaussian kernel smooother} \approx \text{Kalman filter}.\notag
+\text{Softmax self-attention}\supseteq \text{Gaussian kernel smoother} \approx \text{Kalman filter}.\notag
 \end{align}$$
 
 ### Preliminaries
@@ -38,16 +38,16 @@ where $\mathrm{K}$ is the Kalman gain and more details are presented in [EnKF bl
 #### Transformers and Single-head Self-Attention
 
 
-We study transformers with only one self-attention head. The multi-layer perceptron (MLP) is simplified to an identify function to facilitate understanding. The self-attention head focuses on the most relevant tokens using the input tokens $\mathrm{q_0, q_1, \cdots, q_N}$ and a query token $\mathrm{q}$ 
+We study transformers with only one self-attention head. The multi-layer perceptron (MLP) is simplified to an identity function to facilitate understanding. The self-attention head focuses on the most relevant tokens using the input tokens $\mathrm{q_0, q_1, \cdots, q_N}$ and a query token $\mathrm{q}$ 
 
 $$\begin{align}
-\mathrm{F(q_0, \cdots, q_N; q)=\sum_{i=0}^N \frac{e^{q^\intercal D q_j}}{\sum_{j=0}^N e^{q^\intercal D q_j}} M q_i,} \notag
+\mathrm{F(q_0, \cdots, q_N; q)=\sum_{i=0}^N \frac{e^{q^\intercal D q_i}}{\sum_{j=0}^N e^{q^\intercal D q_j}} M q_i,} \notag
 \end{align}$$
 
 where $\mathrm{D}$ and $\mathrm{M}$ are the attention parameters. We drop all the unobserved tokens given sequential tokens. We call it transformer filter  {% cite Transformer_filter %} and the variant follows
 
 $$\begin{align}
-\mathrm{F(q_{n-m+1}, \cdots, q_n; q)=\sum_{i=n-m+1}^n \frac{e^{q^\intercal D q_j}}{\sum_{j=n-m+1}^n e^{q^\intercal D q_j}} M q_i,} \label{transformer_filter} 
+\mathrm{F(q_{n-m+1}, \cdots, q_n; q)=\sum_{i=n-m+1}^n \frac{e^{q^\intercal D q_i}}{\sum_{j=n-m+1}^n e^{q^\intercal D q_j}} M q_i,} \label{transformer_filter} 
 \end{align}$$
 
 In our context, the token $\mathrm{q}_i$ is a map of the $\mathrm{i}$-th state estimate and observation. Motivated by Eq.\eqref{kf_setting}, the transformer filter can be written as
@@ -60,9 +60,9 @@ where $\mathrm{m=1}$ recovers the Kalman filter formulation.
 
 
 
-### Part I: $\text{Softmax self-attention}\supseteq\text{Gaussian kernel smooother}$
+### Part I: $\text{Softmax self-attention}\supseteq\text{Gaussian kernel smoother}$
 
-Gaussian kernel smooother (GKS) provides a weighted average of neighboring data
+Gaussian kernel smoother (GKS) provides a weighted average of neighboring data
 
 $$\begin{align}
 \mathrm{F(q_0, \cdots, q_N; q)=\sum_{i=0}^N \frac{e^{-(z - z_i)^\intercal P (z - z_i)}}{\sum_{j=0}^N e^{-(z - z_j)^\intercal P (z - z_j)}} M z_i,} \label{gks}
@@ -90,10 +90,10 @@ $$\begin{align}
 \mathrm{\sum_{i,j=1}^n \bigg(u_i P_{i,j} u_j - u_i P_{i,j} v_j -  v_i P_{i,j} u_j + v_i P_{i,j}v_j \bigg)=\phi(u) (A-2B+C) \phi(v)}, \notag
 \end{align}$$
 
-This implies that the transformer filter \eqref{transformer_filter} can be represented as Gaussian kernel smooother \eqref{gks} given the basis function $\phi(\cdot)$ and matrix $\mathrm{D=A-2B+C}$. 
+This implies that the transformer filter \eqref{transformer_filter} can be represented as Gaussian kernel smoother \eqref{gks} given the basis function $\phi(\cdot)$ and matrix $\mathrm{D=A-2B+C}$. 
 
 
-### Part II: $\text{Gaussian kernel smooother}\approx \text{Kalman filter}$
+### Part II: $\text{Gaussian kernel smoother}\approx \text{Kalman filter}$
 
 
 #### Is a Transformer filter $\varepsilon$-close to the Kalman Filter in terms of state estimates?

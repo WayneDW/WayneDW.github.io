@@ -81,7 +81,7 @@
 = - \nabla_x \cdot \big( v_t(x)\, p_t(x) \big).}\notag
 \end{equation}\]
 
-<p>To approximate the true vector field \(\mathrm{v_t(x)}\) via a parameterize \(\mathrm{v_{\theta}(t, x)}\), the ideal regression loss is:</p>
+<p>To approximate the true vector field \(\mathrm{v_t(x)}\) via a parameterized \(\mathrm{v_{\theta}(t, x)}\), the ideal regression loss is:</p>
 
 \[\begin{equation}
 \mathrm{\mathcal{L}_{\mathrm{FM}}(\theta)= \mathbb{E}_{t \sim \mathcal{U}[0,1],\, x \sim p_t}\big[ \| v_\theta(t,x) - v_t(x) \|^2 \big]}.\notag
@@ -111,7 +111,7 @@
 \[\begin{align}
 \mathrm{\mathcal{L}_{\mathrm{CFM}}(\theta)}&amp;\ = \ \ \ \mathrm{\mathbb{E}_{t,\, x_1\sim p_1,\ x \sim p_t(\cdot|x_1)}\big[ \| v_\theta(t,x) - v_t(x\mid x_1) \|^2 \big]} \notag\\
                                   &amp;\mathrm{\overset{\text{Eq.}\eqref{map_psi}}{=}\mathbb{E}_{t,\, x_1\sim p_1,\, x_0 \sim p_0}\Big[\big\|v_\theta\big(t, \psi_t(x_0 \mid x_1)\big)-
-v_t\big( \psi_t(x \mid x_1) \mid x_1 \big)\big\|^2\Big]}\notag \\
+v_t\big( \psi_t(x_0 \mid x_1) \mid x_1 \big)\big\|^2\Big]}\notag \\
                                   &amp;\mathrm{\overset{\text{Eq.}\eqref{flow_eqn}}{=}\mathbb{E}_{t,\, x_1\sim p_1,\, x_0 \sim p_0}\Big[\big\|v_\theta\big(t, \psi_t(x_0 \mid x_1)\big)-
 \frac{\mathrm{d}}{\mathrm{d}t} \psi_t(x_0 \mid x_1)\big\|^2\Big].} \notag \\
 \end{align}\]
@@ -126,7 +126,7 @@ v_t\big( \psi_t(x \mid x_1) \mid x_1 \big)\big\|^2\Big]}\notag \\
 \mathrm{\dfrac{d }{dt}\psi_t(x\mid x_1)} &amp;\mathrm{=\sigma_t'(x_1) x + \mu_t'(x_1)=v_t\big( \psi_t(x \mid x_1) \mid x_1 \big)}. \notag \\
 \end{align}\]
 
-<p>Replacing $\mathrm{\psi_t(x \mid x_1)}$ with $\mathrm{x}$, s.t. \(\mathrm{\psi_t(x \mid x_1):=\dfrac{x-\mu_t(x_1)}{\sigma_t(x_1)}}\), we have</p>
+<p>Replacing $\mathrm{\psi_t(x \mid x_1)}$ with $\mathrm{x}$, s.t. \(\mathrm{\psi_t^{-1}(x \mid x_1):=\dfrac{x-\mu_t(x_1)}{\sigma_t(x_1)}}\), we have</p>
 
 \[\begin{align}
 \mathrm{v_t\big(x \mid x_1 \big)} &amp;\mathrm{=\sigma_t'(x_1) \bigg(\dfrac{x-\mu_t(x_1)}{\sigma_t(x_1)}\bigg) + \mu_t'(x_1)}. \label{vector_field_formula} \\
@@ -176,7 +176,7 @@ x \,\middle|\, \alpha_{1-t} x_1,\,
 &amp;\mathrm{v_t(y, x)\geq 0 \text{ for all } y\neq x, \text{  and  } \sum_y v_t(y, x)=0.} \label{u_limit} 
 \end{align}\]
 
-<p>The marginal probability \(\mathrm{p_t}\) for the random variable \(\mathrm{(X_t)_{0\leq t\leq 1}}\) satisfy the Kolmogorov forward equation</p>
+<p>The marginal probability \(\mathrm{p_t}\) for the random variable \(\mathrm{(X_t)_{0\leq t\leq 1}}\) satisfies the Kolmogorov forward equation</p>
 
 \[\begin{align}
 \mathrm{\dfrac{d}{dt}p_t(y)}&amp;\mathrm{=\sum_x v_t(y, x)p_t(x)} \label{v_def} \\
@@ -186,7 +186,7 @@ x \,\middle|\, \alpha_{1-t} x_1,\,
 
 <h4 id="state-transitions-with-at-most-one-token">State Transitions with At-most One Token</h4>
 
-<p>Note that naïve transitions from \(\mathrm{x}\)  to all possible states \(\mathrm{y}\) results in a huge output dimension \({\mathrm{\textbf{V}^d}}\). we introduce <strong>factorized velocities</strong> that only allow transitions affecting <strong>at most one token</strong>:</p>
+<p>Note that naïve transitions from \(\mathrm{x}\)  to all possible states \(\mathrm{y}\) result in a huge output dimension \({\mathrm{\textbf{V}^d}}\). We introduce <strong>factorized velocities</strong> that only allow transitions affecting <strong>at most one token</strong>:</p>
 
 \[\begin{align}
 &amp;\mathrm{v_t(y, x)=\sum_i \delta(y^{\bar i}, x^{\bar i}) v_t^i(y^i, x)}, \label{factor_u} 
@@ -204,7 +204,7 @@ x \,\middle|\, \alpha_{1-t} x_1,\,
 \[\begin{align}
 \mathrm{\mathbb{P}(X_{t+h}=y\mid X_t=x)}&amp;=\mathrm{\delta(y, x)+h v_t(y, x) +o(h)} \notag \\
 &amp;\overset{\eqref{factor_u}}{=}\mathrm{\delta(y, x)+h \sum_i \delta(y^{\bar i}, x^{\bar i}) v_t^i(y^i, x) + o(h)} \notag \\
-&amp;=\prod_i \bigg[\mathrm{\delta(y^i, x^i)+v_t^i(y^i, x) + o(h)}\bigg], \notag
+&amp;=\prod_i \bigg[\mathrm{\delta(y^i, x^i)+h v_t^i(y^i, x) + o(h)}\bigg], \notag
 \end{align}\]
 
 <p>where the last equality follows from \(\mathrm{\prod_i (a^i + hb^i)=\prod_i a^i + h\sum_i \big(\prod_{j\neq i} a^j\big)b^i + o(h)}\).</p>
@@ -247,7 +247,7 @@ X_t^i = (1 - B_t)\,x_0^i + B_t\,x_1^i, \qquad B_t \sim \mathrm{Bernoulli}(\kappa
 \mathrm{\dfrac{d}{dt} p_{t\mid 0, 1}^i(y^i\mid x_0, x_1)}&amp;\overset{\eqref{mixture_entry}}{=}\mathrm{\dot{\kappa_t}\bigg[\delta(y^i, x_1^i)-\delta(y^i, x_0^i)\bigg]} \notag \\
 &amp;\overset{\eqref{mixture_entry}}{=}\mathrm{\dot{\kappa_t}\bigg[\delta(y^i, x_1^i)-\dfrac{p_{t\mid 0, 1}^i(y^i\mid x_0, x_1)-\kappa_t\delta(y^i, x_1^i)}{1-\kappa_t}\bigg]} \notag \\
 &amp;=\mathrm{\frac{\dot{\kappa_t}}{1-\kappa_t}\bigg[\delta(y^i, x_1^i)-p_{t\mid 0, 1}^i(y^i\mid x_0, x_1)\bigg]} \notag \\
-&amp;=\mathrm{\sum_{x^i}\frac{\dot{\kappa_t}}{1-\kappa_t}\bigg[\delta(y^i, x_1^i)-\delta(y^i, x^i)\bigg]p_{t\mid 0,1}^i(y^i\mid x_0, x_1)}. \notag \\
+&amp;=\mathrm{\sum_{x^i}\frac{\dot{\kappa_t}}{1-\kappa_t}\bigg[\delta(y^i, x_1^i)-\delta(y^i, x^i)\bigg]p_{t\mid 0,1}^i(x^i\mid x_0, x_1)}. \notag \\
 \end{align}\]
 
 <p>Thus, the conditional velocity follows by Eq.\eqref{v_def}</p>

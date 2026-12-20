@@ -58,10 +58,10 @@
 
 <h2 id="hamiltonian-dynamics">Hamiltonian Dynamics</h2>
 
-<p>HMC algorithms conserves Hamiltonian and the volume in the phase space and enjoy the reversibility condition (by flipping a sign). It aims to simulate particles according to the laws of Hamiltonian dynamics. Consider a Hamiltonian function $\mathrm{H(x, v)}$ defined as follows</p>
+<p>HMC algorithms conserve Hamiltonian and the volume in the phase space and enjoy the reversibility condition (by flipping a sign). It aims to simulate particles according to the laws of Hamiltonian dynamics. Consider a Hamiltonian function $\mathrm{H(x, v)}$ defined as follows</p>
 
 <p>\begin{equation}\notag
-\mathrm{H(x, v)=f(x)+\|v\|^2},
+\mathrm{H(x, v)=f(x)+\frac{1}{2}\|v\|^2},
 \end{equation}</p>
 
 <p>where $\mathrm{f}$ is the potential energy function, $\mathrm{x}$ is the position, and $\mathrm{v}$ is the velocity variable. In each step, the update of the particles $\mathrm{(x, v)}$ follows the system of (ordinary) differential equations as follows</p>
@@ -90,7 +90,7 @@
 
 <p>The convergence analysis hinges on the coupling of two Markov chains such that the distance between the position variables $\mathrm{x_k}$ and $\mathrm{y_k}$ (the second Markov chain) contracts in each step.</p>
 
-<p>Denote by $\mathrm{x(t)}$ and $\mathrm{y(t)}$ solutions of HMC (\ref{hmc_eq}) and denote by $\mathrm{x(0)}$ and $\mathrm{y(0)}$ the initial positions of two ODEs for HMC. To faciliate the analysis of coupling techniques, we adopt the same initial velocity $\mathrm{v(0)=u(0)}$. The convergence study hinges on the contraction bound as follows</p>
+<p>Denote by $\mathrm{x(t)}$ and $\mathrm{y(t)}$ solutions of HMC (\ref{hmc_eq}) and denote by $\mathrm{x(0)}$ and $\mathrm{y(0)}$ the initial positions of two ODEs for HMC. To facilitate the analysis of coupling techniques, we adopt the same initial velocity $\mathrm{v(0)=u(0)}$. The convergence study hinges on the contraction bound as follows</p>
 
 <p align="center">
     <img src="/images/HMC_coupling2.png" width="400" />
@@ -173,15 +173,15 @@ Consider two ODEs for HMCs:</p>
 <p>Define $\mathrm{\alpha(t)=\frac{1}{2} \|x-y\|^2}$, then we have</p>
 
 <p>\begin{equation}\notag
-\mathrm{\alpha’(t)\leq -\alpha(0) (\rho(t)-4L t P(t)).}
+\mathrm{\alpha’‘(t)\leq -\alpha(0) (\rho(t)-4L t P(t)).}
 \end{equation}</p>
 
 <p>Integrating both sides and combining the fact that $\alpha’(0)=0$, we have</p>
 
 \[\begin{align}
-\mathrm{\alpha'(t)}&amp;\mathrm{=\int_0^t \alpha'(s) ds} \notag\\
-\qquad\ &amp;\mathrm{\leq -\int_0^t \alpha(0) (\rho(s)-4L t P(s))ds} \notag\\
-\qquad\ &amp;\mathrm{\leq -\alpha(t)\left(P(t) - 4LP(t) \int_0^t s ds\right)} \notag\\
+\mathrm{\alpha'(t)}&amp;\mathrm{=\int_0^t \alpha''(s) ds} \notag\\
+\qquad\ &amp;\mathrm{\leq -\int_0^t \alpha(0) (\rho(s)-4L s P(s))ds} \notag\\
+\qquad\ &amp;\mathrm{\leq -\alpha(0)\left(P(t) - 4LP(t) \int_0^t s ds\right)} \notag\\
 \qquad\ &amp;\mathrm{=-\alpha(0)P(t)(1-2Lt^2).} \notag
 \end{align}\]
 
@@ -213,10 +213,10 @@ Consider two ODEs for HMCs:</p>
 <p><a class="citation" href="#MV18">(Mangoubi &amp; Vishnoi, 2018)</a> proposed to approximate the Hamiltonian trajectory with a second-order Euler integrator such that</p>
 
 <p>\begin{equation}\notag
-\mathrm{\hat{x_{\eta}}(x, v)=x+v \eta - \frac{1}{2} \nabla f(x), \quad \hat{v_{\eta}}(x, v)=v-\eta \nabla f(x) - \frac{1}{2} \eta^2 \nabla^2 f(x) v.}
+\mathrm{\hat{x_{\eta}}(x, v)=x+v \eta - \frac{1}{2} \eta^2 \nabla f(x), \quad \hat{v_{\eta}}(x, v)=v-\eta \nabla f(x) - \frac{1}{2} \eta^2 \nabla^2 f(x) v.}
 \end{equation}</p>
 
-<p>Since Hessian is expensive to computate and store, an approximation is conducted through</p>
+<p>Since Hessian is expensive to compute and store, an approximation is conducted through</p>
 
 <p>\begin{equation}\notag
 \mathrm{\nabla^2 f(x) v \approx \frac{\nabla f(\hat{x_{\eta}}) - \nabla f(x)}{\eta},}
@@ -225,14 +225,14 @@ Consider two ODEs for HMCs:</p>
 <p>Now, the numerical integrator follows that</p>
 
 <p>\begin{equation}\notag
-\mathrm{\hat{x_{\eta}}(x, v)=x+v \eta - \frac{1}{2} \nabla f(x), \qquad \hat{v_{\eta}}(x, v)=v-\frac{1}{2}\eta (\nabla f(x) - \nabla f(\hat{x_{\eta}})).}
+\mathrm{\hat{x_{\eta}}(x, v)=x+v \eta - \frac{1}{2} \eta^2 \nabla f(x), \qquad \hat{v_{\eta}}(x, v)=v-\frac{1}{2}\eta (\nabla f(x) + \nabla f(\hat{x_{\eta}})).}
 \end{equation}</p>
 
-<p>It can be shown that such a discretized HMC requires O($\mathrm{d^{\frac{1}{4}} \epsilon^{-\frac{1}{2}}}$) gradient evaluations under proper regularity assumptions <a class="citation" href="#MV18">(Mangoubi &amp; Vishnoi, 2018)</a>. Other interesting persepectives can be seen in <a class="citation" href="#Che20">(“Fast Mixing of Metropolized Hamiltonian Monte Carlo: Benefits of Multi-Step Gradients,” 2020)</a>.</p>
+<p>It can be shown that such a discretized HMC requires O($\mathrm{d^{\frac{1}{4}} \epsilon^{-\frac{1}{2}}}$) gradient evaluations under proper regularity assumptions <a class="citation" href="#MV18">(Mangoubi &amp; Vishnoi, 2018)</a>. Other interesting perspectives can be seen in <a class="citation" href="#Che20">(“Fast Mixing of Metropolized Hamiltonian Monte Carlo: Benefits of Multi-Step Gradients,” 2020)</a>.</p>
 
 <h2 id="conclusions">Conclusions</h2>
 
-<p>Properly tuning the number of leapfrog steps is important for maximizing the contraction to accelerate convergence. From the perspective of methodology, the no-U-turn sampler proposes to automatically adjust the number of leapfrog steps and potentially exploits this idea by checking the inner product of postion and velocity <a class="citation" href="#HG14">(Hoffman, 2014)</a>.</p>
+<p>Properly tuning the number of leapfrog steps is important for maximizing the contraction to accelerate convergence. From the perspective of methodology, the no-U-turn sampler proposes to automatically adjust the number of leapfrog steps and potentially exploits this idea by checking the inner product of position and velocity <a class="citation" href="#HG14">(Hoffman, 2014)</a>.</p>
 
 <p><br /><br /><br /></p>
 

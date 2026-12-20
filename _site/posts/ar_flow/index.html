@@ -63,7 +63,7 @@
 <p>If $\mathrm{T}$ is bijective and differentiable, the density of $\mathrm{x}$ can be obtained by a change of variables</p>
 
 \[\begin{align}
-  \mathrm{p}_{\mathrm{X}}(\mathrm{x})=\mathrm{p}_{\mathrm{u}}(\mathrm{u})\bigg|\text{det} \mathrm{J}_{\mathrm{T}}(\mathrm{u}) \bigg|^{-1}=\mathrm{p}_{\mathrm{u}}(\mathrm{T}^{-1}(\mathrm{X}))\bigg|\text{det} \mathrm{J}_{\mathrm{T}^{-1}}(\mathrm{u}) \bigg|.\notag
+  \mathrm{p}_{\mathrm{X}}(\mathrm{x})=\mathrm{p}_{\mathrm{u}}(\mathrm{u})\bigg|\text{det} \mathrm{J}_{\mathrm{T}}(\mathrm{u}) \bigg|^{-1}=\mathrm{p}_{\mathrm{u}}(\mathrm{T}^{-1}(\mathrm{x}))\bigg|\text{det} \mathrm{J}_{\mathrm{T}^{-1}}(\mathrm{x}) \bigg|.\notag
 \end{align}\]
 
 <p>where \(\text{det}\ \mathrm{J}_{\mathrm{T}}(\mathrm{u})\) quantifies the change of volume w.r.t. u, such that \(\text{det}\ \mathrm{J}_{\mathrm{T}}(\mathrm{u}) \approx \frac{\text{Vol}(\mathrm{d} \mathrm{x})}{\text{Vol}(\mathrm{d} \mathrm{u})}\); the second equality holds since $\text{det} (\mathrm{A} \mathrm{A}^{-1})=1=\text{det} (\mathrm{A}) \text{det}(\mathrm{A}^{-1})$.</p>
@@ -94,12 +94,12 @@
 \[\begin{align}
   \mathrm{L}(\phi, \psi)&amp;=\text{KL}(\mathrm{p}_\mathrm{X}(\mathrm{x}; \phi, \psi) \| \mathrm{p}^{\star}_{\mathrm{X}}(\mathrm{x})) \label{reverse_KL} \\
   &amp;=\mathbb{E}_{\mathrm{p}_{\mathrm{X}}(\mathrm{x}; \phi, \psi)} [\log \mathrm{p}_{\mathrm{X}}(\mathrm{x}; \phi, \psi) - \log \mathrm{p}_{\mathrm{X}}^{\star}(\mathrm{x})]  \notag \\
-  &amp;=-\mathbb{E}_{\mathrm{p}_{\mathrm{u}}(\mathrm{u}; \psi)} [\log \mathrm{p}_{\mathrm{u}}(\mathrm{u}; \psi) - \log |\text{det} \mathrm{J}_{\mathrm{T}}(\mathrm{u}; \phi)| - \log \mathrm{p}_{\mathrm{X}}^{\star}(\mathrm{T}(\mathrm{u}; \phi))]. \notag
+  &amp;=\mathbb{E}_{\mathrm{p}_{\mathrm{u}}(\mathrm{u}; \psi)} [\log \mathrm{p}_{\mathrm{u}}(\mathrm{u}; \psi) - \log |\text{det} \mathrm{J}_{\mathrm{T}}(\mathrm{u}; \phi)| - \log \mathrm{p}_{\mathrm{X}}^{\star}(\mathrm{T}(\mathrm{u}; \phi))]. \notag
 \end{align}\]
 
-<p>In empirical training, we resrot to Monte Carlo samples to approximate the expectation.</p>
+<p>In empirical training, we resort to Monte Carlo samples to approximate the expectation.</p>
 
-<h3 id="autogressive-flows">Autogressive Flows</h3>
+<h3 id="autoregressive-flows">Autoregressive Flows</h3>
 
 <p>Autoregressive flows represent one of the earliest developments in flow-based models. We can map the data distribution $\mathrm{p}_\mathrm{X}(\mathrm{x})$ into a uniform distribution in $(0, 1)^\mathrm{D}$ using a transport map with a triangular Jacobian.</p>
 
@@ -121,7 +121,7 @@
   \mathrm{x}_i = (\mathrm{F}_i(\cdot|\mathrm{x}_{&lt;i}))^{-1} (\mathrm{z}_i) \text{ for } i=1,2,..., \mathrm{D}.\notag
 \end{align}\]
 
-<p>Notably, the Jacobian of $\mathrm{F}$ is a lower trianagular matrix and the determinant of $\mathrm{F}$ is equal to the product of diagonal elemants.</p>
+<p>Notably, the Jacobian of $\mathrm{F}$ is a lower triangular matrix and the determinant of $\mathrm{F}$ is equal to the product of diagonal elements.</p>
 
 \[\begin{align}
   \text{det} \mathrm{J}_\mathrm{F}(\mathrm{x}) = \Pi_{i=1}^\mathrm{D} \frac{\partial \mathrm{F}_i}{\partial \mathrm{x}_i} = \Pi_{i=1}^\mathrm{D} \mathrm{p}_\mathrm{X}(\mathrm{x}_i | \mathrm{x}_{&lt;i})=\mathrm{p}_\mathrm{X}(\mathrm{x}).\notag
@@ -133,7 +133,7 @@
 
 <h4 id="masked-autoencoder">Masked Autoencoder</h4>
 
-<p>To model the sequential structure \eqref{seq_structure} via an efficient parallelism, <a class="citation" href="#mask_ae">(Germain et al., 2015)</a> abandoned the RNN encoder and proposed a mind-blowing idea by using an masked autoencoder. The code snippet is from <a class="citation" href="#torch_nf">(Karpathy, 2019)</a>.</p>
+<p>To model the sequential structure \eqref{seq_structure} via an efficient parallelism, <a class="citation" href="#mask_ae">(Germain et al., 2015)</a> abandoned the RNN encoder and proposed a mind-blowing idea by using a masked autoencoder. The code snippet is from <a class="citation" href="#torch_nf">(Karpathy, 2019)</a>.</p>
 
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">class</span> <span class="nc">MaskedLinear</span><span class="p">(</span><span class="n">nn</span><span class="p">.</span><span class="n">Linear</span><span class="p">):</span>
     <span class="sh">"""</span><span class="s"> apply masks to a standard MLP </span><span class="sh">"""</span>
@@ -154,7 +154,7 @@
     <img src="/images/masked_ae.png" width="500" />
 </p>
 
-<p>To ensure the output $\tilde x_d$ only depend on the preceding inputs $x_{&lt;d}$.</p>
+<p>To ensure the output $\tilde x_d$ only depends on the preceding inputs $x_{&lt;d}$.</p>
 
 <ol>
   <li>Assign the $k$-th hidden unit some random number $m(k)$ in $\{1, 2, \cdots, D-1\}$, which is the maximum number of input units that can be connected.</li>
@@ -174,9 +174,9 @@
     <span class="n">masks</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">m</span><span class="p">[</span><span class="n">L</span><span class="o">-</span><span class="mi">1</span><span class="p">][:,</span><span class="bp">None</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">self</span><span class="p">.</span><span class="n">m</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">][</span><span class="bp">None</span><span class="p">,:])</span>
 </code></pre></div></div>
 
-<h4 id="masked-autogressive-flow-maf">Masked Autogressive Flow (MAF)</h4>
+<h4 id="masked-autoregressive-flow-maf">Masked Autoregressive Flow (MAF)</h4>
 
-<p>MAF <a class="citation" href="#MAF">(Papamakarios et al., 2017)</a> propose to optimize the reverse KL objective \eqref{reverse_KL}, which is efficient in the conditional density estimation while the sampling stage is slow in high dimensions because we need to iterate the dimension sequentially. To help understand the masked autoregressive flow, I simplified <a class="citation" href="#torch_nf">(Karpathy, 2019)</a>’s code template and added some edits and comments.</p>
+<p>MAF <a class="citation" href="#MAF">(Papamakarios et al., 2017)</a> proposes to optimize the reverse KL objective \eqref{reverse_KL}, which is efficient in the conditional density estimation while the sampling stage is slow in high dimensions because we need to iterate the dimension sequentially. To help understand the masked autoregressive flow, I simplified <a class="citation" href="#torch_nf">(Karpathy, 2019)</a>’s code template and added some edits and comments.</p>
 
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="n">nflib.made</span> <span class="kn">import</span> <span class="n">ARMLP</span>
 
@@ -235,7 +235,7 @@
         <span class="k">return</span> <span class="n">x</span>
 </code></pre></div></div>
 
-<h4 id="inverse-autogressive-flow-iaf">Inverse Autogressive Flow (IAF)</h4>
+<h4 id="inverse-autoregressive-flow-iaf">Inverse Autoregressive Flow (IAF)</h4>
 
 <p>Similar to MAF, IAF <a class="citation" href="#IAF">(Kingma et al., 2016)</a> proposed to flip the backward and forward sampling to speed up the sampling efficiency. The density estimation, however, becomes slower. The optimization corresponds to the forward KL divergence.</p>
 

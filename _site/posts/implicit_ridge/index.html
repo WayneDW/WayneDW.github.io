@@ -60,9 +60,9 @@
   \mathcal{L}=\|\mathrm{y}-\mathrm{X} {\beta}\|_2^2.\notag\\
 \end{align}\]
 
-<p>where $\mathrm{X}\in \mathbb{R}^{n\times d}$ and is full rank. The solution follows that $\widehat \beta=(\mathrm{X}^\intercal \mathrm{X})^{-1} \mathrm{X} \mathrm{y}$.</p>
+<p>where $\mathrm{X}\in \mathbb{R}^{n\times d}$ and is full rank. The solution follows that $\widehat \beta=(\mathrm{X}^\intercal \mathrm{X})^{-1} \mathrm{X}^\intercal \mathrm{y}$.</p>
 
-<p>However, $(\mathrm{X}^\intercal \mathrm{X})^{-1}$ is often poorly conditioned, which leads to a large prediction variance. To solve this issue, a standard technique is to consider the Tikhonov regularization through a $l_2$ penalty.</p>
+<p>However, $(\mathrm{X}^\intercal \mathrm{X})^{-1}$ is often poorly conditioned, which leads to a large prediction variance. To solve this issue, a standard technique is to consider the Tikhonov regularization through an $l_2$ penalty.</p>
 
 \[\begin{align}
   \mathcal{L}_{\lambda}=\|\mathrm{y}-\mathrm{X} {\beta}\|_2^2 + \lambda \|\beta\|_2^2.\notag\\
@@ -71,7 +71,7 @@
 <p>The solution is given as follows</p>
 
 \[\begin{align}
-  \widehat \beta_{\lambda}=(\mathrm{X}^\intercal \mathrm{X} + \lambda \mathrm{I})^{-1} \mathrm{X} \mathrm{y} \label{ridge_solution}.
+  \widehat \beta_{\lambda}=(\mathrm{X}^\intercal \mathrm{X} + \lambda \mathrm{I})^{-1} \mathrm{X}^\intercal \mathrm{y} \label{ridge_solution}.
 \end{align}\]
 
 <p>Increasing $\lambda$ leads to a larger bias but also yields a smaller prediction variance.</p>
@@ -114,7 +114,7 @@
     \| \beta \|_2^2 = \|\beta - \widehat\beta_0 + \widehat \beta_0\|_2^2 = \|\beta - \widehat\beta_0\|_2^2 + \|\widehat \beta_0\|_2^2\geq  \|\widehat \beta_0\|_2^2.\notag
 \end{align}\]
 
-<p>This result aligns with Occam’s Zazor, suggesting the simplest solution among all the possible alternatives.</p>
+<p>This result aligns with Occam’s Razor, suggesting the simplest solution among all the possible alternatives.</p>
 
 <h4 id="tuning-of-lambda">Tuning of $\lambda$</h4>
 
@@ -144,7 +144,7 @@
 
 <h3 id="extension-to-deep-neural-networks">Extension to deep neural networks</h3>
 
-<p>Why does deep neural networks generalize so well? The following figure [credit to Belkin] tells us minimizing the smoothness might be the key.</p>
+<p>Why do deep neural networks generalize so well? The following figure [credit to Belkin] tells us minimizing the smoothness might be the key.</p>
 
 <p align="center">
     <img src="/images/fit_without_fear.png" width="600" />

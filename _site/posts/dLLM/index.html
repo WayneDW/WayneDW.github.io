@@ -63,7 +63,7 @@
 <p>Given an absorbing matrix s.t. $\mathbf{T}_t=(1-\beta_t) \mathbf{I} + \beta_t \mathbf{e_m\cdot 1^\intercal}$, iterating the transitions <a class="citation" href="#shi2024simplified">(Shi et al., 2024)</a></p>
 
 \[\begin{align}
-    &amp;\mathrm{\mathbf{p}(x_t|x_0)=\text{Cat}(x_t; \mathbf{p}=x_{t-1} \overline{\mathbf{T}}_t), \quad \overline{\mathbf{T}}_t=\mathbf{T}_1 \mathbf{T}_2 \dots \mathbf{T}_t=\alpha_t \mathbf{I} + (1-\alpha_t) \mathbf{e_m\cdot 1^\intercal}},\notag\\
+    &amp;\mathrm{\mathbf{p}(x_t|x_0)=\text{Cat}(x_t; \mathbf{p}=x_0 \overline{\mathbf{T}}_t), \quad \overline{\mathbf{T}}_t=\mathbf{T}_1 \mathbf{T}_2 \dots \mathbf{T}_t=\alpha_t \mathbf{I} + (1-\alpha_t) \mathbf{e_m\cdot 1^\intercal}},\notag\\
 \end{align}\]
 
 <p>where $\alpha_t=\Pi_{i=1}^t (1-\beta_i)$, $\mathrm{\mathbf{e_m}}$ is the one-hot encoding of the [MASK] token at index $\mathrm{m}$ under zero-based indexing and $\mathrm{\mathbf{1}=\{1\}^{m+1}}$. Conduct the reverse transition <a class="citation" href="#shi2024simplified">(Shi et al., 2024)</a> via Bayes rule</p>
@@ -142,7 +142,7 @@ marginal likelihood (ELBO)</p>
 <p>Rewrite the single token $\mathrm{x_t}$ to a series of tokens $\mathrm{x_t:=(x_t^{(1)}, x_t^{(2)}, \cdots, x_t^{(n)})}$ with a linear $\mathrm{\alpha_t=1-t}$:</p>
 
 \[\begin{align}
-&amp;\mathrm{ELBO=\int_{\delta_0}^t \frac{1}{t} \, \mathbb{E}_{\mathbf{p}(x_t \mid x_0)} \left[ \sum_{n} \mathbf{1}_{x_t^{(n)} = m} \cdot (x_0^{(n)})^\top \log \mu^{(n)}_\theta(x_t, t) \right] \, dt,}\label{shi_loss}
+&amp;\mathrm{ELBO=\int_{\delta_0}^1 \frac{1}{t} \, \mathbb{E}_{\mathbf{p}(x_t \mid x_0)} \left[ \sum_{n} \mathbf{1}_{x_t^{(n)} = m} \cdot (x_0^{(n)})^\top \log \mu^{(n)}_\theta(x_t, t) \right] \, dt,}\label{shi_loss}
 \end{align}\]
 
 <p>where $\mathrm{\mathbf{p}(x_t \mid x_0)=\Pi_{i=1}^n \mathbf{p}(x_t^{(i)} \mid x_0^{(i)})}$ and $\mathrm{\mu^{(n)}_\theta(x_t, t)}$ is the $n$-th output for the prediction of \(\mathrm{E[x_0^{(n)}\\|x_t]}\).</p>
@@ -174,7 +174,7 @@ marginal likelihood (ELBO)</p>
 
 <p>where the bottom-right 0 denotes the absorbing [MASK] token, which remains unchanged once reached, and the –1 diagonals set transition rates from non-mask tokens.</p>
 
-<p>In practice, we can implement the process via Euler steps, which approximates Eq.\eqref{D3PM} as follows</p>
+<p>In practice, we can implement the process via Euler steps, which approximate Eq.\eqref{D3PM} as follows</p>
 
 \[\begin{align}
     \mathrm{\mathbf{p}(x_{t+\Delta t}=y|x_t=x)=\mathbf{1}_{x=y}+\mathbf{Q}_t(y, x)\Delta t+o(\Delta t)}\notag
@@ -186,9 +186,9 @@ marginal likelihood (ELBO)</p>
     &amp;\mathrm{\frac{d\mathbf{p}_{T-t}}{dt}=\mathbf{R}_{T-t} \mathbf{p}_{T-t}},\notag \\
 \end{align}\]
 
-<p>where $\mathrm{\mathbf{R}_t(y, x)=\frac{\mathbf{p}_t(y)}{\mathbf{p}_t(x)}\mathbf{Q}_t(x, y)}$,  \(\mathrm{\mathbf{R}_t (x, x)=-\sum_{y \neq x} \mathbf{R}_t(y, x)}\). $\frac{\mathbf{p}_t(y)}{\mathbf{p}_t(x)}$ is referred to as the concrete score <a class="citation" href="#meng2022concrete">(Meng et al., 2022)</a>, which generalizes the continuous score  $\mathrm{\nabla \log p_t}$ in discrete space. The score can be further simplfied by utilizing the absorbing structures <a class="citation" href="#shi2024simplified">(Shi et al., 2024)</a>.</p>
+<p>where $\mathrm{\mathbf{R}_t(y, x)=\frac{\mathbf{p}_t(y)}{\mathbf{p}_t(x)}\mathbf{Q}_t(x, y)}$,  \(\mathrm{\mathbf{R}_t (x, x)=-\sum_{y \neq x} \mathbf{R}_t(y, x)}\). $\frac{\mathbf{p}_t(y)}{\mathbf{p}_t(x)}$ is referred to as the concrete score <a class="citation" href="#meng2022concrete">(Meng et al., 2022)</a>, which generalizes the continuous score  $\mathrm{\nabla \log p_t}$ in discrete space. The score can be further simplified by utilizing the absorbing structures <a class="citation" href="#shi2024simplified">(Shi et al., 2024)</a>.</p>
 
-<p><strong>Lemma A</strong> The reverse-time transition rate matrix satisfy \(\mathrm{\mathbf{R}_t(y, x) = \mathbf{Q}_t(x, y) \frac{\mathbf{p}_{t}(y)}{\mathbf{p}_{t}(x)} \quad \text{for } x \neq y.}\)</p>
+<p><strong>Lemma A</strong> The reverse-time transition rate matrix satisfies \(\mathrm{\mathbf{R}_t(y, x) = \mathbf{Q}_t(x, y) \frac{\mathbf{p}_{t}(y)}{\mathbf{p}_{t}(x)} \quad \text{for } x \neq y.}\)</p>
 
 <p><strong>Proof</strong> Reversing the time from time $\mathrm{t+\Delta t}$ to $\mathrm{t}$, Bayes’ rule yields for $\mathrm{x \neq y}$:</p>
 

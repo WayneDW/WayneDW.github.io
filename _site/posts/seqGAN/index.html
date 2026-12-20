@@ -62,7 +62,7 @@
 <p>Despite this success, however, its generation of <strong>discrete sequences</strong> remains poorly understood due to:</p>
 
 <ol>
-  <li>The loss of \(\mathbf{D_{\phi}}\) from \(\mathbf{G_{\theta}}\) samples is not <strong>non-differentiable</strong> on discrete data;</li>
+  <li>The loss of \(\mathbf{D_{\phi}}\) from \(\mathbf{G_{\theta}}\) samples is <strong>non-differentiable</strong> on discrete data;</li>
   <li>\(\mathbf{D_{\phi}}\) cannot evaluate an <strong>intermediate</strong> state \(\mathrm{z_{1:t}}\) unless \(\mathrm{t}\) reaches the full sequence length \(\mathrm{T}\).</li>
 </ol>
 
@@ -113,13 +113,13 @@ https://arxiv.org/pdf/2311.18828 -->
 
 <h3 id="applications-in-on-policy-distillation">Applications in On-Policy Distillation</h3>
 
-<p>The above framework finds perfect applications in on-policy distillation <a class="citation" href="#ye2025blackbox">(Ye et al., 2025)</a> <a class="citation" href="#zheng2025ultrafast">(Zheng et al., 2025)</a> to enabling the distillation of domain-expert models or ultra-fast generators.</p>
+<p>The above framework finds perfect applications in on-policy distillation <a class="citation" href="#ye2025blackbox">(Ye et al., 2025)</a> <a class="citation" href="#zheng2025ultrafast">(Zheng et al., 2025)</a> to enable the distillation of domain-expert models or ultra-fast generators.</p>
 
 <p>The generator (policy model) can be the student LLM (fine-tuned Qwen) or dLLM; the discriminator(reward model) is the tweaked generator model with an extra prediction head; GPT or LLaDA can be the teacher model. The policy learning can be further enhanced by GRPO <a class="citation" href="#shao2024deepseekmath">(Shao et al., 2024)</a> to reduce the variance.</p>
 
 <h3 id="applications-in-adversarial-preference-optimization-apo">Applications in Adversarial Preference Optimization (APO)</h3>
 
-<p>Adversarial Preference Optimization (APO) <a class="citation" href="#Cheng24_APO">(Cheng et al., 2024)</a> introduces a SeqGAN-style or SAIL <a class="citation" href="#ho2016generative">(Ho &amp; Ermon, 2016)</a> adversarial loop into modern LLM alignment. Instead of using a fixed reward model (RM), APO lets the policy (LLM) and reward model co-evolve: the LLM generates high-reward responses while the RM discriminates between golden data and model samples.</p>
+<p>Adversarial Preference Optimization (APO) <a class="citation" href="#Cheng24_APO">(Cheng et al., 2024)</a> introduces a SeqGAN-style or GAIL <a class="citation" href="#ho2016generative">(Ho &amp; Ermon, 2016)</a> adversarial loop into modern LLM alignment. Instead of using a fixed reward model (RM), APO lets the policy (LLM) and reward model co-evolve: the LLM generates high-reward responses while the RM discriminates between golden data and model samples.</p>
 
 <p>APO formulates a Wasserstein GAN-like minimax objective:</p>
 
@@ -130,7 +130,7 @@ https://arxiv.org/pdf/2311.18828 -->
 \mathbb{E}_{y\sim P_{\text{gold}}} \big[ r_\phi(x,y) \big].}
 \end{align}\]
 
-<p>Training alternates between updating the RM with real vs. model responses and updating the LLM with offline preference-optimization methods (DPO, RRHF, GRPO), requiring no extra human labels. Conceptually, APO is a preference-driven analog of SeqGAN/ SAIL, leveraging adversarial learning to align sequence models.</p>
+<p>Training alternates between updating the RM with real vs. model responses and updating the LLM with offline preference-optimization methods (DPO, RRHF, GRPO), requiring no extra human labels. Conceptually, APO is a preference-driven analog of SeqGAN/ GAIL, leveraging adversarial learning to align sequence models.</p>
 
 <p><br /><br /><br /></p>
 

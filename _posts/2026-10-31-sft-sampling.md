@@ -43,7 +43,7 @@ Instead of directly imitating an arbitrary expert trajectory, the projected dist
 
 Directly sampling correct trajectories can be extremely inefficient when the model struggles with difficult problems. To address this issue, the authors introduce Projection Sampling, which uses expert demonstrations to guide the generation of new training trajectories.
 
-The solusion is fairly simple. Given a current trajectory $$\mathrm{x}$$, an expert solution $$\mathrm{\tau}$$, and a base model $$\mathrm{p}$$.
+The solution is fairly simple. Given a current trajectory $$\mathrm{x}$$, an expert solution $$\mathrm{\tau}$$, and a base model $$\mathrm{p}$$.
 
 **Algorithm (Projection Sampling step).**
 1. Sample a cut index $$\mathrm{m}$$ uniformly from the positions of $$\mathrm{x}$$.

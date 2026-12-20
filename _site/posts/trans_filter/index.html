@@ -57,7 +57,7 @@
 <p>We follow <a class="citation" href="#Transformer_filter">(Goel &amp; Bartlett, 2023)</a> and study the basic properties of transformers in approximating the linear state-space models and Kalman filters. We show</p>
 
 \[\begin{align}
-\text{Softmax self-attention}\supseteq \text{Gaussian kernel smooother} \approx \text{Kalman filter}.\notag
+\text{Softmax self-attention}\supseteq \text{Gaussian kernel smoother} \approx \text{Kalman filter}.\notag
 \end{align}\]
 
 <h3 id="preliminaries">Preliminaries</h3>
@@ -81,16 +81,16 @@
 
 <h4 id="transformers-and-single-head-self-attention">Transformers and Single-head Self-Attention</h4>
 
-<p>We study transformers with only one self-attention head. The multi-layer perceptron (MLP) is simplified to an identify function to facilitate understanding. The self-attention head focuses on the most relevant tokens using the input tokens $\mathrm{q_0, q_1, \cdots, q_N}$ and a query token $\mathrm{q}$</p>
+<p>We study transformers with only one self-attention head. The multi-layer perceptron (MLP) is simplified to an identity function to facilitate understanding. The self-attention head focuses on the most relevant tokens using the input tokens $\mathrm{q_0, q_1, \cdots, q_N}$ and a query token $\mathrm{q}$</p>
 
 \[\begin{align}
-\mathrm{F(q_0, \cdots, q_N; q)=\sum_{i=0}^N \frac{e^{q^\intercal D q_j}}{\sum_{j=0}^N e^{q^\intercal D q_j}} M q_i,} \notag
+\mathrm{F(q_0, \cdots, q_N; q)=\sum_{i=0}^N \frac{e^{q^\intercal D q_i}}{\sum_{j=0}^N e^{q^\intercal D q_j}} M q_i,} \notag
 \end{align}\]
 
 <p>where $\mathrm{D}$ and $\mathrm{M}$ are the attention parameters. We drop all the unobserved tokens given sequential tokens. We call it transformer filter  <a class="citation" href="#Transformer_filter">(Goel &amp; Bartlett, 2023)</a> and the variant follows</p>
 
 \[\begin{align}
-\mathrm{F(q_{n-m+1}, \cdots, q_n; q)=\sum_{i=n-m+1}^n \frac{e^{q^\intercal D q_j}}{\sum_{j=n-m+1}^n e^{q^\intercal D q_j}} M q_i,} \label{transformer_filter} 
+\mathrm{F(q_{n-m+1}, \cdots, q_n; q)=\sum_{i=n-m+1}^n \frac{e^{q^\intercal D q_i}}{\sum_{j=n-m+1}^n e^{q^\intercal D q_j}} M q_i,} \label{transformer_filter} 
 \end{align}\]
 
 <p>In our context, the token $\mathrm{q}_i$ is a map of the $\mathrm{i}$-th state estimate and observation. Motivated by Eq.\eqref{kf_setting}, the transformer filter can be written as</p>
@@ -101,9 +101,9 @@
 
 <p>where $\mathrm{m=1}$ recovers the Kalman filter formulation.</p>
 
-<h3 id="part-i-textsoftmax-self-attentionsupseteqtextgaussian-kernel-smooother">Part I: $\text{Softmax self-attention}\supseteq\text{Gaussian kernel smooother}$</h3>
+<h3 id="part-i-textsoftmax-self-attentionsupseteqtextgaussian-kernel-smoother">Part I: $\text{Softmax self-attention}\supseteq\text{Gaussian kernel smoother}$</h3>
 
-<p>Gaussian kernel smooother (GKS) provides a weighted average of neighboring data</p>
+<p>Gaussian kernel smoother (GKS) provides a weighted average of neighboring data</p>
 
 \[\begin{align}
 \mathrm{F(q_0, \cdots, q_N; q)=\sum_{i=0}^N \frac{e^{-(z - z_i)^\intercal P (z - z_i)}}{\sum_{j=0}^N e^{-(z - z_j)^\intercal P (z - z_j)}} M z_i,} \label{gks}
@@ -131,9 +131,9 @@
 \mathrm{\sum_{i,j=1}^n \bigg(u_i P_{i,j} u_j - u_i P_{i,j} v_j -  v_i P_{i,j} u_j + v_i P_{i,j}v_j \bigg)=\phi(u) (A-2B+C) \phi(v)}, \notag
 \end{align}\]
 
-<p>This implies that the transformer filter \eqref{transformer_filter} can be represented as Gaussian kernel smooother \eqref{gks} given the basis function $\phi(\cdot)$ and matrix $\mathrm{D=A-2B+C}$.</p>
+<p>This implies that the transformer filter \eqref{transformer_filter} can be represented as Gaussian kernel smoother \eqref{gks} given the basis function $\phi(\cdot)$ and matrix $\mathrm{D=A-2B+C}$.</p>
 
-<h3 id="part-ii-textgaussian-kernel-smoootherapprox-textkalman-filter">Part II: $\text{Gaussian kernel smooother}\approx \text{Kalman filter}$</h3>
+<h3 id="part-ii-textgaussian-kernel-smootherapprox-textkalman-filter">Part II: $\text{Gaussian kernel smoother}\approx \text{Kalman filter}$</h3>
 
 <h4 id="is-a-transformer-filter-varepsilon-close-to-the-kalman-filter-in-terms-of-state-estimates">Is a Transformer filter $\varepsilon$-close to the Kalman Filter in terms of state estimates?</h4>
 

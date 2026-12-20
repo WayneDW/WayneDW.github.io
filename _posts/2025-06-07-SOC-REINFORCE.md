@@ -11,7 +11,7 @@ categories: [RL, Diffusion]
 Consider a diffusion process described by
 
 $$\begin{align}\label{uncontrolled_process}
-    \mathrm{d X_t=b(X_t, t)dt+dW_t, \ \ t\in[0, 1]; \ X_0^u=x_0.}
+    \mathrm{d X_t=b(X_t, t)dt+dW_t, \ \ t\in[0, 1]; \ X_0=x_0.}
 \end{align}$$
 
 This process induces a probability measure $\mathbb{P}$.

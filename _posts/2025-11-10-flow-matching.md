@@ -41,7 +41,7 @@ $$
 \end{equation}
 $$
 
-To approximate the true vector field $$\mathrm{v_t(x)}$$ via a parameterize $$\mathrm{v_{\theta}(t, x)}$$, the ideal regression loss is:
+To approximate the true vector field $$\mathrm{v_t(x)}$$ via a parameterized $$\mathrm{v_{\theta}(t, x)}$$, the ideal regression loss is:
 
 $$
 \begin{equation}
@@ -78,7 +78,7 @@ $$
 \begin{align}
 \mathrm{\mathcal{L}_{\mathrm{CFM}}(\theta)}&\ = \ \ \ \mathrm{\mathbb{E}_{t,\, x_1\sim p_1,\ x \sim p_t(\cdot|x_1)}\big[ \| v_\theta(t,x) - v_t(x\mid x_1) \|^2 \big]} \notag\\
                                   &\mathrm{\overset{\text{Eq.}\eqref{map_psi}}{=}\mathbb{E}_{t,\, x_1\sim p_1,\, x_0 \sim p_0}\Big[\big\|v_\theta\big(t, \psi_t(x_0 \mid x_1)\big)-
-v_t\big( \psi_t(x \mid x_1) \mid x_1 \big)\big\|^2\Big]}\notag \\
+v_t\big( \psi_t(x_0 \mid x_1) \mid x_1 \big)\big\|^2\Big]}\notag \\
                                   &\mathrm{\overset{\text{Eq.}\eqref{flow_eqn}}{=}\mathbb{E}_{t,\, x_1\sim p_1,\, x_0 \sim p_0}\Big[\big\|v_\theta\big(t, \psi_t(x_0 \mid x_1)\big)-
 \frac{\mathrm{d}}{\mathrm{d}t} \psi_t(x_0 \mid x_1)\big\|^2\Big].} \notag \\
 \end{align}
@@ -97,7 +97,7 @@ $$
 \end{align}
 $$
 
-Replacing $\mathrm{\psi_t(x \mid x_1)}$ with $\mathrm{x}$, s.t. $$\mathrm{\psi_t(x \mid x_1):=\dfrac{x-\mu_t(x_1)}{\sigma_t(x_1)}}$$, we have
+Replacing $\mathrm{\psi_t(x \mid x_1)}$ with $\mathrm{x}$, s.t. $$\mathrm{\psi_t^{-1}(x \mid x_1):=\dfrac{x-\mu_t(x_1)}{\sigma_t(x_1)}}$$, we have
 
 $$
 \begin{align}
@@ -159,7 +159,7 @@ $$
 $$
 
 
-The marginal probability $$\mathrm{p_t}$$ for the random variable $$\mathrm{(X_t)_{0\leq t\leq 1}}$$ satisfy the Kolmogorov forward equation
+The marginal probability $$\mathrm{p_t}$$ for the random variable $$\mathrm{(X_t)_{0\leq t\leq 1}}$$ satisfies the Kolmogorov forward equation
 
 $$
 \begin{align}
@@ -173,7 +173,7 @@ $$
 
 #### State Transitions with At-most One Token
 
-Note that naïve transitions from $$\mathrm{x}$$  to all possible states $$\mathrm{y}$$ results in a huge output dimension $${\mathrm{\textbf{V}^d}}$$. we introduce **factorized velocities** that only allow transitions affecting **at most one token**:
+Note that naïve transitions from $$\mathrm{x}$$  to all possible states $$\mathrm{y}$$ result in a huge output dimension $${\mathrm{\textbf{V}^d}}$$. We introduce **factorized velocities** that only allow transitions affecting **at most one token**:
 
 $$
 \begin{align}
@@ -195,7 +195,7 @@ $$
 \begin{align}
 \mathrm{\mathbb{P}(X_{t+h}=y\mid X_t=x)}&=\mathrm{\delta(y, x)+h v_t(y, x) +o(h)} \notag \\
 &\overset{\eqref{factor_u}}{=}\mathrm{\delta(y, x)+h \sum_i \delta(y^{\bar i}, x^{\bar i}) v_t^i(y^i, x) + o(h)} \notag \\
-&=\prod_i \bigg[\mathrm{\delta(y^i, x^i)+v_t^i(y^i, x) + o(h)}\bigg], \notag
+&=\prod_i \bigg[\mathrm{\delta(y^i, x^i)+h v_t^i(y^i, x) + o(h)}\bigg], \notag
 \end{align}
 $$
 
@@ -248,7 +248,7 @@ $$
 \mathrm{\dfrac{d}{dt} p_{t\mid 0, 1}^i(y^i\mid x_0, x_1)}&\overset{\eqref{mixture_entry}}{=}\mathrm{\dot{\kappa_t}\bigg[\delta(y^i, x_1^i)-\delta(y^i, x_0^i)\bigg]} \notag \\
 &\overset{\eqref{mixture_entry}}{=}\mathrm{\dot{\kappa_t}\bigg[\delta(y^i, x_1^i)-\dfrac{p_{t\mid 0, 1}^i(y^i\mid x_0, x_1)-\kappa_t\delta(y^i, x_1^i)}{1-\kappa_t}\bigg]} \notag \\
 &=\mathrm{\frac{\dot{\kappa_t}}{1-\kappa_t}\bigg[\delta(y^i, x_1^i)-p_{t\mid 0, 1}^i(y^i\mid x_0, x_1)\bigg]} \notag \\
-&=\mathrm{\sum_{x^i}\frac{\dot{\kappa_t}}{1-\kappa_t}\bigg[\delta(y^i, x_1^i)-\delta(y^i, x^i)\bigg]p_{t\mid 0,1}^i(y^i\mid x_0, x_1)}. \notag \\
+&=\mathrm{\sum_{x^i}\frac{\dot{\kappa_t}}{1-\kappa_t}\bigg[\delta(y^i, x_1^i)-\delta(y^i, x^i)\bigg]p_{t\mid 0,1}^i(x^i\mid x_0, x_1)}. \notag \\
 \end{align}
 $$
 

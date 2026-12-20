@@ -54,7 +54,7 @@
         <div class='article'>
             <p>A naïve way to process images with transformers is to flatten them into 1D token sequences and train an autoregressive model. However, this leads to long sequences — especially for high-resolution images — making it hard to capture spatial correlations and causing high computational cost and slow inference.</p>
 
-<p>To learn the spacial correlations more efficiently, MaskGIT <a class="citation" href="#chang2022maskgit">(Chang et al., 2022)</a> leverages the codebook from VQ-VAE <a class="citation" href="#oord2017vqvae">(van den Oord et al., 2017)</a> and adopted a bi-direction transformer decoder with parallel non-autoregressive decoding to speed-up the inference.</p>
+<p>To learn the spatial correlations more efficiently, MaskGIT <a class="citation" href="#chang2022maskgit">(Chang et al., 2022)</a> leverages the codebook from VQ-VAE <a class="citation" href="#oord2017vqvae">(van den Oord et al., 2017)</a> and adopted a bi-direction transformer decoder with parallel non-autoregressive decoding to speed-up the inference.</p>
 
 <figure style="text-align: center;">
     <img src="/images/maskgit.png" width="600" height="300" />
@@ -69,7 +69,7 @@
 \mathrm{\text{Quantize}(Encoder(x)) = e_k, \quad \text{where} \quad k = \arg\min_j \| Encoder(x) - e_j \|}.\notag
 \end{align}\]
 
-<p>The VQ block can be implementated as follows <a href="https://huggingface.co/blog/ariG23498/understand-vq">Code</a>:</p>
+<p>The VQ block can be implemented as follows <a href="https://huggingface.co/blog/ariG23498/understand-vq">Code</a>:</p>
 <div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Initialize the codebook as an embedding matrix
 </span><span class="n">self</span><span class="p">.</span><span class="n">embedding</span> <span class="o">=</span> <span class="n">nn</span><span class="p">.</span><span class="nc">Embedding</span><span class="p">(</span><span class="n">num_embeddings</span><span class="p">,</span> <span class="n">embedding_dim</span><span class="p">)</span>
 
@@ -87,7 +87,7 @@
 </span><span class="n">z_q</span> <span class="o">=</span> <span class="n">self</span><span class="p">.</span><span class="nf">embedding</span><span class="p">(</span><span class="n">encoding_indices</span><span class="p">)</span>
 </code></pre></div></div>
 
-<p>With a well-optmized VQ block, MaskGIT introduces a novel image reconstruction pipeline that models discrete visual tokens.</p>
+<p>With a well-optimized VQ block, MaskGIT introduces a novel image reconstruction pipeline that models discrete visual tokens.</p>
 
 <figure style="text-align: center;">
     <img src="/images/VQ-VAE-structure.png" width="600" height="140" />

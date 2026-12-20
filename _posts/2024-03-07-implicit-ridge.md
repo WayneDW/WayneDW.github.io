@@ -15,9 +15,9 @@ $$\begin{align}
   \mathcal{L}=\|\mathrm{y}-\mathrm{X} {\beta}\|_2^2.\notag\\
 \end{align}$$
 
-where $\mathrm{X}\in \mathbb{R}^{n\times d}$ and is full rank. The solution follows that $\widehat \beta=(\mathrm{X}^\intercal \mathrm{X})^{-1} \mathrm{X} \mathrm{y}$.
+where $\mathrm{X}\in \mathbb{R}^{n\times d}$ and is full rank. The solution follows that $\widehat \beta=(\mathrm{X}^\intercal \mathrm{X})^{-1} \mathrm{X}^\intercal \mathrm{y}$.
 
-However, $(\mathrm{X}^\intercal \mathrm{X})^{-1}$ is often poorly conditioned, which leads to a large prediction variance. To solve this issue, a standard technique is to consider the Tikhonov regularization through a $l_2$ penalty.
+However, $(\mathrm{X}^\intercal \mathrm{X})^{-1}$ is often poorly conditioned, which leads to a large prediction variance. To solve this issue, a standard technique is to consider the Tikhonov regularization through an $l_2$ penalty.
 
 $$\begin{align}
   \mathcal{L}_{\lambda}=\|\mathrm{y}-\mathrm{X} {\beta}\|_2^2 + \lambda \|\beta\|_2^2.\notag\\
@@ -27,7 +27,7 @@ The solution is given as follows
 
 
 $$\begin{align}
-  \widehat \beta_{\lambda}=(\mathrm{X}^\intercal \mathrm{X} + \lambda \mathrm{I})^{-1} \mathrm{X} \mathrm{y} \label{ridge_solution}.
+  \widehat \beta_{\lambda}=(\mathrm{X}^\intercal \mathrm{X} + \lambda \mathrm{I})^{-1} \mathrm{X}^\intercal \mathrm{y} \label{ridge_solution}.
 \end{align}$$
 
 
@@ -74,7 +74,7 @@ $$\begin{align}
     \| \beta \|_2^2 = \|\beta - \widehat\beta_0 + \widehat \beta_0\|_2^2 = \|\beta - \widehat\beta_0\|_2^2 + \|\widehat \beta_0\|_2^2\geq  \|\widehat \beta_0\|_2^2.\notag
 \end{align}$$
 
-This result aligns with Occam's Zazor, suggesting the simplest solution among all the possible alternatives.
+This result aligns with Occam's Razor, suggesting the simplest solution among all the possible alternatives.
 
 
 #### Tuning of $\lambda$
@@ -105,7 +105,7 @@ where $(\mathrm{X}^{\intercal} \mathrm{X})^{+n}=\mathrm{U} \mathrm{S}^{-n} \math
 
 ### Extension to deep neural networks 
 
-Why does deep neural networks generalize so well? The following figure [credit to Belkin] tells us minimizing the smoothness might be the key. 
+Why do deep neural networks generalize so well? The following figure [credit to Belkin] tells us minimizing the smoothness might be the key. 
 
 <p align="center">
     <img src="/images/fit_without_fear.png" width="600" />

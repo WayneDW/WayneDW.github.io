@@ -60,7 +60,7 @@
 
 \[\mathrm{p(x_{0:T})=\Pi_{t=0}^T p(x_t\mid x_{&lt;t})}.\]
 
-<p>Despite the simplicity, decoding locally may be only sub-optimal. Consider a simple example of a length-2 sentence with the token vocabulary of \(\{a, b\}\). The sequence probabilies become</p>
+<p>Despite the simplicity, decoding locally may be only sub-optimal. Consider a simple example of a length-2 sentence with the token vocabulary of \(\{a, b\}\). The sequence probabilities become</p>
 
 \[\begin{equation}
 \mathrm{p(aa)=0, \ \ p(ab)=0.45, \ \ p(ba)=0.25, \ \ p(bb)=0.3},\notag
@@ -88,7 +88,7 @@
 <p>The sub-optimal decoding issue is easily solved by sampling from a sharpening distribution \(\mathrm{p^2}\). By contrast, the well-known low-temperature sampling simulates \(\mathrm{p(x_t\mid x_{&lt;t})^{\alpha}}\) and fails in this case</p>
 
 \[\begin{equation}
-\mathrm{p_{\text{low-temperature}}(x_0=a)\propto (0+0.45)^2=0.2025 &lt; p_{\text{power}}(x_0=b)\propto (0.25 + 0.3)^2=0.3025}.\notag
+\mathrm{p_{\text{low-temperature}}(x_0=a)\propto (0+0.45)^2=0.2025 &lt; p_{\text{low-temperature}}(x_0=b)\propto (0.25 + 0.3)^2=0.3025}.\notag
 \end{equation}\]
 
 <p>The above example shows that \(\mathrm{p^{\alpha}}\) motivates future high-likelihood trajectories, while low-temperature sampling only focuses on the current token.</p>
@@ -123,7 +123,7 @@
   </figure>
 </div>
 
-<p>The following shows the impact of $\mathrm{\alpha, N_{\text{MCMC}}}$ where $\mathrm{\alpha, N_{\text{MCMC}&gt;1}}$ significantly improves the performance.</p>
+<p>The following shows the impact of $\mathrm{\alpha, N_{\text{MCMC}}}$ where $\mathrm{\alpha, N_{\text{MCMC}}&gt;1}$ significantly improves the performance.</p>
 
 <div style="display: flex; justify-content: center; align-items: flex-start; gap: 24px;">
   <figure style="text-align: center; margin: 0;">

@@ -40,7 +40,7 @@ $\begin{align}
 
 where $$\mathrm{\Phi\equiv \Phi(X)}=\begin{bmatrix} \mathrm{\phi_1(x_1)} & \cdots & \mathrm{\phi_1(x_n)} \\ 
                                      \cdots & \cdots & \cdots \\  
-                                     \mathrm{\phi_N(x_1)} & \cdots & \mathrm{\phi_N(x_n)} \end{bmatrix}$$ is a $\mathrm{N\times n}$ matrix and $\mathrm{A=\sigma_n^{-2} \Phi \Phi^\intercal + \Sigma^{-1}}$. 
+                                     \mathrm{\phi_N(x_1)} & \cdots & \mathrm{\phi_N(x_n)} \end{bmatrix}$$ is an $\mathrm{N\times n}$ matrix and $\mathrm{A=\sigma_n^{-2} \Phi \Phi^\intercal + \Sigma^{-1}}$. 
                                      
 The distribution of the predictions given a test set $\mathrm{X}_{*}$ follows that
 
@@ -48,14 +48,14 @@ $$\begin{align}
 \mathrm{f}_{\star}|\mathrm{X}_{\star}\mathrm{, X,y\sim N\bigg(\sigma^{-2}\Phi_{\star}^\intercal A^{-1}\Phi y, \Phi_{\star}^\intercal A^{-1}\Phi_{\star} \bigg),}\label{dist_y}
 \end{align}$$
 
-where $\mathrm{\Phi_{\star}=\Phi(X_{\star})}$. Note that  $\mathrm{A}$ is a $\mathrm{N}$-dimensional matrix and inverting the matrix is too expensive if $\mathrm{N}$ is large or infinite.  Define $\mathrm{K=\Phi^\intercal \Sigma \Phi}$ to be a $n$-dimensional matrix. By the definition of $\mathrm{A}$, we know that 
+where $\mathrm{\Phi_{\star}=\Phi(X_{\star})}$. Note that  $\mathrm{A}$ is an $\mathrm{N}$-dimensional matrix and inverting the matrix is too expensive if $\mathrm{N}$ is large or infinite.  Define $\mathrm{K=\Phi^\intercal \Sigma \Phi}$ to be an $n$-dimensional matrix. By the definition of $\mathrm{A}$, we know that 
 
 $$\begin{align}
 &\mathrm{\underbrace{A\Sigma \Phi}_{:=Q}=\sigma_n^{-2} \Phi \Phi^\intercal \Sigma \Phi + \Sigma^{-1} \Sigma \Phi=\sigma_n^{-2} \Phi(K+\sigma^2 I)} \notag \\
 &\mathrm{\Sigma \Phi (K+\sigma^2 I)^{-1}=A^{-1} \underbrace{A\Sigma \Phi}_{:=Q}  (K+\sigma^2 I)^{-1}=\sigma_n^{-2} A^{-1}\Phi}. \notag
 \end{align}$$
 
-Now the posterior and the predictive distribution \eqref{dist_y} is reduced to 
+Now the posterior and the predictive distribution \eqref{dist_y} are reduced to 
 
 $\begin{align}
 \mathrm{p(\bar w|X,y)\sim N\bigg(\Sigma \Phi (K+\sigma^2 I)^{-1} y, A^{-1} \bigg)}.\label{post_v2}
@@ -72,7 +72,7 @@ where the covariance term follows by invoking the matrix inversion lemma. Note t
 **Covariance/ Kernel** Define $\mathrm{k(x, x')=\phi(x)^\intercal \Sigma \phi(x')}$ and $\mathrm{\psi(x)=\Sigma^{1/2} \phi(x)}$, we can write $\mathrm{k(x, x')}$ as an inner product $\mathrm{k(x, x')=\psi(x)^\intercal \psi(x')}$, which is known to be a kernel or covariance. The most popular one is the radial basis function (RBF) kernel:
 
 $$\begin{align}
-\mathrm{k_\sigma(x, x')=\exp\bigg\{\frac{|x-x'|^2}{2 \sigma^2}\bigg\}}.
+\mathrm{k_\sigma(x, x')=\exp\bigg\{-\frac{|x-x'|^2}{2 \sigma^2}\bigg\}}.
 \end{align}$$
 
 which has an infinite number of basis functions and is widely used in nonlinear support vector machines (SVMs). Now we can write $$\begin{align}\mathrm{K}_\sigma
@@ -94,9 +94,9 @@ Define $$\mathrm{f(x):= \exp\{i w^\intercal x\}}$$. Given a Gaussian vector $\ma
 
 $$\begin{align}
 \mathrm{E[f(x) f(y)^*]} &= \mathrm{E\big[\exp\big(iw^\intercal (x-y) \big)\big]} \notag \\
-               &= \mathrm{(2\pi \sqrt{c})^{-D/2}\int \exp\bigg(-\frac{1}{2c} w^\intercal w\bigg)\exp(i w^\intercal \underbrace{(x-y)}_{:=\delta}) dw} \notag \\
-               &= \mathrm{(2\pi \sqrt{c})^{-D/2}\int \exp\bigg(-\frac{1}{2c}\big(w^\intercal w - 2i c w^\intercal \delta - c^2\delta^\intercal \delta\big) - \frac{c}{2}\delta^\intercal \delta \bigg) dw} \notag \\
-               &= \mathrm{(2\pi \sqrt{c})^{-D/2}\exp\bigg(-\frac{c}{2}\delta^\intercal \delta\bigg)\int \exp\bigg(-\frac{1}{2c}\|w-i c\delta\|^2_2 \bigg) dw} \notag\\
+               &= \mathrm{(2\pi c)^{-D/2}\int \exp\bigg(-\frac{1}{2c} w^\intercal w\bigg)\exp(i w^\intercal \underbrace{(x-y)}_{:=\delta}) dw} \notag \\
+               &= \mathrm{(2\pi c)^{-D/2}\int \exp\bigg(-\frac{1}{2c}\big(w^\intercal w - 2i c w^\intercal \delta - c^2\delta^\intercal \delta\big) - \frac{c}{2}\delta^\intercal \delta \bigg) dw} \notag \\
+               &= \mathrm{(2\pi c)^{-D/2}\exp\bigg(-\frac{c}{2}\delta^\intercal \delta\bigg)\int \exp\bigg(-\frac{1}{2c}\|w-i c\delta\|^2_2 \bigg) dw} \notag\\
                &= \mathrm{\exp\bigg(-\frac{c}{2}(x-y)^\intercal (x-y)\bigg):=k_{c^{-1/2}}(x, y),}\notag
 \end{align}$$
 
@@ -107,7 +107,7 @@ where $*$ denotes the conjugate transpose.
 Define $$\mathrm{\tilde z^\intercal=\begin{bmatrix} \mathrm{\cos(w^\intercal x)} \\ \mathrm{\sin(w^\intercal x)} \end{bmatrix}}$$, where $\mathrm{w\sim N(0, c)}$. In practice, we want to approximate 
 
 $$\begin{align} 
-\mathrm{\exp\big(iw^\intercal (x-y) \big)} &\mathrm{=\cos(w^\intercal (x-y) ) - i \sin(w^\intercal (x-y))} \notag \\
+\mathrm{\exp\big(iw^\intercal (x-y) \big)} &\mathrm{=\cos(w^\intercal (x-y) ) + i \sin(w^\intercal (x-y))} \notag \\
                                   &\mathrm{\approx \cos(w^\intercal (x-y) )} \notag \\
                                   &\mathrm{=\cos(w^\intercal x)\cos(w^\intercal y) + \sin(w^\intercal x) \sin(w^\intercal y)} \notag \\
                                   &=\begin{bmatrix} \mathrm{\cos(w^\intercal x)} \\ \mathrm{\sin(w^\intercal x)} \end{bmatrix}^\intercal \begin{bmatrix} \mathrm{\cos(w^\intercal y)} \notag\\ \mathrm{\sin(w^\intercal y)} \end{bmatrix} \notag \\

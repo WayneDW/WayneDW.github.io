@@ -58,7 +58,7 @@ We further note that this one-step mapping from the data distribution to a Gauss
 
 ### Discrete Variables
 
-When the latent variable $z$ in VAEs is a k-class categorical distribuion, the Gumbel-Max trick {% cite gumbel1954extreme %} proposes to draw samples $\mathbf{z}$ from a categorical distribution with k-class probabilities $\boldsymbol{\pi}$:
+When the latent variable $z$ in VAEs is a k-class categorical distribution, the Gumbel-Max trick {% cite gumbel1954extreme %} proposes to draw samples $\mathbf{z}$ from a categorical distribution with k-class probabilities $\boldsymbol{\pi}$:
 
 $$\begin{equation}
 \mathrm{\mathbf{z} = \mathrm{\text{one_hot}} \left( \arg\max_i \left[ g_i + \log \pi_i \right] \right)} \notag,

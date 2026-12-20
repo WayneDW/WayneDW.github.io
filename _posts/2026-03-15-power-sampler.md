@@ -18,7 +18,7 @@ Our goal is to sample high-likelihood trajectories $$\mathrm{p(x_{0:T})}$$. Sinc
 
 $$\mathrm{p(x_{0:T})=\Pi_{t=0}^T p(x_t\mid x_{<t})}.$$
 
-Despite the simplicity, decoding locally may be only sub-optimal. Consider a simple example of a length-2 sentence with the token vocabulary of $$\{a, b\}$$. The sequence probabilies become
+Despite the simplicity, decoding locally may be only sub-optimal. Consider a simple example of a length-2 sentence with the token vocabulary of $$\{a, b\}$$. The sequence probabilities become
 
 $$
 \begin{equation}
@@ -55,7 +55,7 @@ The sub-optimal decoding issue is easily solved by sampling from a sharpening di
 
 $$
 \begin{equation}
-\mathrm{p_{\text{low-temperature}}(x_0=a)\propto (0+0.45)^2=0.2025 < p_{\text{power}}(x_0=b)\propto (0.25 + 0.3)^2=0.3025}.\notag
+\mathrm{p_{\text{low-temperature}}(x_0=a)\propto (0+0.45)^2=0.2025 < p_{\text{low-temperature}}(x_0=b)\propto (0.25 + 0.3)^2=0.3025}.\notag
 \end{equation}
 $$
 
@@ -99,7 +99,7 @@ $$
 </div>
 
 
-The following shows the impact of $\mathrm{\alpha, N_{\text{MCMC}}}$ where $\mathrm{\alpha, N_{\text{MCMC}>1}}$ significantly improves the performance.
+The following shows the impact of $\mathrm{\alpha, N_{\text{MCMC}}}$ where $\mathrm{\alpha, N_{\text{MCMC}}>1}$ significantly improves the performance.
 
 <div style="display: flex; justify-content: center; align-items: flex-start; gap: 24px;">
   <figure style="text-align: center; margin: 0;">

@@ -9,7 +9,7 @@ category: Transformer
 
 A naïve way to process images with transformers is to flatten them into 1D token sequences and train an autoregressive model. However, this leads to long sequences — especially for high-resolution images — making it hard to capture spatial correlations and causing high computational cost and slow inference. 
 
-To learn the spacial correlations more efficiently, MaskGIT {% cite chang2022maskgit %} leverages the codebook from VQ-VAE {% cite oord2017vqvae %} and adopted a bi-direction transformer decoder with parallel non-autoregressive decoding to speed-up the inference.
+To learn the spatial correlations more efficiently, MaskGIT {% cite chang2022maskgit %} leverages the codebook from VQ-VAE {% cite oord2017vqvae %} and adopted a bi-direction transformer decoder with parallel non-autoregressive decoding to speed-up the inference.
 
 <figure style="text-align: center;">
     <img src="/images/maskgit.png" width="600" height="300" />
@@ -26,7 +26,7 @@ $$
 \end{align}
 $$
 
-The VQ block can be implementated as follows [Code](https://huggingface.co/blog/ariG23498/understand-vq):
+The VQ block can be implemented as follows [Code](https://huggingface.co/blog/ariG23498/understand-vq):
 ```python
 # Initialize the codebook as an embedding matrix
 self.embedding = nn.Embedding(num_embeddings, embedding_dim)
@@ -45,7 +45,7 @@ encoding_indices = torch.argmin(distances, dim=-1)
 z_q = self.embedding(encoding_indices)
 ```
 
-With a well-optmized VQ block, MaskGIT introduces a novel image reconstruction pipeline that models discrete visual tokens.
+With a well-optimized VQ block, MaskGIT introduces a novel image reconstruction pipeline that models discrete visual tokens.
 
 <figure style="text-align: center;">
     <img src="/images/VQ-VAE-structure.png" width="600" height="140" />
