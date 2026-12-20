@@ -21,28 +21,53 @@ $$\begin{align}
   \mathrm{\|X_t-Y_t\|\leq \|X_0-Y_0\| \exp(-\kappa t)}.\notag
 \end{align}$$
 
-However, we cannot easily obtain the desired contraction when $U$ is not strongly convex. To address this issue, one should consider a more general coupling method. 
+However, we cannot easily obtain the desired contraction when $U$ is not strongly convex. Since the shared noise cancels out, $\mathrm{X_t-Y_t}$ is driven by the drift alone. Wherever the drift fails to pull the two processes together, as in non-convex regions, $\mathrm{\\|X_t-Y_t\\|}$ can stay fixed or even grow, and synchronous coupling induces no contraction. To address this issue, one should consider a more general coupling method. 
 <!-- based on a specific metric instead of the standard Euclidean metric. The diffusions may not contract almost surely, but rather in the average sense. -->
 
 ### Reflection Coupling
 
-Define the coupling time $\mathrm{T_c=\inf \\{ t\geq 0  \| X_t =Y_t \\}}$. By definition, we know that $\mathrm{X_t=Y_t}$ for $\mathrm{t\geq T_c}$ {% cite mufa_chen %} {% cite reflection_coupling %} {% cite reflection_coupling_2 %}  {% cite coupling_hmc %}. When the drift term $U$ is zero, we observe that $\mathrm{\\|X_t-Y_t\\|}$ remains fixed for any $t$ and synchronous coupling doesn't induce any contraction. 
+Define the coupling time $\mathrm{T_c=\inf \\{ t\geq 0  \| X_t =Y_t \\}}$. By definition, we know that $\mathrm{X_t=Y_t}$ for $\mathrm{t\geq T_c}$ {% cite mufa_chen %} {% cite reflection_coupling %} {% cite reflection_coupling_2 %}  {% cite coupling_hmc %}.
 
-Instead, let $Y$ mirror the Brownian steps of $X$, like two walkers moving in opposite directions. Their distance then fluctuates randomly until the two processes meet; after that, the reflection switches off ($e_t=0$ below) and they share the same noise and move together. Hence the meeting time controls the convergence: $\mathrm{\\|\mathcal{L}(X_t)-\mathcal{L}(Y_t)\\|_{TV}\leq \mathbb{P}(T_c>t)}$.
+**A bit of history.** The idea comes from the reflection principle of Brownian motion.
+
+* **1-D.** For two Brownian motions started at $x$ and $y$, set $\mathrm{Y_t=x+y-X_t}$, the mirror image of $X_t$ about the midpoint $\mathrm{m=\frac{x+y}{2}}$. In differential form, this simply flips the noise:
+
+  $$\begin{align}
+    \mathrm{\mathrm{d}X_t = \mathrm{d}W_t,\qquad \mathrm{d}Y_t = -\mathrm{d}W_t}.\notag
+  \end{align}$$
+
+  $Y$ is still a Brownian motion and meets $X$ when $X$ hits $m$; afterwards we set $\mathrm{Y_t=X_t}$ by the strong Markov property (panel (a) below).
+
+* **Multi-D.** For $d\geq 2$, flipping all the noise fails, as $X$ almost surely never hits the single point $m$; it suffices to flip the noise along $\mathrm{e_t=\frac{X_t-Y_t}{\\|X_t-Y_t\\|}}$. Decompose the noise into the part along $e_t$ and the orthogonal part, $\mathrm{\mathrm{d}W_t=e_{t} e_{t}^{\intercal}\mathrm{d}W_t+(I-e_{t} e_{t}^{\intercal})\mathrm{d}W_t}$. Here $\mathrm{e_{t} e_{t}^{\intercal}}$ is the projection onto $e_t$: writing $\mathrm{v=\alpha e_t+u}$ with $\mathrm{u\perp e_t}$, we have $\mathrm{e_{t} e_{t}^{\intercal}v=e_t(\alpha\, e_t^{\intercal}e_t+e_t^{\intercal}u)=\alpha e_t}$. We flip the former and keep the latter {% cite Lindvall_coupling %}
+
+  $$\begin{align}
+    \mathrm{\mathrm{d}Y_t = -e_{t} e_{t}^{\intercal}\mathrm{d}W_t+(\mathrm{I}-e_{t} e_{t}^{\intercal})\mathrm{d}W_t = (\mathrm{I} - 2\cdot e_t e_t^{\intercal})\mathrm{d}W_t}.\notag
+  \end{align}$$
+
+  Geometrically, $Y_t$ is the mirror image of $X_t$ about the hyperplane bisecting them. In 1-D, $\mathrm{e_t=\pm 1}$ and $\mathrm{I-2\cdot e_{t} e_{t}^{\intercal}=-1}$, which recovers $\mathrm{\mathrm{d}Y_t=-\mathrm{d}W_t}$. Since $\mathrm{I-2\cdot e_{t} e_{t}^{\intercal}}$ is orthogonal, $Y$ is still a Brownian motion, and the distance behaves like a 1-D Brownian motion that hits zero in finite time (panel (b) below).
+
+<p align="center">
+    <img src="/images/reflection_coupling_motivation.png" width="800" />
+</p>
+
+Adding the drift $U$, the reflection coupling reads as follows; once the two processes meet, $e_t=0$ and they move together, so $\mathrm{\\|\mathcal{L}(X_t)-\mathcal{L}(Y_t)\\|_{TV}\leq \mathbb{P}(T_c>t)}$.
 
 $$\begin{align}
   \mathrm{\mathrm{d}X_t} &\mathrm{= U(X_t)\mathrm{d}t+\mathrm{d}W_t}\notag\\
   \mathrm{\mathrm{d}Y_t} &\mathrm{= U(Y_t)\mathrm{d}t+(\mathrm{I} - 2\cdot e_t e_t^{\intercal})\mathrm{d}W_t},\notag\\
 \end{align}$$
 
-where $\mathrm{e_t=\mathbb{I}\_{[X_t\neq Y_t]}\cdot \frac{X_t-Y_t}{\\|X_t-Y_t\\|}}$ and one can identify that $\mathrm{\widetilde W_t=\int_0^t \big[\mathrm{I} - 2\cdot e_s e_s^{\intercal} \big]\mathrm{d} W_s}$ is also a Brownian motion. In addition, $\mathrm{e_t e_t^{\intercal}}$ is the orthogonal projection onto the unit vector $\mathrm{e_t}$ [\[Hint\]](https://textbooks.math.gatech.edu/ila/projections.html) and you can easily check that $e_t$ is the eigenvector of $\mathrm{\mathrm{I} - 2\cdot e_t e_t^{\intercal}}$ with eigenvalue $-1$.
+where $\mathrm{e_t=\mathbb{I}\_{[X_t\neq Y_t]}\cdot \frac{X_t-Y_t}{\\|X_t-Y_t\\|}}$.
 
+Without convexity, the drift can push $X_t$ and $Y_t$ apart locally, so $\mathrm{\\|X_t-Y_t\\|}$ itself need not contract. The trick is to measure the distance through a concave $f$, i.e., $\mathrm{d_f(X, Y)=f(\\|X-Y\\|)}$, so that the noise compensates the local non-convexity {% cite reflection_coupling %}. Our goal is
 
-### Supermartingales 
+$$\begin{align}
+  \mathrm{\mathbb{E}[f(G_t)]\leq e^{-c t} f(G_0)},\qquad \mathrm{G_t=\|X_t-Y_t\|}.\notag
+\end{align}$$
 
-We first show $\mathrm{\exp(c\cdot t)f(G_t)}$ is a supermartingale, where $\mathrm{G_t=\\|X_t-Y_t\\|}$.
+### Supermartingales
 
-Apply Itô's lemma to $\mathrm{f(G_t)}$, where $f$ is a concave function to induce a new distance metric $\mathrm{d_f(X, Y)=f(\\|X-Y\\|)}$ {% cite reflection_coupling %}.
+It suffices to show that $\mathrm{\exp(c\cdot t)f(G_t)}$ is a supermartingale. Apply Itô's lemma to $\mathrm{f(G_t)}$
 
 $$\begin{align}
   \mathrm{\mathrm{d} f(G_t)=2f'(G_t)\mathrm{d}W_t+\bigg\{f'(G_t)\cdot \bigg\langle U(X_t)-U(Y_t), \frac{X_t-Y_t}{\|X_t-Y_t\|}\bigg\rangle +2f''(G_t)\bigg\} \mathrm{d}t}.\notag
@@ -62,8 +87,8 @@ $$\begin{align}
 
 In other words, it induces a supermartingale when we have
 
-$$\begin{align}
-\mathrm{-\frac{1}{2} G_t \cdot\kappa(G_t) f'(G_t)+2f''(G_t)+c \cdot f(G_t)\leq 0}.\notag
+$$\begin{align}\label{eq:supermartingale}
+\mathrm{-\frac{1}{2} G_t \cdot\kappa(G_t) f'(G_t)+2f''(G_t)+c \cdot f(G_t)\leq 0}.
 \end{align}$$
 
 
@@ -79,13 +104,13 @@ $$\begin{align}
 
 #### A simple case when $c = 0$
 
-We propose to find a $f$ that satisfies 
+We propose to find a $f$ that satisfies \eqref{eq:supermartingale} with $c=0$, i.e.,
 
 $$\begin{align}
 \mathrm{f''(G_t)\leq \frac{1}{4} G_t \cdot\kappa(G_t) f'(G_t)}.\notag
 \end{align}$$
 
-We also need $f$ to be a valid distance: $f(0)=0$, $f'>0$, and $f$ concave. Taking $\kappa$ itself would make $f'$ grow in the convex region ($\kappa>0$) and break concavity, so we only penalize the non-convex part $\kappa^-=\max(-\kappa, 0)$. Since $-\kappa^-\leq \kappa$, it suffices to solve the equality case $f''(r)=-\frac{1}{4} r\cdot\kappa^-(r) f'(r)$, which gives
+We also need $f$ to be a valid distance: $f(0)=0$, $f'>0$, and $f$ concave. Taking $\kappa$ itself would make $f'$ grow in the convex region ($\kappa>0$) and break concavity, so we only penalize the non-convex part $\kappa^-=\max(-\kappa, 0)$. Since $-\kappa^-\leq \kappa$, it suffices to solve the equality case $\mathrm{f\'\'(r)=-\frac{1}{4} r\cdot\kappa^-(r) f'(r)}$, which gives
 
 $$\begin{align}
 \mathrm{f'(R)}&\mathrm{=\exp\bigg\{-\int_0^R\frac{1}{4} s \cdot\kappa^-(s) \mathrm{d}s\bigg\}, \qquad f(R)=\int_0^{R} f'(s) \mathrm{d}s}.\notag
@@ -125,7 +150,7 @@ $$\begin{align}
 
 $\varphi$ is non-increasing and stays constant for $r\geq R$, so $\varphi(r)\geq \varphi(R)\geq \exp(-LR^2/4)$.
 
-**Correction.** The base $f'=\varphi$ only cancels the non-convexity and gives non-expansion. To get contraction, we bend $f$ slightly more by setting $f'=\varphi\cdot g$ with a decreasing factor $g$: the extra term $\varphi g'$ in $f''$ produces the $-c\cdot f$ term, while $g\geq\frac{1}{2}$ keeps $f$ comparable to the distance. 
+**Correction.** The base $f'=\varphi$ only cancels the non-convexity and gives non-expansion. To get contraction, we bend $f$ slightly more by setting $f'=\varphi\cdot g$ with a decreasing factor $g$: the extra term $\varphi g'$ in $f\'\'$ produces the $-c\cdot f$ term, while $g\geq\frac{1}{2}$ keeps $f$ comparable to the distance. 
 
 For some $R_1\geq R$, define the following, where $c$ is chosen so that $g\geq g(R_1)=\frac{1}{2}$:
 
