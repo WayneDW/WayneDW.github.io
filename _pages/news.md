@@ -7,7 +7,6 @@ author_profile: true
 
 Dec, 2026. 3 ICLRs on test-time sampling are accpeted!
 
-
 Dec, 2026. Invited Area Chair for [UAI 2027](https://www.auai.org/).
 
 Oct, 2026. Invited Area Chair for [ICML 2027](https://icml.cc/).

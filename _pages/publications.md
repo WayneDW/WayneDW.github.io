@@ -86,3 +86,8 @@ P. Theodoropoulos, N. Jiang, X. Duan, A. Hasan, Y. Nevmyvaka, E. A. Theodorou, *
 (*): equal contribution.
 (α): alphabetical order.
 (#): correspondence -->
+
+<div class="section footer">
+  <p class="quote">Wisdom acquisition is a moral duty. It's not something you do just to advance in life.</p>
+  <p class="quote-author">— Charlie Munger</p>
+</div>
