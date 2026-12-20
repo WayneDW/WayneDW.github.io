@@ -156,6 +156,7 @@ Nevertheless, the paper suggests a promising direction: instead of only asking h
   author  ={Wei Deng},
   journal ={A Sampler's Odyssey},
   year    ={2026},
+  howpublished = {\url{https://www.weideng.org/posts/sft-sampling/}}
 }
 ```
 {% endraw %}

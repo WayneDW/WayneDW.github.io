@@ -8,7 +8,7 @@ categories: [Sampling, Theory]
 
 ### Limitations of Synchronous Coupling
 
-Given a $\kappa$-strongly convex drift $U$, we can apply the synchronous coupling for the diffusion process
+Suppose we want to study the convergence rate of a diffusion process with a $\kappa$-strongly convex drift $U$. A natural tool is the [synchronous coupling](/posts/synchronous-coupling/), which drives two copies of the process with the same Brownian motion
 
 $$\begin{align}
   \mathrm{\mathrm{d}X_t = U(X_t)\mathrm{d}t+\mathrm{d}W_t}\notag\\
@@ -21,7 +21,8 @@ $$\begin{align}
   \mathrm{\|X_t-Y_t\|\leq \|X_0-Y_0\| \exp(-\kappa t)}.\notag
 \end{align}$$
 
-However, we cannot easily obtain the desired contraction when $U$ is not strongly convex. To address this issue, one should consider a more general coupling method based on a specific metric instead of the standard Euclidean metric. The diffusions may not contract almost surely, but rather in the average sense.
+However, we cannot easily obtain the desired contraction when $U$ is not strongly convex. To address this issue, one should consider a more general coupling method. 
+<!-- based on a specific metric instead of the standard Euclidean metric. The diffusions may not contract almost surely, but rather in the average sense. -->
 
 ### Reflection Coupling
 
@@ -161,7 +162,7 @@ where the second bound uses $\Phi(s)\leq s$ and $\varphi(s)\geq \varphi(R)$. Tak
   author  ={Wei Deng},
   journal ={A Sampler's Odyssey},
   year    ={2023},
-  howpublished = {\url{https://www.weideng.org/posts/coupling2/}}
+  howpublished = {\url{https://www.weideng.org/posts/reflection-coupling/}}
 }
 ```
 {% endraw %}
