@@ -81,6 +81,16 @@
   background: none;
   padding: 0;
 }
+.post-page .article div.highlight {
+  background: none;
+  border: none;
+}
+.post-page .article pre.highlight {
+  background: rgba(0, 0, 0, 0.035);
+  border-radius: 4px;
+  padding: 12px 16px;
+  overflow-x: auto;
+}
 .post-page .article table {
   margin: 0 auto;
 }

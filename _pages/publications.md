@@ -12,7 +12,7 @@ author_profile: true
 
 ### Diffusion (Language) Models
 
-* W. Wang, Y. Yang, **W. Deng**, Pan Xu. [Inference-Time Alignment of Diffusion Models via Trust-Region Iterative Twisted Sequential Monte Carlo](https://arxiv.org/pdf/2605.25123). 2026
+* W. Wang, Y. Yang, **W. Deng**, Pan Xu. [Inference-Time Alignment of Diffusion Models via Trust-Region Iterative Twisted Sequential Monte Carlo](https://arxiv.org/pdf/2605.25123). ICLR 2027.
 
 * L. Wang, Z. Wang, Y. Bai, **W. Deng**, G. Lin, Q. Song. [Generalized Discrete Diffusion with Self-Correction](https://arxiv.org/pdf/2603.02230). ICML'26 [\[Link\]](https://laaaarrywang.github.io/Self-Correcting-Discrete-Diffusion/) [\[Automodel\]](https://github.com/NVIDIA-NeMo/Automodel/blob/main/docs/guides/dllm/finetune.mdx)
 
@@ -45,9 +45,11 @@ author_profile: true
 
 ### Sampling
 
+P. Theodoropoulos, N. Jiang, X. Duan, A. Hasan, Y. Nevmyvaka, E. A. Theodorou, **W. Deng**. Explore Broadly, Reason Sharply: Push Small Models toward the Frontier via Sampling. ICLR 2027.
+
 <!-- * H. Zheng, H. Du, Q. Feng, **W. Deng**, G. Lin. [Constrained Exploration via Reflected Replica Exchange Stochastic Gradient Langevin Dynamics](https://arxiv.org/pdf/2405.07839). ICML 2024.  -->
 
-* J. Liang, Q. Zhang, **W. Deng**, Q. Song, G. Lin. [Bayesian Federated Learning with Hamiltonian Monte Carlo: Algorithm and Theory](https://arxiv.org/pdf/2407.06935). Journal of Computational and Graphical Statistics. 2024
+<!-- * J. Liang, Q. Zhang, **W. Deng**, Q. Song, G. Lin. [Bayesian Federated Learning with Hamiltonian Monte Carlo: Algorithm and Theory](https://arxiv.org/pdf/2407.06935). Journal of Computational and Graphical Statistics. 2024 -->
 
 * B. Hao, T. Lattimore, **W. Deng**. [Information Directed Sampling for Sparse Linear Bandits](https://arxiv.org/abs/2105.14267). NeurIPS 2021 **Spotlight** (3% acceptance rate)
 
