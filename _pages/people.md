@@ -2,7 +2,6 @@
 layout: page
 permalink: /people/
 title: "People"
-subtitle: "The best thing a human being can do is to help another human being know more. — Charlie Munger"
 author_profile: true
 ---
 
@@ -28,3 +27,8 @@ ul.people-list li {
 * [Yixin Tan](https://scholar.google.com/citations?user=3AGaybIAAAAJ&hl=en), Math PhD student at Duke University. MS intern, 2023. Now at Goldman Sachs Strats.
 * [Shikai Fang](https://xuangu-fang.github.io/), CS PhD from the University of Utah. MS intern, 2022. Former Senior Researcher at MSRA; now Assistant Prof. at Zhejiang University.
 {:.people-list}
+
+<div class="section footer">
+  <p class="quote">The best thing a human being can do is to help another human being know more.</p>
+  <p class="quote-author">— Charlie Munger</p>
+</div>
