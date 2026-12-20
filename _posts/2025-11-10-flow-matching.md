@@ -295,7 +295,7 @@ $$
 @misc{deng2025flowmatching,
   title   ={{Flow Matching: A Minimal Guide}},
   author  ={Wei Deng},
-  journal ={A Sampler's Blog},
+  journal ={A Sampler's Odyssey},
   year    ={2025},
   howpublished = {\url{https://www.weideng.org/posts/flow_matching/}}
 }

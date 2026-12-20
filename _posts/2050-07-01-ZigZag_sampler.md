@@ -3,7 +3,7 @@ title: 'ZigZag Sampler'
 subtitle: ZigZag Sampler
 date: 2050-07-01
 permalink: /posts/zigzag/
-category: Monte Carlo Methods
+category: Sampling
 ---
 
 

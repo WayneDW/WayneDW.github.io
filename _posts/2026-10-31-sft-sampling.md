@@ -154,7 +154,7 @@ Nevertheless, the paper suggests a promising direction: instead of only asking h
 @misc{deng2026_sft_sampling,
   title   ={{Finetuning with Sampling}},
   author  ={Wei Deng},
-  journal ={A Sampler's Blog},
+  journal ={A Sampler's Odyssey},
   year    ={2026},
 }
 ```

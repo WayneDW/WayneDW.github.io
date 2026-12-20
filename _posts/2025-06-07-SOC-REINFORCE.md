@@ -173,7 +173,7 @@ This procedure closely resembles the Proximal Policy Optimization (PPO) algorith
 @misc{deng2025_soc_reinforce,
   title   ={{Policy Gradients and Stochastic Control}},
   author  ={Wei Deng},
-  journal ={A Sampler's Blog},
+  journal ={A Sampler's Odyssey},
   year    ={2025},
   howpublished = {\url{https://www.weideng.org/posts/soc_and_reinforce/}}
 }

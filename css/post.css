@@ -92,7 +92,23 @@
   overflow-x: auto;
 }
 .post-page .article table {
-  margin: 0 auto;
+  margin: 24px auto;
+  border-collapse: collapse;
+  border-top: 2px solid #2c3e50;
+  border-bottom: 2px solid #2c3e50;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.post-page .article th,
+.post-page .article td {
+  padding: 8px 16px;
+}
+.post-page .article thead th {
+  font-weight: 600;
+  border-bottom: 1px solid #2c3e50;
+}
+.post-page .article tbody tr:nth-child(2n) {
+  background: rgba(0, 0, 0, 0.025);
 }
 
 .post-page #bibliography {

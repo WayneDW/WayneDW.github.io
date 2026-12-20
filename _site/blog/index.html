@@ -46,18 +46,6 @@
         <button id="Diffusion" onclick="filterUsingCategory(this.id)">Diffusion</button>
         
         
-        <button id="Empirics" onclick="filterUsingCategory(this.id)">Empirics</button>
-        
-        
-        <button id="Filter" onclick="filterUsingCategory(this.id)">Filter</button>
-        
-        
-        <button id="Learning" onclick="filterUsingCategory(this.id)">Learning</button>
-        
-        
-        <button id="Monte Carlo Methods" onclick="filterUsingCategory(this.id)">Monte Carlo Methods</button>
-        
-        
         <button id="RL" onclick="filterUsingCategory(this.id)">RL</button>
         
         
@@ -65,9 +53,6 @@
         
         
         <button id="Search" onclick="filterUsingCategory(this.id)">Search</button>
-        
-        
-        <button id="State Space Model" onclick="filterUsingCategory(this.id)">State Space Model</button>
         
         
         <button id="Theory" onclick="filterUsingCategory(this.id)">Theory</button>
@@ -102,14 +87,14 @@
                     ? ''
                     : 'none';
             
-            var cats = []
+            var cats = ["Theory"]
             var postDiv = document.getElementById(++id);
             postDiv.style.display =
                 (selectedCategory == 'All' || cats.includes(selectedCategory))
                     ? ''
                     : 'none';
             
-            var cats = []
+            var cats = ["Sampling","Theory"]
             var postDiv = document.getElementById(++id);
             postDiv.style.display =
                 (selectedCategory == 'All' || cats.includes(selectedCategory))
@@ -123,42 +108,42 @@
                     ? ''
                     : 'none';
             
-            var cats = ["Filter"]
+            var cats = ["Sampling"]
             var postDiv = document.getElementById(++id);
             postDiv.style.display =
                 (selectedCategory == 'All' || cats.includes(selectedCategory))
                     ? ''
                     : 'none';
             
-            var cats = ["Empirics"]
+            var cats = ["Transformer"]
             var postDiv = document.getElementById(++id);
             postDiv.style.display =
                 (selectedCategory == 'All' || cats.includes(selectedCategory))
                     ? ''
                     : 'none';
             
-            var cats = []
+            var cats = ["Sampling","Theory"]
             var postDiv = document.getElementById(++id);
             postDiv.style.display =
                 (selectedCategory == 'All' || cats.includes(selectedCategory))
                     ? ''
                     : 'none';
             
-            var cats = ["Monte Carlo Methods"]
+            var cats = ["Sampling"]
             var postDiv = document.getElementById(++id);
             postDiv.style.display =
                 (selectedCategory == 'All' || cats.includes(selectedCategory))
                     ? ''
                     : 'none';
             
-            var cats = ["State Space Model"]
+            var cats = ["Sampling"]
             var postDiv = document.getElementById(++id);
             postDiv.style.display =
                 (selectedCategory == 'All' || cats.includes(selectedCategory))
                     ? ''
                     : 'none';
             
-            var cats = ["State Space Model"]
+            var cats = ["Sampling"]
             var postDiv = document.getElementById(++id);
             postDiv.style.display =
                 (selectedCategory == 'All' || cats.includes(selectedCategory))
@@ -179,14 +164,14 @@
                     ? ''
                     : 'none';
             
-            var cats = ["Empirics"]
+            var cats = ["Transformer"]
             var postDiv = document.getElementById(++id);
             postDiv.style.display =
                 (selectedCategory == 'All' || cats.includes(selectedCategory))
                     ? ''
                     : 'none';
             
-            var cats = ["Learning","Transformer"]
+            var cats = ["Transformer"]
             var postDiv = document.getElementById(++id);
             postDiv.style.display =
                 (selectedCategory == 'All' || cats.includes(selectedCategory))
@@ -874,7 +859,7 @@
         
         <div class="post" id="46">
             <div class='post-row'>
-                <p class='post-title'><a href="/posts/coupling2/">Coupling by Reflection (II)</a></p>
+                <p class='post-title'><a href="/posts/reflection-coupling/">Reflection Coupling</a></p>
                 <p class='post-date'>May 2023</p>
             </div>
             <p class='post-subtitle'>A general coupling technique for characterizing a broad range of diffusions.</p>
@@ -910,7 +895,7 @@
         
         <div class="post" id="50">
             <div class='post-row'>
-                <p class='post-title'><a href="/posts/coupling1/">Couplings and Monte Carlo Methods (I)</a></p>
+                <p class='post-title'><a href="/posts/synchronous-coupling/">Synchronous Coupling</a></p>
                 <p class='post-date'>Aug 2021</p>
             </div>
             <p class='post-subtitle'>A family of techniques to understand the convergence of random variables.</p>

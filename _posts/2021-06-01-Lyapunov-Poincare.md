@@ -4,7 +4,7 @@ subtitle: An inequality that unifies ODE, PDE, SDE, functional analysis, and Rie
 date: 2021-06-01
 permalink: /posts/Lyapunov_Poincare/
 categories: [Sampling, Theory]
-keywords: Langevin diffusion, Lyapunov function, Drift condition, Poincaré Inequality, Carré du Champ operator, Dirichlet form
+keywords: Langevin diffusion, Lyapunov function, Drift condition, Poincaré Inequality, Carré du Champ operator, Dirichlet form, Riemannian geometry, Bakry-Émery curvature
 ---
 
 
@@ -175,7 +175,27 @@ Hence $\mathrm{V(x)}$ is a Lyapunov function provided
 \end{equation}
 
 which suffices to choose $\mathrm{\gamma<\alpha}$, a large $\mathrm{R}$ and assume the (C1) condition.
- 
+
+## Connection with Riemannian geometry
+
+The same inequality is the basic spectral-gap statement of Riemannian geometry. On a weighted Riemannian manifold $\mathrm{(M, g, \mu)}$ with $\mathrm{\mu(dx)\propto e^{-U(x)} vol_g(dx)}$, the Poincaré inequality still reads
+
+\begin{equation}\notag
+\mathrm{Var_{\mu}(f)\leq C \int \|\nabla_g f\|_g^2 d\mu,}
+\end{equation}
+
+where $\mathrm{\nabla_g}$ is the Riemannian gradient. The associated Langevin generator becomes the weighted Laplace--Beltrami operator $\mathrm{L=\Delta_g-\langle\nabla_g U, \nabla_g\cdot\rangle_g}$, so the Dirichlet form is again the squared length of the gradient, now measured by the metric $\mathrm{g}$.
+
+A curvature lower bound then produces an explicit constant. The Bochner formula identifies the iterated carré du champ as
+
+\begin{equation}\notag
+\mathrm{\Gamma_2(f)=\|Hess f\|_{HS}^2+(Ric+Hess U)(\nabla_g f, \nabla_g f).}
+\end{equation}
+
+If the Bakry--Émery curvature satisfies $\mathrm{Ric+Hess U\geq \rho g}$ with $\mathrm{\rho>0}$, then $\mathrm{\mu}$ satisfies a Poincaré inequality with $\mathrm{C=1/\rho}$. In Euclidean space $\mathrm{Ric=0}$, so this reduces to the familiar strong convexity condition $\mathrm{Hess U\geq \rho I}$. On the unit sphere, $\mathrm{Ric=(n-1)g}$, which recovers the Lichnerowicz spectral-gap bound.
+
+The Lyapunov argument above covers the case where curvature may change sign. The inward drift (C1) then acts as a radial convexity condition at infinity, and geometry still enters through the local Poincaré constant $\mathrm{\kappa_R}$ on the ball $\mathrm{B(0, R)}$.
+
 ## Discussions
 
 [1] The construction of Lyapunov function implies a tail decay for the distribution $\mathrm{\mu\propto e^{-U(x)}}$ outside the ball $\mathrm{B(0, R)}$.

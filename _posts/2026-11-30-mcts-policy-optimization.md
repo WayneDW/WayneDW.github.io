@@ -165,7 +165,7 @@ For large action spaces, Sampled MuZero {% cite hubert2021learning %} searches o
 @misc{deng2026_mcts_policy_opt,
   title   ={{How to Understand Monte Carlo Tree Search}},
   author  ={Wei Deng, Claude},
-  journal ={A Sampler's Blog},
+  journal ={A Sampler's Odyssey},
   year    ={2026},
   howpublished = {\url{https://www.weideng.org/posts/mcts_policy_opt/}}
 }

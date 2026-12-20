@@ -1,8 +1,8 @@
 ---
-title: 'Coupling by Reflection (II)'
+title: 'Reflection Coupling'
 subtitle: A general coupling technique for characterizing a broad range of diffusions.
 date: 2023-05-20 
-permalink: /posts/coupling2/
+permalink: /posts/reflection-coupling/
 categories: [Sampling, Theory]
 ---
 
@@ -157,9 +157,9 @@ where the second bound uses $\Phi(s)\leq s$ and $\varphi(s)\geq \varphi(R)$. Tak
 {% raw %}
 ```bibtex
 @misc{deng2023_coupling_reflection,
-  title   ={{Coupling by Reflection (II)}},
+  title   ={{Reflection Coupling}},
   author  ={Wei Deng},
-  journal ={A Sampler's Blog},
+  journal ={A Sampler's Odyssey},
   year    ={2023},
   howpublished = {\url{https://www.weideng.org/posts/coupling2/}}
 }

@@ -133,7 +133,7 @@ The Feynman-Kac representation involves a forward simulation followed by a backw
 @misc{deng2025_feyman_kac,
   title   ={{Feynman–Kac Formula Without the Mystery}},
   author  ={Wei Deng},
-  journal ={A Sampler's Blog},
+  journal ={A Sampler's Odyssey},
   year    ={2025},
   howpublished = {\url{https://www.weideng.org/posts/feynman_kac/}}
 }
