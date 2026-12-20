@@ -3,7 +3,7 @@ title: 'Random Fourier Features'
 subtitle: A Monte Carlo sampler for radial basis function kernels and positional embedding
 date: 2024-04-10
 permalink: /posts/rff/
-category: Sampling
+categories: [Sampling, Theory]
 ---
 
 ### A Weight-space View of Linear Regression 

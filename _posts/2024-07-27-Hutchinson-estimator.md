@@ -3,7 +3,7 @@ title: 'Hutchinson Estimator, Explained'
 subtitle: An unbiased Monte Carlo sampler for implicit trace estimation
 date: 2024-07-27
 permalink: /posts/hutchinson_est/
-category: Sampling
+categories: [Sampling, Theory]
 ---
 
 

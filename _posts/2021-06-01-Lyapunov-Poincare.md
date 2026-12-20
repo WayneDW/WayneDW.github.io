@@ -3,7 +3,7 @@ title: 'Lyapunov Function for Poincaré Inequality'
 subtitle: An inequality that unifies ODE, PDE, SDE, functional analysis, and Riemannian geometry.
 date: 2021-06-01
 permalink: /posts/Lyapunov_Poincare/
-category: Sampling
+categories: [Sampling, Theory]
 keywords: Langevin diffusion, Lyapunov function, Drift condition, Poincaré Inequality, Carré du Champ operator, Dirichlet form
 ---
 
