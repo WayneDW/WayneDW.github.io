@@ -88,6 +88,6 @@ P. Theodoropoulos, N. Jiang, X. Duan, A. Hasan, Y. Nevmyvaka, E. A. Theodorou, *
 (#): correspondence -->
 
 <div class="section footer">
-  <p class="quote">Wisdom acquisition is a moral duty. It's not something you do just to advance in life.</p>
-  <p class="quote-author">— Charlie Munger</p>
+  <p class="quote">Pauca sed matura.</p>
+  <p class="quote-author">— Carl Friedrich Gauss</p>
 </div>
