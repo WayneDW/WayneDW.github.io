@@ -12,7 +12,7 @@ Dec, 2026. Invited Area Chair for [UAI 2027](https://www.auai.org/).
 Oct, 2026. Invited Area Chair for [ICML 2027](https://icml.cc/).
 
 
-Sep, 2026. 🔥 [PPT](https://arxiv.org/pdf/2609.38104) — 9B model ≈ GPT5/ Opus 4.5, no post-train, free on local desktop
+Sep, 2026. 🔥 [PPT](https://arxiv.org/pdf/2609.38104) — 9B model ≈ GPT5/ Opus 4.5, no jagged intelligence, runs locally. <a href="https://x.com/dwgreyman/status/2105678892010725770">[X]</a>
 
 
 Aug, 2026. [SCDD](https://arxiv.org/pdf/2603.02230) was merged into NVIDIA's [Automodel](https://github.com/NVIDIA-NeMo/Automodel/blob/main/docs/guides/dllm/finetune.mdx)'s model classes.
