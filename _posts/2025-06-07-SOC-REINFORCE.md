@@ -1,6 +1,6 @@
 ---
 title: 'Policy Gradients and Stochastic Control'
-subtitle: Thoughts on diffusion model alignment
+subtitle: Stochastic control as policy gradient, with a view toward diffusion alignment
 date: 2025-06-07
 permalink: /posts/soc_and_reinforce/
 categories: [RL, Diffusion]

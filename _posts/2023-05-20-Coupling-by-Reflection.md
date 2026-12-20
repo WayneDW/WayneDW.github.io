@@ -1,6 +1,6 @@
 ---
 title: 'Reflection Coupling'
-subtitle: A general coupling technique for characterizing a broad range of diffusions.
+subtitle: Reflecting the noise yields dimension-free contraction beyond convexity.
 date: 2023-05-20 
 permalink: /posts/reflection-coupling/
 categories: [Sampling, Theory]

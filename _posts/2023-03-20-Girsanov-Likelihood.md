@@ -1,6 +1,6 @@
 ---
 title: 'Girsanov and MLE'
-subtitle: An application of Girsanov theorem in parameter estimation.
+subtitle: A change of measure turns a continuous path into a likelihood.
 date: 2023-03-20
 permalink: /posts/Girsanov_MLE/
 category: Diffusion

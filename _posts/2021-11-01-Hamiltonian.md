@@ -1,6 +1,6 @@
 ---
 title: 'Understanding Hamiltonian Monte Caro'
-subtitle: An elegant sampler that utilizes Hamiltonian dynamics to propose new states in simulations.
+subtitle: Momentum and energy conservation give distant proposals with high acceptance.
 date: 2021-11-01
 layout: default
 permalink: /posts/hmc/

@@ -1,6 +1,6 @@
 ---
 title: 'Discrete Diffusion Models: The Modern BERT'
-subtitle: Diffusion language models for images, languages, and general state spaces
+subtitle: Masking as discrete diffusion - BERT, generalized into a generative model
 date: 2025-07-18
 permalink: /posts/dLLM/
 category: Diffusion

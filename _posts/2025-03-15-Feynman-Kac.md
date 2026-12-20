@@ -1,6 +1,6 @@
 ---
 title: 'Feynman–Kac Formula Without the Mystery'
-subtitle: A popular tool in finance and stochastic optimal control
+subtitle: Solving PDEs by averaging over diffusion paths
 date: 2025-03-15
 permalink: /posts/feynman_kac/
 category: [Sampling, Diffusion]
