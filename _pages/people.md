@@ -2,6 +2,7 @@
 layout: page
 permalink: /people/
 title: "People"
+subtitle: "The safest way to try to get what you want is to try to deserve what you want. — Charlie Munger"
 author_profile: true
 ---
 
