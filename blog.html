@@ -27,7 +27,7 @@ permalink: /blog/
             var postDiv = document.getElementById(++id);
             postDiv.style.display =
                 (selectedCategory == 'All' || cats.includes(selectedCategory))
-                    ? 'unset'
+                    ? ''
                     : 'none';
             {% endfor %}
             document.querySelectorAll('.filters button').forEach(function (b) {
