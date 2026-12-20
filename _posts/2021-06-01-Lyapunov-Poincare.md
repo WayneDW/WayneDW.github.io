@@ -178,23 +178,23 @@ which suffices to choose $\mathrm{\gamma<\alpha}$, a large $\mathrm{R}$ and assu
 
 ## Connection with Riemannian geometry
 
-The same inequality is the basic spectral-gap statement of Riemannian geometry. On a weighted Riemannian manifold $\mathrm{(M, g, \mu)}$ with $\mathrm{\mu(dx)\propto e^{-U(x)} vol_g(dx)}$, the Poincaré inequality still reads
+The Poincaré inequality is also the basic spectral-gap statement in Riemannian geometry. On a weighted Riemannian manifold $\mathrm{(M, g, \mu)}$ with $\mathrm{\mu(dx)\propto e^{-U(x)} vol_g(dx)}$, it reads
 
 \begin{equation}\notag
 \mathrm{Var_{\mu}(f)\leq C \int \|\nabla_g f\|_g^2 d\mu,}
 \end{equation}
 
-where $\mathrm{\nabla_g}$ is the Riemannian gradient. The associated Langevin generator becomes the weighted Laplace--Beltrami operator $\mathrm{L=\Delta_g-\langle\nabla_g U, \nabla_g\cdot\rangle_g}$, so the Dirichlet form is again the squared length of the gradient, now measured by the metric $\mathrm{g}$.
+where $\mathrm{\nabla_g}$ is the Riemannian gradient. The Langevin generator becomes the weighted Laplace--Beltrami operator $\mathrm{L=\Delta_g-\langle\nabla_g U, \nabla_g\cdot\rangle_g}$, so $\mathrm{\Gamma(f)=\|\nabla_g f\|_g^2}$ and the Dirichlet form is again the squared length of the gradient, now measured in the metric $\mathrm{g}$.
 
-A curvature lower bound then produces an explicit constant. The Bochner formula identifies the iterated carré du champ as
+A lower bound on curvature yields an explicit constant. By the Bochner formula, the iterated carré du champ $\mathrm{\Gamma_2(f)=\frac{1}{2}(L\Gamma(f)-2\Gamma(f, Lf))}$ equals
 
 \begin{equation}\notag
-\mathrm{\Gamma_2(f)=\|Hess f\|_{HS}^2+(Ric+Hess U)(\nabla_g f, \nabla_g f).}
+\mathrm{\Gamma_2(f)=\|Hess_g f\|_{HS}^2+(Ric+Hess_g U)(\nabla_g f, \nabla_g f).}
 \end{equation}
 
-If the Bakry--Émery curvature satisfies $\mathrm{Ric+Hess U\geq \rho g}$ with $\mathrm{\rho>0}$, then $\mathrm{\mu}$ satisfies a Poincaré inequality with $\mathrm{C=1/\rho}$. In Euclidean space $\mathrm{Ric=0}$, so this reduces to the familiar strong convexity condition $\mathrm{Hess U\geq \rho I}$. On the unit sphere, $\mathrm{Ric=(n-1)g}$, which recovers the Lichnerowicz spectral-gap bound.
+If the Bakry--Émery curvature satisfies $\mathrm{Ric+Hess_g U\geq \rho g}$ for some $\mathrm{\rho>0}$, then $\mathrm{\Gamma_2(f)\geq \rho\Gamma(f)}$, and $\mathrm{\mu}$ satisfies a Poincaré inequality with $\mathrm{C=1/\rho}$. In Euclidean space $\mathrm{Ric=0}$, and this is the familiar strong convexity condition $\mathrm{\nabla^2 U\geq \rho I}$. On the unit sphere $\mathrm{S^n}$ with $\mathrm{U=0}$, we have $\mathrm{Ric=(n-1)g}$, so the bound gives $\mathrm{C=1/(n-1)}$; the sharp Lichnerowicz estimate, which also exploits the dimension through $\mathrm{\|Hess_g f\|_{HS}^2\geq (\Delta_g f)^2/n}$, improves this to the exact spectral gap $\mathrm{n}$, i.e. $\mathrm{C=1/n}$.
 
-The Lyapunov argument above covers the case where curvature may change sign. The inward drift (C1) then acts as a radial convexity condition at infinity, and geometry still enters through the local Poincaré constant $\mathrm{\kappa_R}$ on the ball $\mathrm{B(0, R)}$.
+The Lyapunov argument above complements this approach: it requires no global curvature bound, so $\mathrm{\nabla^2 U}$ (the Euclidean Bakry--Émery curvature) may change sign. The tail condition (C1) plays the role of a radial convexity condition at infinity, while the local geometry enters only through the Poincaré constant $\mathrm{\kappa_R}$ on the ball $\mathrm{B(0, R)}$.
 
 ## Discussions
 

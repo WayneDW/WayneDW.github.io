@@ -3,7 +3,7 @@ title: 'Girsanov and MLE'
 subtitle: A change of measure turns a continuous path into a likelihood.
 date: 2023-03-20
 permalink: /posts/Girsanov_MLE/
-category: Diffusion
+category: [Diffusion, Theory]
 ---
 
 ### Maximum likelihood estimation
