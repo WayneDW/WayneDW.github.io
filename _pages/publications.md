@@ -45,7 +45,7 @@ author_profile: true
 
 ### Sampling
 
-P. Theodoropoulos, N. Jiang, X. Duan, A. Hasan, Y. Nevmyvaka, E. A. Theodorou, **W. Deng**. Explore Broadly, Reason Sharply: Push Small Models toward the Frontier via Sampling. ICLR 2027.
+P. Theodoropoulos, N. Jiang, X. Duan, A. Hasan, Y. Nevmyvaka, E. A. Theodorou, **W. Deng**. [Explore Broadly, Reason Sharply: Push Small Models toward the Frontier via Sampling](https://arxiv.org/pdf/2609.38104). ICLR 2027.
 
 <!-- * H. Zheng, H. Du, Q. Feng, **W. Deng**, G. Lin. [Constrained Exploration via Reflected Replica Exchange Stochastic Gradient Langevin Dynamics](https://arxiv.org/pdf/2405.07839). ICML 2024.  -->
 
