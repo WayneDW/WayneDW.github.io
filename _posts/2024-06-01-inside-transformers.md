@@ -138,7 +138,9 @@ To lower KV cost with minimal quality loss, grouped query attention (GQA) shares
 
 ### Efficient Attentions
 
-Self-attention requires $\mathrm{O(L^2)}$ time and memory complexity for the length-$\mathrm{L}$ sequence generation. To mitigate the cost, one can exploit structural properties of the attention weight $\mathrm{P}$, such as linear attention {% cite katharopoulos2020transformers %}, sliding window attention (SWA) {% cite jiang2023mistral %}, sparsity {% cite child2019generating %} {% cite beltagy2020longformer %}, low-rankness {% cite wang2020linformer %}, and Kernelization {% cite choromanski2021rethinking %}, among others {% cite tay2022efficient %}:
+Self-attention requires $\mathrm{O(L^2)}$ time and memory complexity for the length-$\mathrm{L}$ sequence generation. To mitigate the cost, one can exploit structural properties of the attention weight $\mathrm{P}$, such as linear attention {% cite katharopoulos2020transformers %}, sliding window attention (SWA) {% cite jiang2023mistral %}, sparsity {% cite child2019generating %} {% cite beltagy2020longformer %}, low-rankness {% cite wang2020linformer %}, and Kernelization {% cite choromanski2021rethinking %}, among others {% cite tay2022efficient %}.
+
+**FlashAttention** {% cite dao2022flashattention %} computes *exact* attention with the same $\mathrm{O(L^2)}$ compute but only $\mathrm{O(L)}$ extra memory. Rather than storing $\mathrm{P}$, it processes $\mathrm{Q, K, V}$ in small blocks that fit in fast on-chip memory, keeping only a running max and sum per row for the softmax. The methods below instead approximate or modify attention:
 
 
 * **1. Linear Attention (Autoregressive Transformers v.s. RNNs)**: Consider a linear relaxation of the exponential linear product {% cite katharopoulos2020transformers %}:
