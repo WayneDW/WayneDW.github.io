@@ -40,11 +40,11 @@ layout: home
     </div>
     <div>
       <h3>Monte Carlo Methods</h3>
-      <p><span class="item">DeepPT <a href="https://arxiv.org/pdf/2008.05367">I</a>/<a href="https://arxiv.org/pdf/2010.01084">II</a>/<a href="https://arxiv.org/pdf/2211.10837">III</a></span> · <span class="item"><a href="https://link.springer.com/article/10.1007/s11222-022-10120-3">AW</a> <a href="https://arxiv.org/pdf/2202.09867">i</a> <a href="https://arxiv.org/pdf/2010.09800">Contour</a></span> · <span class="item"><a href="https://openreview.net/pdf?id=EmQGdBsOPx">FA-LD</a>/<a href="https://www.tandfonline.com/doi/full/10.1080/10618600.2024.2380051">HMC</a></span> · <span class="item"><a href="https://proceedings.neurips.cc/paper_files/paper/2021/file/8ba6c657b03fc7c8dd4dff8e45defcd2-Paper.pdf">Sparse IDS</a></span></p>
+      <p><span class="item">DeepPT <a href="https://arxiv.org/pdf/2008.05367">I</a>/<a href="https://arxiv.org/pdf/2010.01084">II</a>/<a href="https://arxiv.org/pdf/2211.10837">III</a></span> · <span class="item"><a href="https://link.springer.com/article/10.1007/s11222-022-10120-3">AW</a> <a href="https://arxiv.org/pdf/2202.09867">i</a> <a href="https://arxiv.org/pdf/2010.09800">Contour</a></span></p>
     </div>
     <div>
       <h3>Diffusion Models</h3>
-      <p><a href="https://gdpo.github.io/">GDPO</a> · <a href="https://laaaarrywang.github.io/Self-Correcting-Discrete-Diffusion/">SCDD</a> · <span class="item"><a href="https://haoyangzheng.github.io/research/didi-instruct/">DiDi Instruct</a></span> · <a href="https://arxiv.org/pdf/2405.04795">VSDM</a> · <span class="item"><a href="https://arxiv.org/pdf/2305.07247">SB-TS</a></span></p>
+      <p><a href="https://gdpo.github.io/">GDPO</a> · <a href="https://laaaarrywang.github.io/Self-Correcting-Discrete-Diffusion/">SCDD</a> · <a href="https://arxiv.org/pdf/2405.04795">VSDM</a></p>
     </div>
   </div>
 </div>
