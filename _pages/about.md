@@ -36,7 +36,7 @@ layout: home
   <div class="interests">
     <div>
       <h3>Test-Time Sampling</h3>
-      <p><a href="https://arxiv.org/pdf/2609.38104">PPT</a> · <a href="https://arxiv.org/pdf/2610.20483">DMS</a> · <a href="https://arxiv.org/pdf/2605.25123">TRI-TSMC</a> · <a href="https://arxiv.org/pdf/2610.13171">PreSTO</a></p>
+      <p><a href="https://arxiv.org/pdf/2609.38104">PPT</a> · <a href="https://arxiv.org/pdf/2610.13171">PreSTO</a> · <a href="https://arxiv.org/pdf/2605.25123">TRI-TSMC</a></p>
     </div>
     <div>
       <h3>Monte Carlo Methods</h3>
