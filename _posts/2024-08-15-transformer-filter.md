@@ -1,7 +1,7 @@
 ---
 title: 'Transformer Filter'
 subtitle: Can a Transformer represent a Kalman filter?
-date: 2024-04-15
+date: 2024-08-15
 permalink: /posts/trans_filter/
 category: Transformer
 ---
