@@ -1,6 +1,6 @@
 ---
 title: 'Inside the Agent Harness'
-subtitle: Building a Mini Codex from Scratch.
+subtitle: A practical walkthrough for building a mini Codex from scratch.
 date: 2026-12-22
 permalink: /posts/agent-harness/
 categories: [Agent]
@@ -12,7 +12,7 @@ $$\begin{align}
 \mathrm{Agent \approx LLM + Harness + Tools}.\notag
 \end{align}$$
 
-After studying [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) and [OpenAI Codex](https://github.com/openai/codex), I gathered the five components that helped me most and rebuilt them as a mini Codex in Python:
+After studying [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) {% cite deepseek_harness_github %} and [OpenAI Codex](https://github.com/openai/codex) {% cite openai_codex_github %}, I gathered the five components that helped me most and rebuilt them as a mini Codex in Python:
 
 | Module | DeepSeek Harness | Codex |
 |---|---|---|
@@ -117,15 +117,26 @@ A tool is a **schema**, which tells the LLM how to call it, plus a **handler**, 
 
 #### Tool Selection
 
-The LLM decides whether to call a tool, which one, and with what arguments. It relies on the description to know when a tool is useful and on the schema to know what it expects.
+The LLM decides whether to call a tool, which one to use, and what arguments to pass. The description tells it when a tool is useful; the schema tells it what arguments the tool expects.
 
-| Tool | Typical use |
-|---|---|
-| `read_file` | Inspect the implementation or a failing test. |
-| `edit_file` | Apply a targeted change to a known file revision. |
-| `run_tests` | Verify the current implementation. |
-| `read_log` | Retrieve details omitted from a long tool output. |
-| `load_skill` | Load instructions for a particular task. |
+Our mini Codex has five tools, each implemented in a later section. The table below lists their closest counterparts in Codex and DeepSeek Harness, which also offer many others, such as web search and subagents.
+
+| Mini Codex | Codex | DeepSeek Harness | Typical use |
+|---|---|---|---|
+| `read_file` | `exec_command` | `read` | Inspect the implementation or a failing test. |
+| `edit_file` | `apply_patch` | `edit` | Apply a targeted change to a known file revision. |
+| `run_tests` | `exec_command` | `bash` | Verify the current implementation. |
+| `read_log` | – | – | Retrieve details omitted from a long tool output. |
+| `load_skill` | `skills.read` | `skill` | Load instructions for a particular task. |
+
+The choice appears in the reply as a tool name and its arguments. For example, to inspect `calc.py`, the model returns
+
+```python
+{"id": "call_1", "type": "function",
+ "function": {"name": "read_file", "arguments": '{"path": "calc.py"}'}}
+```
+
+and the harness looks up `read_file` and runs `read_file(path="calc.py")`.
 
 The harness controls the rest: which tools are available, whether a call is allowed, and which handler runs.
 
@@ -163,6 +174,7 @@ class Registry:
         self.tools = {}         # name -> (schema, handler)
         self.parallel = set()   # names of tools that may overlap
 
+    # Register a tool: the schema is for the model, the function is for us.
     def add(self, fn, schema=None, parallel=False):
         schema = schema or describe(fn)
         self.tools[schema["name"]] = schema, fn
@@ -175,6 +187,7 @@ class Registry:
 
     def invoke(self, call):
         try:
+            # ★★★ Look up the tool chosen by the model, then run it.
             _, fn = self.tools[call["function"]["name"]]
             result = fn(**json.loads(call["function"]["arguments"]))
         except Exception as error:   # let the model see it and retry
@@ -185,24 +198,44 @@ class Registry:
 
 #### Parallel Tool Calls
 
-Reads can overlap, but operations with side effects cannot. For `read(A), read(B), edit(A), run_tests()`, the two reads run concurrently, then the edit and the test run one after the other. The results stay in request order.
+Reads change nothing, so they can run in parallel; edits and tests must run one by one. In our mini Codex, `read_file` and `read_log` are parallel, while `edit_file`, `run_tests` and `load_skill` are serial. For example, given `read(A), read(B), edit(A), run_tests()`, the harness runs the two reads together, then the edit, then the tests. The results are returned in the order of the calls.
 
 ```python
     # class Registry (continued)
     def batch(self, calls):
+        is_parallel = lambda call: call["function"]["name"] in self.parallel
         results = []
-        can_overlap = lambda call: call["function"]["name"] in self.parallel
-        # Split the calls into consecutive runs of parallel and serial tools.
-        for overlap, group in groupby(calls, key=can_overlap):
-            if overlap:   # read-only: run together
+        # Group consecutive calls of the same kind: [read, read], [edit, test].
+        for parallel, group in groupby(calls, key=is_parallel):
+            if parallel:   # run together
                 with ThreadPoolExecutor() as pool:
                     results += pool.map(self.invoke, group)
-            else:         # side effects: run one by one
+            else:          # run one by one
                 results += map(self.invoke, group)
         return results
 ```
 
-In DeepSeek, `defineTool` declares both the interface and whether a tool may run in parallel. Codex splits the work into parsing ([router.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/router.rs)), scheduling ([parallel.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/parallel.rs)) and dispatch ([registry.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/registry.rs)).
+The model never sees the parallel flag. It lists several calls in one reply when none of them needs the result of another, and the harness decides how to run them by looking up each name:
+
+```python
+# From the harness: the names registered with parallel=True.
+parallel = {"read_file", "read_log"}
+
+# From the model: four calls in one reply ("type" is omitted).
+calls = [
+    {"id": "1", "function": {"name": "read_file", "arguments": '{"path": "A.py"}'}},
+    {"id": "2", "function": {"name": "read_file", "arguments": '{"path": "B.py"}'}},
+    {"id": "3", "function": {"name": "edit_file", "arguments": '{"path": "A.py", ...}'}},
+    {"id": "4", "function": {"name": "run_tests", "arguments": '{}'}},
+]
+
+# Is the name in the parallel set?
+[call["function"]["name"] in parallel for call in calls]
+# → [True, True, False, False]
+#    1 and 2 run together, then 3, then 4
+```
+
+Both harnesses default to serial execution. DeepSeek Harness ([batch.ts](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tools/src/batch.ts)) batches up to 10 parallel calls, while Codex ([parallel.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/parallel.rs)) uses a read-write lock and also allows concurrent shell commands.
 
 #### Model Context Protocol (MCP)
 
@@ -238,11 +271,17 @@ class Context:
 
     def shorten(self, message):
         text = message.get("content", "")
+        # Only truncate tool messages if the context is too long
         if message["role"] != "tool" or len(text) <= self.limit:
             return message
         log_id, half = message["tool_call_id"], self.limit // 2
+        # Save the full log.
         self.logs[log_id] = text
         note = f"\n... shortened, see read_log({log_id!r}, start) ...\n"
+        # Example: 10,000 characters, limit = 2,000
+        # Original: [Head 1,000 | Middle 8,000 | Tail 1,000]
+        # Context:  [Head 1,000 | read_log hint | Tail 1,000]
+        # The full output remains accessible via read_log.
         return {**message, "content": text[:half] + note + text[-half:]}
 
     def read_log(self, log_id: str, start: int):
@@ -259,16 +298,17 @@ class Context:
         for message, *results in steps:
             for call, result in zip(message["tool_calls"], results):
                 name = call["function"]["name"]
-                lines.append(f"{name}: {result['content'][:100]}")
+                # Record a compact tool execution log.
+                lines.append(f"{name}: {result['content'][:100]}") 
         return "\n".join(lines)
 ```
 
 To build the context, we keep the most recent steps in full, as many as the budget allows, and summarize the rest. The rules, task and loaded skills are always kept.
 
-For simplicity, the size is measured in characters and ignores the tool schemas. A real budget counts tokens and reserves space for the reply.
-
 ```python
     # class Context (continued)
+    # Context = System Prompt + User Task + Loaded Skills
+    #         + Summary of Older Steps + Recent Steps
     def build(self, task, steps):
         # 1. Always keep the rules, task and loaded skills.
         head = [{"role": "system", "content": self.rules + self.skills.index()},
@@ -277,6 +317,7 @@ For simplicity, the size is measured in characters and ignores the tool schemas.
             head.append({"role": "user", "content": text})
 
         # 2. Add steps from the newest backwards until the budget is full.
+        # Use character counts instead of token for simplicity, ignoring tool schemas.
         recent, used = [], len(json.dumps(head))
         for step in reversed(steps):
             step = [self.shorten(message) for message in step]
@@ -296,16 +337,17 @@ DeepSeek separates the compaction trigger from the summarization itself ([compac
 
 #### Prompt Caching
 
-Providers can reuse computation for an identical prompt prefix, much like a [KV cache](https://www.weideng.org/posts/inside_transformers/) shared across requests. The stable parts, i.e. tools, rules and task, should therefore come first and in a fixed order: merely reordering the tool schemas breaks the prefix, even if the tools are the same. Appending a step preserves the prefix, while compaction or loading a skill changes it. The Codex team discusses this in [Unrolling the Codex Agent Loop](https://openai.com/index/unrolling-the-codex-agent-loop/).
+
+Providers can reuse [KV cache](https://www.weideng.org/posts/inside_transformers/) across requests with identical prompt prefixes. Stable components (tools, rules, and task) should therefore come first and remain in a fixed order. Appending new steps preserves the cached prefix, while reordering tools, compacting history, or inserting skill instructions can invalidate it. See [Unrolling the Codex Agent Loop](https://openai.com/index/unrolling-the-codex-agent-loop/). for more details.
 
 
 ## Execution Environment
 
-**Approval** decides whether an action is allowed; **sandboxing** limits what it can reach while running. A coding agent must also track which file revision each test result belongs to.
+The execution environment sits behind every tool call. A tool says what to do; the environment decides where it runs, whether it may, and which file version the result refers to. Our `Workspace` is this layer, and its methods are the tools.
 
-#### File Reading and Editing
+#### Workspace and Boundaries
 
-Each read returns a content hash that identifies the revision of the file. The path check below is *not* a sandbox: the tests still run arbitrary code, which needs separate isolation of the filesystem, network and credentials.
+Every file operation goes through one gate. `resolve` keeps paths inside the project, and `check_edit` allows writes only to approved files. This is not a sandbox: the tests still run arbitrary code.
 
 ```python
 import subprocess                # run the tests in a separate process
@@ -322,53 +364,57 @@ class Workspace:
         self.editable = editable
         self.tested = None   # (snapshot, exit code) of the last test run
 
-    def read_file(self, path: str):
-        """Read a file. Returns its revision, which edit_file requires."""
+    # ★★ The shared gate: every file access passes through here.
+    def resolve(self, path):
         target = (self.root / path).resolve()
         if not target.is_relative_to(self.root):
-            raise PermissionError(path)
-        text = target.read_text()
-        return {"revision": digest(text), "text": text}
+            raise PermissionError(f"Outside the workspace: {path}")
+        return target
+
+    def check_edit(self, path):
+        self.resolve(path)
+        if path not in self.editable:
+            raise PermissionError(f"Not approved for editing: {path}")
 ```
 
-An edit must name the revision it was based on and match a unique piece of text, so a stale patch is rejected. Only approved files can be edited; otherwise the agent could "fix" a failing test by changing the test.
+#### Revisions
+
+Each read returns a content hash as the file's revision. An edit must name that revision and match a unique piece of text, so a stale or ambiguous change is rejected.
 
 ```python
     # class Workspace (continued)
+    def read_file(self, path: str):
+        """Read a file. Returns its revision, which edit_file requires."""
+        text = self.resolve(path).read_text()
+        return {"revision": digest(text), "text": text}
+
     def edit_file(self, path: str, revision: str, old: str, new: str):
         """Replace a unique piece of text in a file at a known revision."""
-        # 1. Is this file approved for editing?
-        if path not in self.editable:
-            raise PermissionError(path)
-
-        # 2. Has the file changed since the model read it?
-        text = (self.root / path).read_text()
-        if digest(text) != revision:
+        self.check_edit(path)                                   # boundary
+        text = self.resolve(path).read_text()
+        if digest(text) != revision:                            # revision
             raise ValueError("Stale revision, read the file again")
-
-        # 3. Is the target text unambiguous?
         if text.count(old) != 1:
             raise ValueError("The old text must match exactly once")
-
         text = text.replace(old, new)
-        (self.root / path).write_text(text)
+        self.resolve(path).write_text(text)
         return {"revision": digest(text)}
 ```
 
-#### Shell Execution and Verification
+#### Running Code and Verification
 
-A passing test only counts for the revision it ran on. We fingerprint the files before the run and again at termination, so a later edit invalidates an earlier pass.
-
-Our toy repair hides a subtle trap: changing `a-b` to `a+b` keeps the file size, and if the edit lands within the same second, Python may consider the cached bytecode still valid and test the *old* code. The `-B` flag avoids this by not writing the cache.
+A passing test counts only for the version of the files it ran on. The workspace records a snapshot before `run_tests`, and `verify` checks it again at the end, so a later edit invalidates an earlier pass.
 
 ```python
     # class Workspace (continued)
     def snapshot(self):
-        return {path: digest(path.read_text()) for path in self.root.rglob("*.py")}
+        files = sorted(self.root.rglob("*.py"))
+        return {str(f): digest(self.resolve(f).read_text()) for f in files}
 
     def run_tests(self):
         """Run the unit tests."""
         before = self.snapshot()
+        # -B: skip the bytecode cache, so the test runs the current code.
         run = subprocess.run([sys.executable, "-B", "-m", "unittest"],
                              cwd=self.root, capture_output=True, text=True)
         self.tested = before, run.returncode
@@ -383,7 +429,11 @@ Our toy repair hides a subtle trap: changing `a-b` to `a+b` keeps the file size,
         return "passed" if exit_code == 0 else "failed"
 ```
 
-DeepSeek's [Bash tool](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/shell/tool-bash/README.md) starts a fresh shell for each call, so changing the working directory does not persist. Codex's [ToolOrchestrator](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/orchestrator.rs) coordinates approval, sandbox selection and retries. A failed assertion and a sandbox denial should be told apart: in the latter case, the test may never have run.
+#### Approval and Sandboxing
+
+*Approval* decides whether an action is allowed; *sandboxing* limits what it can reach while running. Both belong to the environment, so every tool follows the same policy. Our `check_edit` is a minimal approval rule; a real harness asks the user before risky actions and enforces the sandbox through the operating system, e.g. Seatbelt on macOS or bubblewrap on Linux.
+
+DeepSeek Harness checks each call in its [tool pipeline](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tools/README.md) (allow, deny or ask) and sandboxes shells in a separate [package](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/sandbox/README.md). Codex's [ToolOrchestrator](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/orchestrator.rs) handles approval, sandboxing and retries. A sandbox denial should not be reported as a failed test: the test may never have run.
 
 
 ## Agent Skills
@@ -392,7 +442,7 @@ A tool schema says how to call a function; a **skill** says how to approach a cl
 
 #### Skills in Codex and DeepSeek
 
-**Codex: review-agent** The [review-agent sample](https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/review-agent/SKILL.md) defines how to identify and report defects. A simplified version (not the original file):
+**Codex: review-agent** The [review-agent sample](https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/review-agent/SKILL.md) defines how to find and report defects. A condensed version (see the original for the full text):
 
 ```markdown
 ---
@@ -400,10 +450,31 @@ name: review-agent
 description: Review a proposed change for regressions without editing the code.
 ---
 
-- Read the diff and trace the affected callers.
-- Show a concrete input for which the new behavior is wrong.
-- Tie each finding to a changed line and explain the impact.
-- Put the most severe finding first.
+# Review Agent
+
+Review the requested change without modifying files, creating commits, or
+delegating the review to another agent.
+
+## Review the change
+
+1. Read the applicable `AGENTS.md` instructions.
+2. Inspect the whole diff and enough surrounding code to understand it.
+3. Look for regressions in correctness, security, performance or maintainability.
+4. Check the tests and call sites to confirm that each finding is real.
+
+Flag an issue only if it was introduced by this change, can be demonstrated
+from the code, and the author would probably fix it. Skip speculative concerns,
+pre-existing problems and style nits.
+
+## Write the result
+
+List findings first, ordered by severity, one entry per issue:
+
+`[P1] Finding title - path/to/file.py:line`
+
+followed by a short paragraph on the affected scenario and why it is wrong.
+Use `P0` for release blockers, `P1` for urgent defects, `P2` for ordinary
+defects and `P3` for low-impact issues. If nothing qualifies, say `No findings.`
 ```
 
 For example, replacing a cache key `(user_id, query)` with `query` passes a single-user test, but may leak one user's result to another. The skill steers the model toward such evidence, while the harness enforces read-only access separately.
@@ -438,7 +509,22 @@ class Skills:
         return {"loaded": name}
 ```
 
-Reference documents go one level deeper: the skill mentions them, and the model reads them only when needed. We omit this level here.
+The three levels can be seen in the layout of a skill directory:
+
+```text
+skills/
+└── office/
+    ├── SKILL.md          # Level 1: name and description, always in the context
+    │                     # Level 2: instructions, loaded by load_skill
+    ├── references/       # Level 3: read only when needed
+    │   ├── word.md
+    │   ├── excel.md
+    │   └── powerpoint.md
+    └── scripts/          # Level 3: run only when needed
+        └── convert.py
+```
+
+Our code covers the first two levels. The third works the same way: `SKILL.md` points to a reference or script, and the model reads or runs it only when the task needs it.
 
 DeepSeek's [skill subsystem](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) separates discovery, the registry and the loading tool. Codex takes a related catalog-based approach ([docs](https://developers.openai.com/codex/skills)).
 
@@ -461,10 +547,6 @@ def solve(task, sample, workspace, skills):
     return run_turn(task, sample, registry, context, workspace.verify)
 ```
 
-
-### Takeaway
-
-The loop itself is short. Most of the engineering goes into what surrounds it: returning errors the model can act on, keeping the context small without breaking call–result pairs, and trusting a test only for the revision it ran on.
 
 
 ### Acknowledgments
