@@ -1,7 +1,7 @@
 ---
 title: 'Generative Transformer with Enigmatic Orders'
 subtitle: Image synthesis by predicting masked tokens in parallel
-date: 2025-08-03
+date: 2050-08-03
 permalink: /posts/generative_transformer/
 category: Transformer
 ---
