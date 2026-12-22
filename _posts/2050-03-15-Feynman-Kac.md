@@ -1,7 +1,7 @@
 ---
 title: 'Feynman–Kac Formula Without the Mystery'
 subtitle: Solving PDEs by averaging over diffusion paths
-date: 2025-03-15
+date: 2050-03-15
 permalink: /posts/feynman_kac/
 category: [Sampling, Diffusion, Theory]
 ---
