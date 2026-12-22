@@ -1,7 +1,7 @@
 ---
 title: 'Inside Agentic RL'
 subtitle: Understanding how language models learn from agent trajectories.
-date: 2026-12-13
+date: 2050-12-13
 permalink: /posts/agent-RL/
 categories: [RL, Agent]
 ---
