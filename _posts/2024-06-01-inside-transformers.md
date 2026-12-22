@@ -1,7 +1,7 @@
 ---
 title: 'Inside the Transformers'
 subtitle: Understanding the model architecture behind LLMs
-date: 2025-09-01
+date: 2024-06-01
 permalink: /posts/inside_transformers/
 category: Transformer
 ---
