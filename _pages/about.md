@@ -8,7 +8,11 @@ layout: home
 ---
 
 <!---  <p align="center"> <img class="img-circle img-200" width="100%" src="images/monte_carlo_city.png"></p> -->
-<div class="banner"><img src="/images/scatter_v3.gif" alt="Particle animation"></div>
+<div class="banner">
+  <video autoplay loop muted playsinline poster="/images/odyssey_poster.png" aria-label="Particle animation of the Odyssey">
+    <source src="/images/odyssey.mp4" type="video/mp4">
+  </video>
+</div>
 
 
 <!---   The blogger is dedicated to transformer-based options trading and hedging.  -->
