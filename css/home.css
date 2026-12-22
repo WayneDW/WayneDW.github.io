@@ -103,6 +103,9 @@
 .home .highlight p {
   margin: 0;
 }
+.home .highlight .highlight-title ~ .highlight-title {
+  margin-top: 18px;
+}
 
 .home .interests {
   display: grid;

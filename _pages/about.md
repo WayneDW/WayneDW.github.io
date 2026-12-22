@@ -25,6 +25,10 @@ layout: home
   <p class="section-label">Research Highlight</p>
   <p class="highlight-title"><a href="https://arxiv.org/pdf/2609.38104">Parallel Power Tempering</a></p>
   <p>9B on par with GPT-5 / Opus 4.5: no post-training, no jagged intelligence, runs locally. <a href="https://x.com/dwgreyman/status/2105678892010725770">[X]</a></p>
+  <p class="highlight-title"><a href="https://arxiv.org/pdf/2610.13171">Predictive Subtree Prefetching</a></p>
+  <p>Speculative execution for sequential MCMC: ~2× faster LLM power sampling. <a href="https://nan-jiang-group.github.io/PreSTO/">[Project]</a> <a href="https://x.com/dwgreyman/status/2109681193222361420">[X]</a></p>
+  <p class="highlight-title"><a href="https://arxiv.org/pdf/2605.25123">Trust-Region Twisted SMC</a></p>
+  <p>Stabler twisted SMC for text and image diffusion alignment, no weight updates.</p>
 </div>
 
 <div class="section">
