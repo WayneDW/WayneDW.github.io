@@ -1,7 +1,7 @@
 ---
 title: 'Transformer Filter'
 subtitle: Can a Transformer represent a Kalman filter?
-date: 2024-08-15
+date: 2025-02-15
 permalink: /posts/trans_filter/
 category: Transformer
 ---
@@ -159,11 +159,11 @@ the state estimates from transformer filters are $$\mathrm{\varepsilon}$$-close 
 
 {% raw %}
 ```bibtex
-@misc{deng2024_transformer_filter,
+@misc{deng2025_transformer_filter,
   title   ={{Transformer Filter}},
   author  ={Wei Deng},
   journal ={A Sampler's Odyssey},
-  year    ={2024},
+  year    ={2025},
   howpublished = {\url{https://www.weideng.org/posts/trans_filter/}}
 }
 ```
