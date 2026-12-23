@@ -1,6 +1,6 @@
 ---
 title: 'Inside the Agent Harness'
-subtitle: A practical walkthrough for building a mini Codex from scratch.
+subtitle: Building a mini Codex from scratch.
 date: 2026-12-22
 permalink: /posts/agent-harness/
 categories: [Agent]
@@ -12,20 +12,32 @@ $$\begin{align}
 \mathrm{Agent \approx LLM + Harness + Tools}.\notag
 \end{align}$$
 
-After studying [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) {% cite deepseek_harness_github %} and [OpenAI Codex](https://github.com/openai/codex) {% cite openai_codex_github %}, I gathered the five components that helped me most and rebuilt them as a mini Codex in Python:
+After studying [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) {% cite deepseek_harness_github %} and [OpenAI Codex](https://github.com/openai/codex) {% cite openai_codex_github %}, I gathered the components that helped me most and rebuilt them as a mini Codex in Python. The notes fall into four parts: [how an agent runs](#part-i-agent-fundamentals), [how it manages context and state](#part-ii-context-and-state-management), [how it plans and coordinates](#part-iii-planning-and-coordination), and [how we evaluate it](#part-iv-evaluation). The last column of the table lists other popular repositories for each topic.
 
-| Module | DeepSeek Harness | Codex |
-|---|---|---|
-| [Agent Loop](#agent-loop) | [agent-loop](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent-loop/README.md) | [session/turn.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/session/turn.rs) |
-| [Tool Engineering](#tool-engineering) | [tools](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tools/README.md) | [tools/router.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/router.rs) |
-| [Context Engineering](#context-engineering) | [compaction](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/README.md) | [context_manager/history.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/context_manager/history.rs) |
-| [Execution Environment](#execution-environment) | [tool-bash](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/shell/tool-bash/README.md) | [tools/orchestrator.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/orchestrator.rs) |
-| [Agent Skills](#agent-skills) | [skills](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) | [skill loading](https://developers.openai.com/codex/skills) |
+| Module | DeepSeek Harness | Codex | Others |
+|---|---|---|---|
+| **Part I. Agent Fundamentals** | | | |
+| [Agent Loop](#1-agent-loop) | [agent-loop](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent-loop/README.md) | [session/turn.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/session/turn.rs) | [OpenCode](https://github.com/anomalyco/opencode) · [Pi](https://github.com/earendil-works/pi) |
+| [Tool Engineering](#2-tool-engineering) | [tools](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tools/README.md) | [tools/router.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/router.rs) | – |
+| [Execution Environment](#3-execution-environment) | [tool-bash](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/shell/tool-bash/README.md) | [tools/orchestrator.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/orchestrator.rs) | – |
+| **Part II. Context and State Management** | | | |
+| [Agent Skills](#4-agent-skills) | [skills](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) | [skill loading](https://developers.openai.com/codex/skills) | [Superpowers](https://github.com/obra/superpowers) · [Anthropic Skills](https://github.com/anthropics/skills) |
+| [Context Engineering](#5-context-engineering) | [compaction](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/README.md) | [context_manager/history.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/context_manager/history.rs) | [RTK](https://github.com/rtk-ai/rtk) |
+| [Session Management](#6-session-management-todo) | [session-persistence](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-persistence/README.md) | [rollout.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/rollout.rs) | [Pi](https://github.com/earendil-works/pi) |
+| [Memory Management](#7-memory-management-todo) | – | [memories](https://github.com/openai/codex/blob/main/codex-rs/memories/README.md) | [Claude-Mem](https://github.com/thedotmack/claude-mem) · [Hindsight](https://github.com/hindsightai/hindsight) · [Mem0](https://github.com/mem0ai/mem0) · [MemPalace](https://github.com/MemPalace/mempalace) |
+| **Part III. Planning and Coordination** | | | |
+| [Planning and Task Management](#8-planning-and-task-management-todo) | [tool-todo](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/todo/tool-todo/README.md) | [plan_spec.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/plan_spec.rs) | [Superpowers](https://github.com/obra/superpowers) · [Agency Agents](https://github.com/msitarzewski/agency-agents) · [DeerFlow](https://github.com/bytedance/deer-flow) |
+| [Multi-Agent Orchestration](#9-multi-agent-orchestration-todo) | [subagent](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md) | [multi_agents_spec.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/multi_agents_spec.rs) | [Superpowers](https://github.com/obra/superpowers) · [MiroFish](https://github.com/666ghj/MiroFish) · [DeerFlow](https://github.com/bytedance/deer-flow) · [Ruflo](https://github.com/ruvnet/ruflo) · [MetaGPT](https://github.com/FoundationAgents/MetaGPT) · [CrewAI](https://github.com/crewAIInc/crewAI) · [AutoGen](https://github.com/microsoft/autogen) |
+| **Part IV. Evaluation** | | | |
+| [Evaluation and Observability](#10-evaluation-and-observability-todo) | [session-telemetry](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry/README.md) | [rollout-trace](https://github.com/openai/codex/blob/main/codex-rs/rollout-trace/README.md) | – |
 
 The Python code is written for learning. It keeps the ideas and leaves out what a production harness needs around them, such as async I/O, timeouts and retries. It needs Python 3.12+ and PyYAML; the blocks build on each other in order.
 
 
-## Agent Loop
+## Part I. Agent Fundamentals
+
+
+### 1. Agent Loop
 
 A user turn usually takes several model calls. We use one toy repair throughout: `calc.py` defines `add(a, b)` but returns `a-b`, so its test fails.
 
@@ -38,7 +50,7 @@ A user turn usually takes several model calls. We use one toy repair throughout:
 
 After each step, the harness appends the tool results to the conversation and calls the model again.
 
-#### Message Protocol and Streaming
+#### 1.1 Message Protocol and Streaming
 
 The model maps messages and tool definitions to a reply, which contains text, tool calls, or both. One reply may call the same tool several times, as in step 1, so each call carries an ID that links it to its result.
 
@@ -83,7 +95,7 @@ def collect(stream):
     return message
 ```
 
-#### Loop and Termination
+#### 1.2 Loop and Termination
 
 The loop calls the model, runs the requested tools, and repeats until the model stops asking for tools or reaches the step limit. Each step keeps a reply together with its tool results, so that compaction never separates them.
 
@@ -111,11 +123,11 @@ def run_turn(task, sample, registry, context, verify, max_steps=12):
 DeepSeek separates the [Agent handle](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent/README.md), which supports input, steering and cancellation, from the driver in `dsh-agent-loop`. In Codex, [regular.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tasks/regular.rs) invokes the turn loop in [turn.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/session/turn.rs), where `needs_follow_up` decides whether another model request is needed, e.g. after tool results or new user input.
 
 
-## Tool Engineering
+### 2. Tool Engineering
 
 A tool is a **schema**, which tells the LLM how to call it, plus a **handler**, which does the work. Keeping them separate lets us add tools without touching the agent loop.
 
-#### Tool Selection
+#### 2.1 Tool Selection
 
 The LLM decides whether to call a tool, which one to use, and what arguments to pass. The description tells it when a tool is useful; the schema tells it what arguments the tool expects.
 
@@ -140,7 +152,7 @@ and the harness looks up `read_file` and runs `read_file(path="calc.py")`.
 
 The harness controls the rest: which tools are available, whether a call is allowed, and which handler runs.
 
-#### Function Calling: Schema and Registry
+#### 2.2 Function Calling: Schema and Registry
 
 Type annotations already contain most of the schema. For `read_file(path: str)`, `path` is a required string, and the docstring becomes the description.
 
@@ -196,7 +208,7 @@ class Registry:
                 "content": json.dumps(result)}
 ```
 
-#### Parallel Tool Calls
+#### 2.3 Parallel Tool Calls
 
 Reads change nothing, so they can run in parallel; edits and tests must run one by one. In our mini Codex, `read_file` and `read_log` are parallel, while `edit_file`, `run_tests` and `load_skill` are serial. For example, given `read(A), read(B), edit(A), run_tests()`, the harness runs the two reads together, then the edit, then the tests. The results are returned in the order of the calls.
 
@@ -237,7 +249,7 @@ calls = [
 
 Both harnesses default to serial execution. DeepSeek Harness ([batch.ts](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tools/src/batch.ts)) batches up to 10 parallel calls, while Codex ([parallel.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/parallel.rs)) uses a read-write lock and also allows concurrent shell commands.
 
-#### Model Context Protocol (MCP)
+#### 2.4 Model Context Protocol (MCP)
 
 [MCP](https://modelcontextprotocol.io/docs/learn/architecture) is a standard interface for discovering (`tools/list`) and invoking (`tools/call`) external tools, which can join the same registry as the local ones. Below, `client` stands for a simplified synchronous client, and only tools on an explicit allowlist are imported.
 
@@ -254,11 +266,202 @@ def remote(client, name):
 ```
 
 
-## Context Engineering
+### 3. Execution Environment
+
+The execution environment sits behind every tool call. A tool says what to do; the environment decides where it runs, whether it may, and which file version the result refers to. Our `Workspace` is this layer, and its methods are the tools.
+
+#### 3.1 Workspace and Boundaries
+
+Every file operation goes through one gate. `resolve` keeps paths inside the project, and `check_edit` allows writes only to approved files. This is not a sandbox: the tests still run arbitrary code.
+
+```python
+import subprocess                # run the tests in a separate process
+import sys
+from hashlib import sha256       # fingerprint file contents
+from pathlib import Path
+
+def digest(text):
+    return sha256(text.encode()).hexdigest()[:12]
+
+class Workspace:
+    def __init__(self, root, editable):
+        self.root = Path(root).resolve()
+        self.editable = editable
+        self.tested = None   # (snapshot, exit code) of the last test run
+
+    # ★★ The shared gate: every file access passes through here.
+    def resolve(self, path):
+        target = (self.root / path).resolve()
+        if not target.is_relative_to(self.root):
+            raise PermissionError(f"Outside the workspace: {path}")
+        return target
+
+    def check_edit(self, path):
+        self.resolve(path)
+        if path not in self.editable:
+            raise PermissionError(f"Not approved for editing: {path}")
+```
+
+#### 3.2 Revisions
+
+Each read returns a content hash as the file's revision. An edit must name that revision and match a unique piece of text, so a stale or ambiguous change is rejected.
+
+```python
+    # class Workspace (continued)
+    def read_file(self, path: str):
+        """Read a file. Returns its revision, which edit_file requires."""
+        text = self.resolve(path).read_text()
+        return {"revision": digest(text), "text": text}
+
+    def edit_file(self, path: str, revision: str, old: str, new: str):
+        """Replace a unique piece of text in a file at a known revision."""
+        self.check_edit(path)                                   # boundary
+        text = self.resolve(path).read_text()
+        if digest(text) != revision:                            # revision
+            raise ValueError("Stale revision, read the file again")
+        if text.count(old) != 1:
+            raise ValueError("The old text must match exactly once")
+        text = text.replace(old, new)
+        self.resolve(path).write_text(text)
+        return {"revision": digest(text)}
+```
+
+#### 3.3 Running Code and Verification
+
+A passing test counts only for the version of the files it ran on. The workspace records a snapshot before `run_tests`, and `verify` checks it again at the end, so a later edit invalidates an earlier pass.
+
+```python
+    # class Workspace (continued)
+    def snapshot(self):
+        files = sorted(self.root.rglob("*.py"))
+        return {str(f): digest(self.resolve(f).read_text()) for f in files}
+
+    def run_tests(self):
+        """Run the unit tests."""
+        before = self.snapshot()
+        # -B: skip the bytecode cache, so the test runs the current code.
+        run = subprocess.run([sys.executable, "-B", "-m", "unittest"],
+                             cwd=self.root, capture_output=True, text=True)
+        self.tested = before, run.returncode
+        return {"exit_code": run.returncode, "output": run.stdout + run.stderr}
+
+    def verify(self):
+        if self.tested is None:            # no test was run
+            return "untested"
+        snapshot, exit_code = self.tested
+        if snapshot != self.snapshot():    # files changed after the test
+            return "stale"
+        return "passed" if exit_code == 0 else "failed"
+```
+
+#### 3.4 Approval and Sandboxing
+
+*Approval* decides whether an action is allowed; *sandboxing* limits what it can reach while running. Both belong to the environment, so every tool follows the same policy. Our `check_edit` is a minimal approval rule; a real harness asks the user before risky actions and enforces the sandbox through the operating system, e.g. Seatbelt on macOS or bubblewrap on Linux.
+
+DeepSeek Harness checks each call in its [tool pipeline](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tools/README.md) (allow, deny or ask) and sandboxes shells in a separate [package](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/sandbox/README.md). Codex's [ToolOrchestrator](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/orchestrator.rs) handles approval, sandboxing and retries. A sandbox denial should not be reported as a failed test: the test may never have run.
+
+
+## Part II. Context and State Management
+
+
+### 4. Agent Skills
+
+A tool schema says how to call a function; a **skill** says how to approach a class of tasks. It consists of instructions plus optional scripts and reference documents.
+
+#### 4.1 Skills in Codex and DeepSeek
+
+**Codex: review-agent** The [review-agent sample](https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/review-agent/SKILL.md) defines how to find and report defects. A condensed version (see the original for the full text):
+
+```markdown
+---
+name: review-agent
+description: Review a proposed change for regressions without editing the code.
+---
+
+# Review Agent
+
+Review the requested change without modifying files, creating commits, or
+delegating the review to another agent.
+
+## Review the change
+
+1. Read the applicable `AGENTS.md` instructions.
+2. Inspect the whole diff and enough surrounding code to understand it.
+3. Look for regressions in correctness, security, performance or maintainability.
+4. Check the tests and call sites to confirm that each finding is real.
+
+Flag an issue only if it was introduced by this change, can be demonstrated
+from the code, and the author would probably fix it. Skip speculative concerns,
+pre-existing problems and style nits.
+
+## Write the result
+
+List findings first, ordered by severity, one entry per issue:
+
+`[P1] Finding title - path/to/file.py:line`
+
+followed by a short paragraph on the affected scenario and why it is wrong.
+Use `P0` for release blockers, `P1` for urgent defects, `P2` for ordinary
+defects and `P3` for low-impact issues. If nothing qualifies, say `No findings.`
+```
+
+For example, replacing a cache key `(user_id, query)` with `query` passes a single-user test, but may leak one user's result to another. The skill steers the model toward such evidence, while the harness enforces read-only access separately.
+
+**Codex: skill-installer** The [skill-installer sample](https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/skill-installer/SKILL.md) combines instructions with Python scripts: the LLM decides whether to list or install, and the scripts do the work. The two have different side effects and need separate authorization.
+
+**DeepSeek: office** The [Office package](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-office/README.md) shows progressive disclosure of tools: loading the skill also exposes three document tools at the next model request.
+
+#### 4.2 Skill Discovery and Progressive Disclosure
+
+Sending every skill in full would waste context, since most are irrelevant to a given task. Instead, the model first sees only a catalog of names and descriptions, taken from the YAML front matter of each `SKILL.md` ([specification](https://agentskills.io/specification)), and loads the full instructions when needed. Once loaded, a skill stays in the context even if the original tool call is compacted away.
+
+```python
+import yaml   # parse the header of SKILL.md
+
+class Skills:
+    def __init__(self, root):
+        self.descriptions, self.texts, self.active = {}, {}, {}
+        for path in sorted(Path(root).glob("*/SKILL.md")):
+            _, header, text = path.read_text().split("---", 2)
+            meta = yaml.safe_load(header)
+            self.descriptions[meta["name"]] = meta["description"]
+            self.texts[meta["name"]] = text
+
+    def index(self):
+        return "\nAvailable skills:\n" + "\n".join(
+            f"{name}: {text}" for name, text in self.descriptions.items())
+
+    def load_skill(self, name: str):
+        """Load the full instructions of a skill."""
+        self.active[name] = self.texts[name]
+        return {"loaded": name}
+```
+
+The three levels can be seen in the layout of a skill directory:
+
+```text
+skills/
+└── office/
+    ├── SKILL.md          # Level 1: name and description, always in the context
+    │                     # Level 2: instructions, loaded by load_skill
+    ├── references/       # Level 3: read only when needed
+    │   ├── word.md
+    │   ├── excel.md
+    │   └── powerpoint.md
+    └── scripts/          # Level 3: run only when needed
+        └── convert.py
+```
+
+Our code covers the first two levels. The third works the same way: `SKILL.md` points to a reference or script, and the model reads or runs it only when the task needs it.
+
+DeepSeek's [skill subsystem](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) separates discovery, the registry and the loading tool. Codex takes a related catalog-based approach ([docs](https://developers.openai.com/codex/skills)).
+
+
+### 5. Context Engineering
 
 The **history** records everything that happened; the **context** is the part, or a compressed version, sent to the next model call. As steps accumulate, tool outputs dominate the window. Two common remedies are truncation and compaction.
 
-#### Truncation and Compaction
+#### 5.1 Truncation and Compaction
 
 **Truncation** shortens a single long output. For a test log, we keep the head and tail, which often contain the command and the failing assertion. The full log stays readable through `read_log`.
 
@@ -335,223 +538,440 @@ To build the context, we keep the most recent steps in full, as many as the budg
 
 DeepSeek separates the compaction trigger from the summarization itself ([compaction](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/README.md)). In Codex, [history.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/context_manager/history.rs) holds the history used by the turn loop.
 
-#### Prompt Caching
+#### 5.2 Prompt Caching
 
 
 Providers can reuse [KV cache](https://www.weideng.org/posts/inside_transformers/) across requests with identical prompt prefixes. Stable components (tools, rules, and task) should therefore come first and remain in a fixed order. Appending new steps preserves the cached prefix, while reordering tools, compacting history, or inserting skill instructions can invalidate it. See [Unrolling the Codex Agent Loop](https://openai.com/index/unrolling-the-codex-agent-loop/). for more details.
 
 
-## Execution Environment
+### 6. Session Management
 
-The execution environment sits behind every tool call. A tool says what to do; the environment decides where it runs, whether it may, and which file version the result refers to. Our `Workspace` is this layer, and its methods are the tools.
+A **session** corresponds roughly to a chat in ChatGPT. *Session management* keeps track of the conversation, tool calls, and agent state across multiple user turns. 
 
-#### Workspace and Boundaries
+Suppose our mini Codex has fixed `add` in `calc.py`. We then ask a follow-up question: *would the old implementation have passed the test if the second argument were zero?* We know what "the old implementation" refers to, but the agent may not. Each call to `run_turn` starts with an empty list of steps, and reading `calc.py` again shows only the new code.
 
-Every file operation goes through one gate. `resolve` keeps paths inside the project, and `check_edit` allows writes only to approved files. This is not a sandbox: the tests still run arbitrary code.
+#### 6.1 Turns and Sessions
 
-```python
-import subprocess                # run the tests in a separate process
-import sys
-from hashlib import sha256       # fingerprint file contents
-from pathlib import Path
+We distinguish four terms:
 
-def digest(text):
-    return sha256(text.encode()).hexdigest()[:12]
+| Term | Meaning |
+|---|---|
+| Model call | One call to the LLM. |
+| Step | One model reply together with its tool results. |
+| Turn | Everything from a user request to the agent's final answer. |
+| Session | A sequence of related turns. |
 
-class Workspace:
-    def __init__(self, root, editable):
-        self.root = Path(root).resolve()
-        self.editable = editable
-        self.tested = None   # (snapshot, exit code) of the last test run
-
-    # ★★ The shared gate: every file access passes through here.
-    def resolve(self, path):
-        target = (self.root / path).resolve()
-        if not target.is_relative_to(self.root):
-            raise PermissionError(f"Outside the workspace: {path}")
-        return target
-
-    def check_edit(self, path):
-        self.resolve(path)
-        if path not in self.editable:
-            raise PermissionError(f"Not approved for editing: {path}")
-```
-
-#### Revisions
-
-Each read returns a content hash as the file's revision. An edit must name that revision and match a unique piece of text, so a stale or ambiguous change is rejected.
-
-```python
-    # class Workspace (continued)
-    def read_file(self, path: str):
-        """Read a file. Returns its revision, which edit_file requires."""
-        text = self.resolve(path).read_text()
-        return {"revision": digest(text), "text": text}
-
-    def edit_file(self, path: str, revision: str, old: str, new: str):
-        """Replace a unique piece of text in a file at a known revision."""
-        self.check_edit(path)                                   # boundary
-        text = self.resolve(path).read_text()
-        if digest(text) != revision:                            # revision
-            raise ValueError("Stale revision, read the file again")
-        if text.count(old) != 1:
-            raise ValueError("The old text must match exactly once")
-        text = text.replace(old, new)
-        self.resolve(path).write_text(text)
-        return {"revision": digest(text)}
-```
-
-#### Running Code and Verification
-
-A passing test counts only for the version of the files it ran on. The workspace records a snapshot before `run_tests`, and `verify` checks it again at the end, so a later edit invalidates an earlier pass.
-
-```python
-    # class Workspace (continued)
-    def snapshot(self):
-        files = sorted(self.root.rglob("*.py"))
-        return {str(f): digest(self.resolve(f).read_text()) for f in files}
-
-    def run_tests(self):
-        """Run the unit tests."""
-        before = self.snapshot()
-        # -B: skip the bytecode cache, so the test runs the current code.
-        run = subprocess.run([sys.executable, "-B", "-m", "unittest"],
-                             cwd=self.root, capture_output=True, text=True)
-        self.tested = before, run.returncode
-        return {"exit_code": run.returncode, "output": run.stdout + run.stderr}
-
-    def verify(self):
-        if self.tested is None:            # no test was run
-            return "untested"
-        snapshot, exit_code = self.tested
-        if snapshot != self.snapshot():    # files changed after the test
-            return "stale"
-        return "passed" if exit_code == 0 else "failed"
-```
-
-#### Approval and Sandboxing
-
-*Approval* decides whether an action is allowed; *sandboxing* limits what it can reach while running. Both belong to the environment, so every tool follows the same policy. Our `check_edit` is a minimal approval rule; a real harness asks the user before risky actions and enforces the sandbox through the operating system, e.g. Seatbelt on macOS or bubblewrap on Linux.
-
-DeepSeek Harness checks each call in its [tool pipeline](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tools/README.md) (allow, deny or ask) and sandboxes shells in a separate [package](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/sandbox/README.md). Codex's [ToolOrchestrator](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/orchestrator.rs) handles approval, sandboxing and retries. A sandbox denial should not be reported as a failed test: the test may never have run.
-
-
-## Agent Skills
-
-A tool schema says how to call a function; a **skill** says how to approach a class of tasks. It consists of instructions plus optional scripts and reference documents.
-
-#### Skills in Codex and DeepSeek
-
-**Codex: review-agent** The [review-agent sample](https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/review-agent/SKILL.md) defines how to find and report defects. A condensed version (see the original for the full text):
-
-```markdown
----
-name: review-agent
-description: Review a proposed change for regressions without editing the code.
----
-
-# Review Agent
-
-Review the requested change without modifying files, creating commits, or
-delegating the review to another agent.
-
-## Review the change
-
-1. Read the applicable `AGENTS.md` instructions.
-2. Inspect the whole diff and enough surrounding code to understand it.
-3. Look for regressions in correctness, security, performance or maintainability.
-4. Check the tests and call sites to confirm that each finding is real.
-
-Flag an issue only if it was introduced by this change, can be demonstrated
-from the code, and the author would probably fix it. Skip speculative concerns,
-pre-existing problems and style nits.
-
-## Write the result
-
-List findings first, ordered by severity, one entry per issue:
-
-`[P1] Finding title - path/to/file.py:line`
-
-followed by a short paragraph on the affected scenario and why it is wrong.
-Use `P0` for release blockers, `P1` for urgent defects, `P2` for ordinary
-defects and `P3` for low-impact issues. If nothing qualifies, say `No findings.`
-```
-
-For example, replacing a cache key `(user_id, query)` with `query` passes a single-user test, but may leak one user's result to another. The skill steers the model toward such evidence, while the harness enforces read-only access separately.
-
-**Codex: skill-installer** The [skill-installer sample](https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/skill-installer/SKILL.md) combines instructions with Python scripts: the LLM decides whether to list or install, and the scripts do the work. The two have different side effects and need separate authorization.
-
-**DeepSeek: office** The [Office package](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-office/README.md) shows progressive disclosure of tools: loading the skill also exposes three document tools at the next model request.
-
-#### Skill Discovery and Progressive Disclosure
-
-Sending every skill in full would waste context, since most are irrelevant to a given task. Instead, the model first sees only a catalog of names and descriptions, taken from the YAML front matter of each `SKILL.md` ([specification](https://agentskills.io/specification)), and loads the full instructions when needed. Once loaded, a skill stays in the context even if the original tool call is compacted away.
-
-```python
-import yaml   # parse the header of SKILL.md
-
-class Skills:
-    def __init__(self, root):
-        self.descriptions, self.texts, self.active = {}, {}, {}
-        for path in sorted(Path(root).glob("*/SKILL.md")):
-            _, header, text = path.read_text().split("---", 2)
-            meta = yaml.safe_load(header)
-            self.descriptions[meta["name"]] = meta["description"]
-            self.texts[meta["name"]] = text
-
-    def index(self):
-        return "\nAvailable skills:\n" + "\n".join(
-            f"{name}: {text}" for name, text in self.descriptions.items())
-
-    def load_skill(self, name: str):
-        """Load the full instructions of a skill."""
-        self.active[name] = self.texts[name]
-        return {"loaded": name}
-```
-
-The three levels can be seen in the layout of a skill directory:
+A turn usually takes several steps, as in our running example:
 
 ```text
-skills/
-└── office/
-    ├── SKILL.md          # Level 1: name and description, always in the context
-    │                     # Level 2: instructions, loaded by load_skill
-    ├── references/       # Level 3: read only when needed
-    │   ├── word.md
-    │   ├── excel.md
-    │   └── powerpoint.md
-    └── scripts/          # Level 3: run only when needed
-        └── convert.py
+Session
+└── Turn 1: Fix add in calc.py
+    ├── Step 1: LLM → read_file  → file contents
+    ├── Step 2: LLM → edit_file  → file updated
+    ├── Step 3: LLM → run_tests  → passed
+    └── Step 4: LLM → "Fixed."
+└── Turn 2: Would the old code pass if b = 0?
+    ├── Step 1: LLM → analyze the previous code
+    └── Step 2: LLM → "Yes."
 ```
 
-Our code covers the first two levels. The third works the same way: `SKILL.md` points to a reference or script, and the model reads or runs it only when the task needs it.
+A session stores its turns in order, and each completed turn can be saved as one line of JSON.
 
-DeepSeek's [skill subsystem](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) separates discovery, the registry and the loading tool. Codex takes a related catalog-based approach ([docs](https://developers.openai.com/codex/skills)).
+```python
+class Session:
+    def __init__(self, path):
+        self.path = Path(path)
+        self.turns = []
+        if self.path.exists():   # resume: reload the saved turns
+            lines = self.path.read_text().splitlines()
+            self.turns = [json.loads(line) for line in lines]
+
+    def save(self, task, steps, verdict):
+        turn = {"task": task, "steps": steps, "verdict": verdict}
+        with self.path.open("a") as f:
+            f.write(json.dumps(turn) + "\n")
+        self.turns.append(turn)
+```
+
+#### 6.2 Resuming a Conversation
+
+For the follow-up question, the most useful evidence is the earlier `read_file` result, since the final reply may simply say "Fixed." We therefore replay the previous turn, including its tool results, ahead of the new request.
+
+```python
+    # class Session (continued)
+    def previous(self):
+        if not self.turns:
+            return []
+        turn = self.turns[-1]
+        messages = [{"role": "user", "content": turn["task"]}]
+        for step in turn["steps"]:
+            messages.extend(step)
+        return messages
+```
+
+The file stores every turn. For simplicity, we replay only the last one and assume it fits in the context window. We also save only at turn boundaries, so a crash in the middle of a turn loses its unfinished steps. [LangGraph](https://langchain-ai.github.io/langgraph/) is a useful reference for checkpointing within a workflow.
+
+One subtlety: resuming a conversation leaves the workspace untouched. Forking a session to try two different patches would also require two copies of the files.
+
+Codex records each session as a [rollout](https://github.com/openai/codex/blob/main/codex-rs/core/src/rollout.rs), and DeepSeek Harness keeps sessions durable through [session persistence](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-persistence/README.md).
+
+#### 6.3 Session Trees and Branching
+
+So far, our session is a linear sequence of turns. Suppose we want to try two different fixes for the same bug. [Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/session-format.md) organizes session entries as a tree, allowing multiple branches to coexist in a single JSONL file. Each entry stores its own ID and its parent's ID.
+
+```python
+class SessionTree:
+    def __init__(self):
+        self.entries = {}    # id -> (parent id, message)
+        self.leaf = None     # the latest entry of the active branch
+
+    def append(self, message):
+        i = len(self.entries)
+        self.entries[i] = (self.leaf, message)
+        self.leaf = i
+        return i
+
+    def branch(self, entry_id):
+        self.leaf = entry_id   # continue from an earlier entry
+
+    def history(self):
+        # Follow parent IDs from the current leaf back to the root.
+        messages, i = [], self.leaf
+        while i is not None:
+            parent, message = self.entries[i]
+            messages.append(message)
+            i = parent
+        return messages[::-1]
+```
+
+```python
+# Session Tree
+#
+# [0] Inspect calc.py
+#   └── [1] Identify the bug (branch point)
+#         ├── [2] Try patch A
+#         └── [3] Try patch B (active leaf)
+#
+# Both branches are preserved, but only the active
+# path (0 → 1 → 3) enters the model's context.
+session = SessionTree()
+session.append("Inspect calc.py")
+branch_point = session.append("Identify the bug")
+session.append("Try patch A")
+session.branch(branch_point)
+session.append("Try patch B")
+
+session.history()
+# ['Inspect calc.py', 'Identify the bug', 'Try patch B']
+# Patch A remains in the tree.
+```
+
+Branching changes the conversation history available to the model. Exploring multiple patches concurrently also requires workspace isolation, e.g., through [Git worktrees](https://git-scm.com/docs/git-worktree).
+
+
+### 7. Memory Management (TODO)
+
+A week later, we start a new session in the same project. Should we replay the whole repair just to remember a useful test case? The two implementations agree whenever
+
+$$\begin{align}
+\mathrm{a + b = a - b \quad\Longleftrightarrow\quad b = 0}.\notag
+\end{align}$$
+
+The original traceback is of little use in a new session, but the observation that a test with $$\mathrm{b = 0}$$ misses this bug is worth keeping. This is the difference between a session and a memory: a session stores what happened, while a memory keeps what is worth carrying over.
+
+#### 7.1 Writing and Retrieving Memories
+
+We keep memories in a small project-local file, indexed by function name. The host supplies the key, e.g. `calc.add`, which makes it easy to see exactly what gets retrieved.
+
+```python
+class Memory:
+    def __init__(self, path):
+        self.path = Path(path)
+        self.notes = json.loads(self.path.read_text()) if self.path.exists() else {}
+
+    def remember(self, key, note):
+        self.notes[key] = note   # replace the previous note for this key
+        self.path.write_text(json.dumps(self.notes, indent=2))
+
+    def recall(self, key):
+        return self.notes.get(key, "")
+
+# memory = Memory("project_memory.json")
+# memory.remember("calc.add", "Both a+b and a-b give a when b=0. Try add(2, 3).")
+```
+
+#### 7.2 Memory Injection
+
+The note enters the loop through the context. `Context.build` from Context Engineering prepares the system prompt, the current task and the recent steps, so we extend it to replay the previous turn and attach the retrieved note to the current task.
+
+```python
+class SessionContext(Context):
+    def __init__(self, rules, skills, session, note):
+        super().__init__(rules, skills)
+        self.session, self.note = session, note
+        self.steps = []
+
+    def build(self, task, steps):
+        self.steps = steps   # run_turn appends to this same list
+        if self.note:
+            task += "\n\nProject note (check against the current code): " + self.note
+        messages = super().build(task, steps)
+        messages[1:1] = self.session.previous()   # right after the system prompt
+        return messages
+```
+
+A new session starts without conversation history, yet it can still retrieve the same project note. Here we choose what to remember by hand. Codex automates this with a [memory pipeline](https://github.com/openai/codex/blob/main/codex-rs/memories/README.md): when a session starts, it extracts memories from recent sessions in the background and consolidates them, and the model can later search and read them. [Mem0](https://github.com/mem0ai/mem0) is another reference for automatic extraction and retrieval.
+
+
+## Part III. Planning and Coordination
+
+
+### 8. Planning and Task Management (TODO)
+
+Our original test checks `add(2, 3)`. Suppose we now want both a fix and a regression test. If we fix the code first and the new test passes, how do we know that the test would have caught the bug?
+
+#### 8.1 Task Dependencies
+
+We can run the new test against the old code first. The failure should come from the expected assertion, since a syntax error in the test would also give a nonzero exit code. Such ordering constraints form a plan.
+
+```python
+# Each task lists its prerequisites.
+dependencies = {
+    "inspect": set(),
+    "write_test": {"inspect"},
+    "reproduce": {"write_test"},
+    "patch": {"reproduce"},
+    "verify": {"patch"},
+    "review": {"patch"},
+}
+
+class Plan:
+    def __init__(self, dependencies):
+        self.dependencies = dependencies
+        self.done = set()
+
+    def ready(self):
+        return [task for task, deps in self.dependencies.items()
+                if task not in self.done and deps <= self.done]
+
+    def complete(self, task):
+        if task not in self.ready():
+            raise ValueError(f"Task is not ready: {task}")
+        self.done.add(task)
+```
+
+A plan is most useful when the order is only partly specified. Once the patch is done, the review can inspect the diff while the tests run.
+
+```python
+# plan = Plan(dependencies)
+# for task in ["inspect", "write_test", "reproduce", "patch"]:
+#     plan.complete(task)      # the host has checked the evidence for each
+# plan.ready()                 # ['verify', 'review']
+```
+
+#### 8.2 Replanning
+
+Suppose the reviewer finds a second bug. A new patch invalidates both the test result and the review of the previous patch, so we reopen the affected tasks by following their dependencies.
+
+```python
+def reopen(plan, task):
+    plan.done.discard(task)
+    for child, deps in plan.dependencies.items():
+        if task in deps and child in plan.done:
+            reopen(plan, child)
+
+# reopen(plan, "patch")
+# plan.ready()                 # ['patch']
+```
+
+This example assumes that the dependencies form no cycle. The model can propose the tasks, and the harness computes which ones are ready. Codex lets the model maintain a plan with `update_plan`, and DeepSeek Harness provides a [todo list](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/todo/tool-todo/README.md) that survives across turns. [Beads](https://github.com/gastownhall/beads) takes the idea further with persistent issues and dependencies.
+
+
+### 9. Multi-Agent Orchestration (TODO)
+
+In Tool Engineering, we ran two `read_file` calls in parallel. What if we want two independent reviews of the same patch, one checking the arithmetic and the other looking for a missing test case? Each review may take several model calls.
+
+#### 9.1 Subagents and Context Isolation
+
+We already have most of the code. Each reviewer gets a fresh context, its own registry and a small step budget. It receives the patch and may read the surrounding code, but it has no editing tool.
+
+```python
+def review(focus, diff, sample, workspace, skill_root):
+    tools = Registry()
+    tools.add(workspace.read_file, parallel=True)
+    context = Context("Review only. Support each finding with an example.",
+                      Skills(skill_root))
+    task = f"Check {focus}. Report any defect or say 'No findings.'\n{diff}"
+    answer, _ = run_turn(task, sample, tools, context, lambda: None, max_steps=4)
+    return answer or "Review incomplete."
+```
+
+Both reviewers can read the same workspace, as long as it stays unchanged during the review. For concurrent edits, each worker would need its own checkout.
+
+#### 9.2 Parallel Execution and Result Aggregation
+
+Each reviewer runs on its own thread. The pool waits for both to finish and returns their reports, matched to the checks by position.
+
+```python
+def review_patch(diff, make_sample, workspace, skill_root):
+    checks = ["arithmetic correctness", "test coverage"]
+
+    def worker(focus):
+        return review(focus, diff, make_sample(), workspace, skill_root)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        return dict(zip(checks, pool.map(worker, checks)))
+```
+
+For the same patch, the first reviewer may confirm that `add(2, 3)` now returns 5, while the second points out that a test using only `add(2, 0)` would pass either way. Both observations are useful, so a majority vote would make little sense here.
+
+The two reports go back to the caller, who keeps control of the task.
+
+#### 9.3 Communication and Agent Swarms
+
+Our two reviewers work independently and return their findings to the caller. For more complex tasks, agents may benefit from sharing intermediate results. A simple message board lets each agent publish findings and read messages from its peers.
+
+```python
+from threading import Lock
+
+class MessageBoard:
+    def __init__(self):
+        self.messages = []
+        self.lock = Lock()   # agents post from different threads
+
+    def post(self, sender: str, text: str):
+        """Publish a message to the shared board."""
+        with self.lock:
+            self.messages.append((sender, text))
+
+    def read(self, start: int = 0):
+        """Read the messages on the board, starting from an index."""
+        with self.lock:
+            return self.messages[start:]
+```
+
+Each agent reaches the same board through the `post` and `read` tools, while keeping its own context. The lock matters because the agents run in parallel, as in 9.2.
+
+As the number of agents grows, broadcasting every message to every agent becomes expensive. Hugging Face's [Scaling Swarms to Thousands of Agents](https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms) describes how 1,000 agents collaborated on a shared codebase through task-specific groups, separate channels and notifications.
+
+Codex exposes subagents through tools such as `spawn_agent` and `wait_agent`, and DeepSeek Harness can start a [subagent](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md) with a fresh context or with the prior conversation. The [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/handoffs/) also supports handoffs, where another agent takes over the conversation.
+
+
+## Part IV. Evaluation
+
+
+### 10. Evaluation and Observability (TODO)
+
+Suppose two agents both fix `calc.py`. One reads the implementation and the test in the same step, while the other reads them in two consecutive steps. Both make two file reads, but the second needs one more model call. The final verdict alone does not show this difference.
+
+#### 10.1 Tracing a Turn
+
+By wrapping `sample`, we can record what the model requested at each step. The corresponding tool results can be recovered from the session through the call IDs.
+
+```python
+from time import perf_counter
+
+class Trace:
+    def __init__(self):
+        self.events = []
+
+    def wrap(self, sample):
+        def traced(messages, tools):
+            start = perf_counter()
+            reply = sample(messages, tools)
+            calls = reply.get("tool_calls", [])
+            self.events.append({
+                "seconds": perf_counter() - start,
+                "calls": [(c["id"], c["function"]["name"]) for c in calls],
+            })
+            return reply
+        return traced
+```
+
+Here `seconds` measures the model request, including streaming, so we time the whole turn separately to include tool execution. With parallel workers, adding up their individual running times can overestimate the wall-clock time.
+
+#### 10.2 Evaluating a Harness
+
+A simple experiment is to keep the model and the test suite fixed and vary the context budget. Does a shorter context save time, or does the model spend extra calls retrieving information that was just discarded?
+
+```python
+from statistics import mean
+
+def evaluate(rows):
+    return {
+        "success_rate": mean(r["verdict"] == "passed" for r in rows),
+        "model_calls": mean(len(r["events"]) for r in rows),
+        "tool_calls": mean(sum(len(e["calls"]) for e in r["events"]) for r in rows),
+        "seconds": mean(r["seconds"] for r in rows),
+    }
+```
+
+For each budget, we start from the same broken checkout, reset the session and freeze the initial memories, and we count failed attempts as well. The metrics above cover the main agent. If we delegate reviews, the workers' calls and costs should be recorded separately.
+
+Codex records traces through [OpenTelemetry](https://github.com/openai/codex/blob/main/codex-rs/otel/README.md), and DeepSeek Harness reports session activity through [telemetry](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry/README.md). [Langfuse](https://langfuse.com) is a useful reference for tracing, and [Harbor](https://github.com/harbor-framework/harbor) provides environments for evaluating agents and collecting rollouts for reinforcement learning.
 
 
 ## Putting the Modules Together
 
-The host supplies the model, workspace and skills, and decides which tools to register. For a read-only review, it simply leaves out `edit_file`.
+The original repair already comes with a failing test. We keep the test file read-only and use a shorter plan. The host checks the patch and runs the two reviews on the same revision. The reviews are advisory, so we report them separately from the test verdict.
 
 ```python
+from difflib import unified_diff
+
 RULES = "Read a file before editing it. Run the tests after editing."
 
-def solve(task, sample, workspace, skills):
-    context = Context(RULES, skills)
+def solve(task, sample, workspace, skills, session, memory, key, budget=32000):
+    context = SessionContext(RULES, skills, session, memory.recall(key))
+    context.budget = budget
     registry = Registry()
     registry.add(workspace.read_file, parallel=True)
     registry.add(workspace.edit_file)
     registry.add(workspace.run_tests)
     registry.add(context.read_log, parallel=True)
     registry.add(skills.load_skill)
-    return run_turn(task, sample, registry, context, workspace.verify)
+
+    trace = Trace()
+    start = perf_counter()
+    answer, verdict = run_turn(task, trace.wrap(sample), registry,
+                               context, workspace.verify)
+    session.save(task, context.steps, verdict)
+    return {"answer": answer, "verdict": verdict, "events": trace.events,
+            "seconds": perf_counter() - start}
+
+def repair(make_sample, workspace, skill_root, session, memory):
+    plan = Plan({"patch": set(), "verify": {"patch"}, "review": {"patch"}})
+    before = workspace.read_file("calc.py")["text"]
+    row = solve("Fix add in calc.py and run the tests.", make_sample(),
+                workspace, Skills(skill_root), session, memory, "calc.add")
+    after = workspace.read_file("calc.py")["text"]
+    if before != after:
+        plan.complete("patch")
+        if row["verdict"] == "passed":
+            plan.complete("verify")
+        diff = "".join(unified_diff(before.splitlines(True), after.splitlines(True),
+                                    "old/calc.py", "new/calc.py"))
+        row["reviews"] = review_patch(diff, make_sample, workspace, skill_root)
+        if all(r != "Review incomplete." for r in row["reviews"].values()):
+            plan.complete("review")
+    row["pending"] = sorted(set(plan.dependencies) - plan.done)
+    return row
 ```
 
+For a clean run, `make_sample()` returns a fresh model interface for each agent. We keep the session and memory files outside the checkout, and only `calc.py` is editable through the registry.
+
+```python
+# Given a configured make_sample and a trusted checkout with a failing test.
+# workspace = Workspace("project", editable={"calc.py"})
+# row = repair(make_sample, workspace, "skills", Session("session.jsonl"), memory)
+# print(row["verdict"], row["pending"])    # passed []
+```
+
+The next question is how much the harness contributes when the model is held fixed. With a fixed inference budget, should the next model call go to a longer trajectory, a second attempt, or an independent review?
 
 
 ### Acknowledgments
 
-I thank GPT/ Claude for helping me organize these notes, refine the examples, and test the code.
+I thank GPT/ Claude/ Grok for helping me organize these notes, refine the examples/ the code.
 
 
 <br><br><br>
