@@ -1,6 +1,6 @@
 ---
 title: 'Three Views of Attention'
-subtitle: How attention connects to optimal transport, policy gradient, and Kalman filter.
+subtitle: How attention connects to optimal transport, policy gradient, and Kalman filter
 date: 2025-10-26
 permalink: /posts/attention_ot/
 categories: [Transformer, RL, Theory]
