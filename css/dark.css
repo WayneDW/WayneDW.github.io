@@ -1,0 +1,198 @@
+/* Dark theme, enabled by the toggle in the navigation bar. */
+[data-theme="dark"] body.home-page {
+  background: #16181d;
+  color: #d6d9de;
+}
+[data-theme="dark"] .home-page .nav {
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+}
+[data-theme="dark"] .nav a {
+  color: #a8b0ba;
+}
+[data-theme="dark"] .theme-toggle {
+  color: #a8b0ba;
+}
+
+/* Home, blog and other pages */
+[data-theme="dark"] .home a,
+[data-theme="dark"] .page-body a,
+[data-theme="dark"] .post-page #bibliography a {
+  color: #8ab4f8;
+}
+[data-theme="dark"] .hero h1,
+[data-theme="dark"] .home h2,
+[data-theme="dark"] .home .highlight-title,
+[data-theme="dark"] .page .post-title a,
+[data-theme="dark"] .page-body strong {
+  color: #e8eaed;
+}
+[data-theme="dark"] .hero .subtitle,
+[data-theme="dark"] .home .section-label,
+[data-theme="dark"] .home .quote,
+[data-theme="dark"] .home .quote-author,
+[data-theme="dark"] .page .filters button,
+[data-theme="dark"] .post-page .article figcaption,
+[data-theme="dark"] .post-page #bibliography ol.bibliography {
+  color: #9aa3ad;
+}
+[data-theme="dark"] .home .interests p,
+[data-theme="dark"] .home .about p,
+[data-theme="dark"] .page .post-subtitle {
+  color: #b4bcc5;
+}
+[data-theme="dark"] .home .section,
+[data-theme="dark"] .page-body,
+[data-theme="dark"] .page-body h3,
+[data-theme="dark"] .post-hero,
+[data-theme="dark"] .post-page #bibliography {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+[data-theme="dark"] .page .post-date,
+[data-theme="dark"] .post-hero .post-meta {
+  color: #7d8792;
+}
+[data-theme="dark"] .page .filters button:hover,
+[data-theme="dark"] .page .filters button.active,
+[data-theme="dark"] .page .post-title a:hover,
+[data-theme="dark"] .post-hero .post-meta a:hover {
+  color: #8ab4f8;
+}
+[data-theme="dark"] .post-hero .post-meta a {
+  color: #9aa3ad;
+}
+
+/* Dark mode draws the banner on a canvas, so the film itself is not filtered. */
+[data-theme="dark"] .home .banner.banner-dark video {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  mix-blend-mode: normal;
+  pointer-events: none;
+}
+[data-theme="dark"] .home .banner.banner-dark canvas {
+  display: block;
+}
+
+/* Posts */
+[data-theme="dark"] .post-page .article,
+[data-theme="dark"] .post-page .article h2,
+[data-theme="dark"] .post-page .article h3,
+[data-theme="dark"] .post-page .article h4 {
+  color: #d6d9de;
+}
+[data-theme="dark"] .post-page .article a {
+  color: #8ab4f8;
+}
+[data-theme="dark"] .post-page .article code {
+  background: rgba(255, 255, 255, 0.08);
+}
+[data-theme="dark"] .post-page .article pre.highlight {
+  background: rgba(255, 255, 255, 0.05);
+}
+[data-theme="dark"] .post-page .article table,
+[data-theme="dark"] .post-page .article thead th {
+  border-color: #8a94a0;
+}
+[data-theme="dark"] .post-page .article tbody tr:nth-child(2n) {
+  background: rgba(255, 255, 255, 0.04);
+}
+/* These tables set their own light backgrounds in the post. */
+[data-theme="dark"] .post-page .article .similarity-table,
+[data-theme="dark"] .post-page .article .similarity-table th,
+[data-theme="dark"] .post-page .article .similarity-table td,
+[data-theme="dark"] .post-page .article .perf-tables th,
+[data-theme="dark"] .post-page .article .perf-tables td {
+  border-color: #3a404a;
+  color: #d6d9de;
+}
+[data-theme="dark"] .post-page .article .similarity-table th,
+[data-theme="dark"] .post-page .article .similarity-table td {
+  background: #1c1f26;
+}
+[data-theme="dark"] .post-page .article .similarity-table th,
+[data-theme="dark"] .post-page .article .similarity-table th:first-child,
+[data-theme="dark"] .post-page .article .similarity-table td:first-child,
+[data-theme="dark"] .post-page .article .perf-tables th {
+  background: #242830;
+}
+[data-theme="dark"] .post-page .article .similarity-table tr:nth-child(2n) td:not(:first-child) {
+  background: #20242c;
+}
+[data-theme="dark"] .post-page .article .similarity-table tr + tr td:first-child {
+  border-top-color: #3a404a;
+}
+/* Figures are drawn for a light background, so keep a light card behind them. */
+[data-theme="dark"] .post-page .article img {
+  background: #fbfaf7;
+  border-radius: 4px;
+}
+
+/* Markdown and code highlighting */
+[data-theme="dark"] .markdown-body {
+  color: #d6d9de;
+}
+[data-theme="dark"] .markdown-body a {
+  color: #8ab4f8;
+}
+[data-theme="dark"] .markdown-body blockquote {
+  color: #9aa3ad;
+  border-left-color: #3a404a;
+}
+[data-theme="dark"] .markdown-body hr {
+  background-color: #2a2f37;
+}
+[data-theme="dark"] .markdown-body table tr {
+  background-color: transparent;
+  border-top-color: #3a404a;
+}
+[data-theme="dark"] .markdown-body table tr:nth-child(2n) {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+[data-theme="dark"] .markdown-body table td,
+[data-theme="dark"] .markdown-body table th {
+  border-color: #3a404a;
+}
+[data-theme="dark"] .highlight .c,
+[data-theme="dark"] .highlight .c1,
+[data-theme="dark"] .highlight .cm,
+[data-theme="dark"] .highlight .ch,
+[data-theme="dark"] .highlight .cpf {
+  color: #8b949e;
+}
+[data-theme="dark"] .highlight .k,
+[data-theme="dark"] .highlight .kd,
+[data-theme="dark"] .highlight .kn,
+[data-theme="dark"] .highlight .kr,
+[data-theme="dark"] .highlight .ow {
+  color: #ff7b72;
+}
+[data-theme="dark"] .highlight .s,
+[data-theme="dark"] .highlight .s1,
+[data-theme="dark"] .highlight .s2,
+[data-theme="dark"] .highlight .sb,
+[data-theme="dark"] .highlight .sd {
+  color: #a5d6ff;
+}
+[data-theme="dark"] .highlight .m,
+[data-theme="dark"] .highlight .mi,
+[data-theme="dark"] .highlight .mf,
+[data-theme="dark"] .highlight .nb {
+  color: #79c0ff;
+}
+[data-theme="dark"] .highlight .nf,
+[data-theme="dark"] .highlight .nc {
+  color: #d2a8ff;
+}
+[data-theme="dark"] .highlight .o,
+[data-theme="dark"] .highlight .p {
+  color: #d6d9de;
+}
+[data-theme="dark"] .highlight .gd {
+  color: #f0a8a8;
+  background-color: rgba(248, 81, 73, 0.15);
+}
+[data-theme="dark"] .highlight .gi {
+  color: #9fd8a8;
+  background-color: rgba(63, 185, 80, 0.15);
+}

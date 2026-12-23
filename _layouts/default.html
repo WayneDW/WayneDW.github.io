@@ -1,5 +1,6 @@
 <html>
 <head>
+    {% include theme-init.html %}
     <title>{{ page.title }}</title>
     <meta charset='UTF-8'>
     <meta content='width=device-width, initial-scale=1' name='viewport'/>
@@ -13,6 +14,7 @@
     <link href='/css/markdown.css' rel='stylesheet'/>
     <link href='/css/home.css' rel='stylesheet'/>
     <link href='/css/post.css' rel='stylesheet'/>
+    <link href='/css/dark.css' rel='stylesheet'/>
 
     {% include mathjax.html %}
 </head>
@@ -25,6 +27,7 @@
             {% if page.subtitle %}<p class='subtitle'>{{ page.subtitle }}</p>{% endif %}
             <p class='post-meta'>
                 {{ page.date | date: '%d %B %Y' }}
+                · {% include reading-time.html text=content %}
                 {% for cat in page.categories %} · <a href="/blog/#{{ cat | uri_escape }}">{{ cat }}</a>{% endfor %}
             </p>
         </header>

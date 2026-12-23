@@ -1,0 +1,51 @@
+{%- comment -%}
+  Estimated reading time from the rendered HTML of a post.
+  Prose: 250 words/min. Code: 20 lines/min.
+  Inline math ($...$ or \(...\)): 3 s if short (<= 25 chars), else 8 s.
+  Display math: 15 s if short and one line; otherwise 30 s + 10 s per extra line (up to 6).
+{%- endcomment -%}
+{%- assign parts = include.text | split: '<pre' -%}
+{%- assign prose_html = parts[0] -%}
+{%- assign code_lines = 0 -%}
+{%- for part in parts offset: 1 -%}
+  {%- assign code = part | split: '</pre>' | first -%}
+  {%- assign lines = code | newline_to_br | split: '<br />' | size | minus: 2 -%}
+  {%- assign code_lines = code_lines | plus: lines -%}
+  {%- assign rest = part | split: '</pre>' | last -%}
+  {%- assign prose_html = prose_html | append: rest -%}
+{%- endfor -%}
+
+{%- assign seconds = 0 -%}
+{%- assign blocks = prose_html | split: '\[' -%}
+{%- assign prose_html = blocks[0] -%}
+{%- for block in blocks offset: 1 -%}
+  {%- assign math = block | split: '\]' | first | strip_newlines -%}
+  {%- assign rows = math | split: '\\' | size -%}
+  {%- if math.size <= 80 and rows == 1 -%}
+    {%- assign seconds = seconds | plus: 15 -%}
+  {%- else -%}
+    {%- assign extra = rows | minus: 1 | at_most: 6 | times: 10 | plus: 30 -%}
+    {%- assign seconds = seconds | plus: extra -%}
+  {%- endif -%}
+  {%- assign tail = block | split: '\]' | last -%}
+  {%- assign prose_html = prose_html | append: tail -%}
+{%- endfor -%}
+
+{%- comment -%} Inline math is written either as $...$ or as \(...\). {%- endcomment -%}
+{%- assign prose_html = prose_html | replace: '\(', '$' | replace: '\)', '$' -%}
+{%- assign pieces = prose_html | split: '$' -%}
+{%- assign prose_html = '' -%}
+{%- for piece in pieces -%}
+  {%- assign odd = forloop.index0 | modulo: 2 -%}
+  {%- if odd == 1 and forloop.last == false -%}
+    {%- if piece.size <= 25 -%}{%- assign seconds = seconds | plus: 3 -%}{%- else -%}{%- assign seconds = seconds | plus: 8 -%}{%- endif -%}
+  {%- else -%}
+    {%- assign prose_html = prose_html | append: piece | append: ' ' -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- assign words = prose_html | strip_html | number_of_words -%}
+{%- assign prose_seconds = words | times: 60 | divided_by: 250 -%}
+{%- assign code_seconds = code_lines | at_least: 0 | times: 60 | divided_by: 20 -%}
+{%- assign minutes = seconds | plus: prose_seconds | plus: code_seconds | plus: 59 | divided_by: 60 | at_least: 1 -%}
+{{- minutes }} min read

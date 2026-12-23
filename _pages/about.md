@@ -13,6 +13,50 @@ layout: home
     <source src="/images/odyssey_v4.mp4" type="video/mp4">
   </video>
 </div>
+<script>
+  // CSS filters on a playing video can freeze it after a few seconds.
+  // In dark mode, copy each frame onto a canvas and invert that instead.
+  (function () {
+    var banner = document.querySelector('.banner');
+    var video = banner && banner.querySelector('video');
+    if (!video) return;
+    var canvas = document.createElement('canvas');
+    canvas.setAttribute('aria-hidden', 'true');
+    banner.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+    var poster = new Image();
+    poster.src = video.getAttribute('poster') || '';
+
+    function dark() {
+      return document.documentElement.getAttribute('data-theme') === 'dark';
+    }
+    function paint(source, w, h) {
+      if (!w || !h) return false;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+      if ('filter' in ctx) ctx.filter = 'invert(1) hue-rotate(180deg)';
+      ctx.drawImage(source, 0, 0, w, h);
+      if ('filter' in ctx) ctx.filter = 'none';
+      banner.classList.add('banner-dark');
+      return true;
+    }
+    function frame() {
+      if (dark()) {
+        if (video.readyState >= 2) paint(video, video.videoWidth, video.videoHeight);
+        else if (poster.complete) paint(poster, poster.naturalWidth, poster.naturalHeight);
+      } else {
+        banner.classList.remove('banner-dark');
+      }
+      requestAnimationFrame(frame);
+    }
+    poster.onload = function () {
+      if (dark() && video.readyState < 2) paint(poster, poster.naturalWidth, poster.naturalHeight);
+    };
+    frame();
+  })();
+</script>
 
 
 <!---   The blogger is dedicated to transformer-based options trading and hedging.  -->
