@@ -1,6 +1,6 @@
 ---
-title: 'Three Views of Attention'
-subtitle: How attention connects to optimal transport, policy gradient, and Kalman filter
+title: 'The Many Lives of Attention'
+subtitle: On optimal transport, policy gradients, and Kalman filtering in attention
 date: 2025-10-26
 permalink: /posts/attention_ot/
 categories: [Transformer, RL, Theory]
@@ -238,7 +238,7 @@ A few questions remain from the filtering construction. The approximation does n
 {% raw %}
 ```bibtex
 @misc{deng2025_attention_views,
-  title   ={{Three Views of Attention}},
+  title   ={{The Many Lives of Attention}},
   author  ={Wei Deng},
   journal ={A Sampler's Odyssey},
   year    ={2025},
