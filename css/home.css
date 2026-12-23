@@ -144,10 +144,16 @@
   justify-content: center;
   flex-wrap: wrap;
 }
-.home .links li + li::before {
-  content: '·';
-  color: #9aa5b1;
-  margin: 0 8px;
+.home .links li + li {
+  margin-left: 18px;
+}
+.home .links a,
+.home .links svg {
+  display: block;
+}
+.home .links svg {
+  width: 22px;
+  height: 22px;
 }
 .home .about p {
   font-size: 15px;
