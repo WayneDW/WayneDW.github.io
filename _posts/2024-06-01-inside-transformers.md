@@ -358,6 +358,83 @@ The test loss of a transformer yields a power-law with model size, dataset size,
  -->
 
 
+### Mixture of Experts (MoE)
+
+**Mixture of experts (MoE)** scales model parameters without increasing the computation per token {% cite shazeer2017outrageously %} {% cite fedus2022switch %}. It replaces the feedforward network (FFN) with many smaller experts and activates only a few of them for each token. Despite the name, the experts are not human-like specialists such as finance or medicine.
+
+<figure style="text-align: center;">
+    <img src="/images/deepseekmoe2.png" width="549" height="233" />
+    <figcaption> MoE in DeepSeek-V3 {% cite deepseekv3_2024 %}. </figcaption>
+</figure>
+
+#### Routing
+
+DeepSeekMoE {% cite deepseekv3_2024 %} combines a few shared experts, which every token uses, with routed experts selected by a gate:
+
+$$\begin{align}
+\mathbf{h}'_t
+&= \mathbf{u}_t
++ \sum_{i=1}^{N_s} \mathrm{FFN}^{(s)}_i(\mathbf{u}_t)
++ \sum_{i=1}^{N_r} g_{i,t}\,\mathrm{FFN}^{(r)}_i(\mathbf{u}_t), \notag \\[6pt]
+g_{i,t}
+&= \mathrm{Softmax}\!\left(\mathbf{u}_t^{\top} \mathbf{e}_i \mathrm{ \ with\ topK \ masking} \right), \notag
+\end{align}$$
+
+where $\mathbf{u_t}$ is the hidden state of the $t$-th token after attention. GPT-OSS {% cite openai_gptoss_github %} routes in a similar way, with $z_{i,t} = \mathbf{w}_i^{\top}\,\mathrm{RMSNorm}(\mathbf{x}_t) + b_i$ and $g_{i,t} = \mathrm{Softmax}(z_{i,t} \mathrm{ \ with\ topK \ masking})$.
+
+In GPT-OSS, the MoE layer replaces the MLP block of each Transformer layer. Below is a simplified version that keeps the routing and the expert computation:
+
+```python
+class MLPBlock(nn.Module):
+    def __init__(self, hidden_size, intermediate_size, num_experts, experts_per_token, swiglu_limit):
+        super().__init__()
+        self.num_experts = num_experts
+        self.experts_per_token = experts_per_token
+        self.swiglu_limit = swiglu_limit
+
+        self.norm = RMSNorm(hidden_size) 
+        self.gate = nn.Linear(hidden_size, num_experts)
+
+        # Expert parameters (maybe loaded from checkpoint)
+        self.mlp1_weight = nn.Parameter(torch.empty(num_experts, 2 * intermediate_size, hidden_size))
+        self.mlp1_bias   = nn.Parameter(torch.empty(num_experts, 2 * intermediate_size))
+        self.mlp2_weight = nn.Parameter(torch.empty(num_experts, hidden_size, intermediate_size))
+        self.mlp2_bias   = nn.Parameter(torch.empty(num_experts, hidden_size))
+
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        u = self.norm(x)                              
+        logits = self.gate(u)                          
+
+        topk = torch.topk(logits, k=self.experts_per_token, dim=-1, sorted=True)
+        expert_idx = topk.indices                         
+        expert_w   = F.softmax(topk.values, dim=-1)       
+
+        W1 = self.mlp1_weight[expert_idx]                 # [B, K, 2M, H]
+        b1 = self.mlp1_bias[expert_idx]                   # [B, K, 2M]
+        h  = torch.einsum("bekh,bh->bek", W1, u) + b1     # [B, K, 2M]
+        h  = swiglu(h, limit=self.swiglu_limit)           # [B, K, M]
+
+        W2 = self.mlp2_weight[expert_idx]                 # [B, K, H, M]
+        b2 = self.mlp2_bias[expert_idx]                   # [B, K, H]
+        y  = torch.einsum("bekhm,bekm->bekh", W2, h) + b2 # [B, K, H]
+
+        out = torch.einsum("bekh,bek->bh", y, expert_w)   # [B, H]
+        return x + out
+```
+
+#### Load Balancing
+
+A few experts may receive most tokens. A common remedy is an auxiliary loss that encourages uniform routing {% cite fedus2022switch %}:
+
+$$
+\mathrm{\mathcal{L}_{\text{lb}}
+= \alpha K \sum_{k=1}^K \langle f_k, P_k \rangle,}
+$$
+
+where $\mathrm{f_k}$ is the fraction of tokens routed to expert $k$ and $\mathrm{P_k}$ is the average routing probability for expert $k$ in a batch. Adding noise to the gate {% cite shazeer2017outrageously %} or balancing the assignment with optimal transport {% cite clark2022unified %} serves a similar purpose.
+
+
 <br><br><br>
 
 ### Citation

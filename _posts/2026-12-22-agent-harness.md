@@ -366,95 +366,142 @@ DeepSeek Harness checks each call in its [tool pipeline](https://github.com/deep
 
 ### 4. Agent Skills
 
-A tool schema says how to call a function; a **skill** says how to approach a class of tasks. It consists of instructions plus optional scripts and reference documents.
+Suppose we ask our mini Codex to review a change to `test_calc.py`. The new test passes. Would you approve the change?
 
-#### 4.1 Skills in Codex and DeepSeek
+```diff
+- self.assertEqual(add(2, 3), 5)
++ self.assertEqual(add(2, 0), 2)
+```
 
-**Codex: review-agent** The [review-agent sample](https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/review-agent/SKILL.md) defines how to find and report defects. A condensed version (see the original for the full text):
+Recall that our original implementation of `add` returned `a - b`. The old test caught the bug. The new one passes either way since `2 + 0 = 2 - 0`.
+
+A tool schema tells the model how to call `read_file` or `run_tests`. How do we teach it to look for a regression like this whenever we ask for a code review?
+
+#### 4.1 Anatomy of a Skill
+
+A **skill** is a set of instructions for a class of tasks. Following the [Agent Skills specification](https://agentskills.io/specification), we put each skill in its own directory. The only required file is `SKILL.md`.
+
+Here is a simplified version of Codex's [review-agent](https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/review-agent/SKILL.md), adapted to our example.
 
 ```markdown
 ---
 name: review-agent
-description: Review a proposed change for regressions without editing the code.
+description: Review a proposed code or test change for regressions without editing files.
 ---
 
-# Review Agent
+# Review a change
 
-Review the requested change without modifying files, creating commits, or
-delegating the review to another agent.
+1. Read the diff and inspect the affected code and tests.
+2. For each suspected regression, find a concrete input that demonstrates it.
+3. Report only issues introduced by the change, most severe first.
+   Cite the changed line and explain the impact.
 
-## Review the change
-
-1. Read the applicable `AGENTS.md` instructions.
-2. Inspect the whole diff and enough surrounding code to understand it.
-3. Look for regressions in correctness, security, performance or maintainability.
-4. Check the tests and call sites to confirm that each finding is real.
-
-Flag an issue only if it was introduced by this change, can be demonstrated
-from the code, and the author would probably fix it. Skip speculative concerns,
-pre-existing problems and style nits.
-
-## Write the result
-
-List findings first, ordered by severity, one entry per issue:
-
-`[P1] Finding title - path/to/file.py:line`
-
-followed by a short paragraph on the affected scenario and why it is wrong.
-Use `P0` for release blockers, `P1` for urgent defects, `P2` for ordinary
-defects and `P3` for low-impact issues. If nothing qualifies, say `No findings.`
+If nothing qualifies, say "No findings."
 ```
 
-For example, replacing a cache key `(user_id, query)` with `query` passes a single-user test, but may leak one user's result to another. The skill steers the model toward such evidence, while the harness enforces read-only access separately.
+For the change above, the reviewer might write, “The new test passes even if we restore the subtraction bug. Keep a case with a nonzero second argument.”
 
-**Codex: skill-installer** The [skill-installer sample](https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/skill-installer/SKILL.md) combines instructions with Python scripts: the LLM decides whether to list or install, and the scripts do the work. The two have different side effects and need separate authorization.
+The skill asks for a read-only review. The harness enforces that restriction separately. If we supply the diff in the prompt, the reviewer only needs `read_file`.
 
-**DeepSeek: office** The [Office package](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-office/README.md) shows progressive disclosure of tools: loading the skill also exposes three document tools at the next model request.
+Skills can also include **scripts**, **references** and **assets**. For example, a skill for writing reports might contain the following files.
+
+| File | Purpose |
+|---|---|
+| `report/SKILL.md` | Describe when to use the skill and how to write the report. |
+| `report/references/style.md` | Explain the house style with examples. |
+| `report/scripts/validate.py` | Check the generated document. |
+| `report/assets/template.docx` | Provide a starting document. |
+
+Codex's [skill-installer](https://github.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/skill-installer/SKILL.md) illustrates the division of work. The model decides whether the user wants to list or install skills. Separate Python scripts carry out the two operations.
 
 #### 4.2 Skill Discovery and Progressive Disclosure
 
-Sending every skill in full would waste context, since most are irrelevant to a given task. Instead, the model first sees only a catalog of names and descriptions, taken from the YAML front matter of each `SKILL.md` ([specification](https://agentskills.io/specification)), and loads the full instructions when needed. Once loaded, a skill stays in the context even if the original tool call is compacted away.
+How much of a reporting skill should we send to the model when the user asks us to review `test_calc.py`? A name and a one-line description should suffice.
+
+**Progressive disclosure** gives the model more detail as the task unfolds.
+
+| Level | What the model sees | When |
+|---|---|---|
+| 1. Catalog | Names and descriptions of all skills | At the start of each request |
+| 2. Instructions | The full `SKILL.md` of the selected skill | After `load_skill` |
+| 3. Resources | A reference, template or script output | When a step needs it |
+
+For example, Anthropic's [PDF skill](https://github.com/anthropics/skills/blob/main/skills/pdf/SKILL.md) covers text extraction directly in `SKILL.md`. For a request to fill out a form, it points the model to `FORMS.md`.
+
+Our mini Codex implements the first two levels. We assume the skill files are trusted and well formed. For simplicity, we read every `SKILL.md` into memory at startup and send only the catalog to the model initially.
 
 ```python
+from pathlib import Path
 import yaml   # parse the header of SKILL.md
 
 class Skills:
     def __init__(self, root):
         self.descriptions, self.texts, self.active = {}, {}, {}
         for path in sorted(Path(root).glob("*/SKILL.md")):
-            _, header, text = path.read_text().split("---", 2)
-            meta = yaml.safe_load(header)
-            self.descriptions[meta["name"]] = meta["description"]
-            self.texts[meta["name"]] = text
+            # Split the YAML header from the Markdown instructions.
+            lines = path.read_text(encoding="utf-8").splitlines()
+            end = lines.index("---", 1)
+            meta = yaml.safe_load("\n".join(lines[1:end]))
+            name = meta["name"]
+            self.descriptions[name] = meta["description"]
+            self.texts[name] = "\n".join(lines[end + 1:]).strip()
 
     def index(self):
-        return "\nAvailable skills:\n" + "\n".join(
-            f"{name}: {text}" for name, text in self.descriptions.items())
+        # Level 1. Include the catalog in the system prompt.
+        entries = [f"{name}: {desc}" for name, desc in self.descriptions.items()]
+        return "\nAvailable skills:\n" + "\n".join(entries)
 
     def load_skill(self, name: str):
-        """Load the full instructions of a skill."""
+        """Load a skill from the catalog for the next model call."""
+        # Level 2. Keep the instructions active across steps.
         self.active[name] = self.texts[name]
         return {"loaded": name}
 ```
 
-The three levels can be seen in the layout of a skill directory:
+**Skill triggering.** We expose the loader with `registry.add(skills.load_skill)`. Given the request *Review this change to the tests*, how does the model know which skill to load? It can see only the catalog. This is why we mention test changes in the description, even though the instructions already cover them.
 
-```text
-skills/
-└── office/
-    ├── SKILL.md          # Level 1: name and description, always in the context
-    │                     # Level 2: instructions, loaded by load_skill
-    ├── references/       # Level 3: read only when needed
-    │   ├── word.md
-    │   ├── excel.md
-    │   └── powerpoint.md
-    └── scripts/          # Level 3: run only when needed
-        └── convert.py
+```python
+# Assume the example above is saved as skills/review-agent/SKILL.md.
+# skills = Skills("skills")
+# print(skills.index())              # The model sees the catalog.
+# skills.load_skill("review-agent")  # Simulate the model's tool call.
+# print(list(skills.active))         # ['review-agent']
 ```
 
-Our code covers the first two levels. The third works the same way: `SKILL.md` points to a reference or script, and the model reads or runs it only when the task needs it.
+Why does `load_skill` return only a confirmation? In Section 5, `Context.build` includes the contents of `skills.active` in each request. Even if we later summarize the step that loaded the skill, its instructions remain available.
 
-DeepSeek's [skill subsystem](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) separates discovery, the registry and the loading tool. Codex takes a related catalog-based approach ([docs](https://developers.openai.com/codex/skills)).
+DeepSeek's [skill registry](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) combines local and packaged skills into one catalog. Loading its [office skill](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-office/README.md) makes three document tools available on the next step. Our loader leaves the tool list unchanged.
+
+#### 4.3 Skill Composition
+
+Now suppose we ask the agent to *fix* the original bug in `calc.py`. How does it go from a failing assertion to a verified fix?
+
+In [Superpowers](https://github.com/obra/superpowers), one skill can refer to another. Its debugging skill directs the agent to two other skills, one for reproducing the bug and one for verifying the fix. With the original test in place, a run might look like this.
+
+| Skill | What the agent does | What it learns |
+|---|---|---|
+| [`systematic-debugging`](https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md) | Trace the failure in `test_add` to `calc.py`. | `add(2, 3)` returns `-1` because the code subtracts. |
+| [`test-driven-development`](https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md) | Confirm the existing test fails, then replace `a - b` with `a + b`. | The existing test already reproduces the bug. |
+| [`verification-before-completion`](https://github.com/obra/superpowers/blob/main/skills/verification-before-completion/SKILL.md) | Run the tests again and inspect the result. | The test passes on the edited file. |
+
+Do we need three agents? One agent loop suffices. In our implementation, mentioning a skill by name does not load it automatically. The model still needs to call `load_skill` for each one. Each call adds instructions to `self.active` while the agent keeps the same history.
+
+#### 4.4 Skill Evaluation
+
+Did `review-agent` help us catch the weaker test? We can split the question in two.
+
+**Did the model load the right skill?** Start each request with a fresh `Skills` instance and inspect the tool calls. These two prompts mention the same file but ask for different things.
+
+| User request | Expect `load_skill("review-agent")`? |
+|---|---|
+| Review the change to `test_calc.py` for regressions. | Yes |
+| Explain how to run `test_calc.py` from the command line. | No |
+
+**Did the review improve?** Run the same review in two fresh sessions. Call `skills.load_skill("review-agent")` in one before the first model call. In both sessions, give the model the same diff and only the `read_file` tool. This way, we control which session gets the instructions. Does the reviewer explain why the new test misses the subtraction bug?
+
+Now reverse the diff. Changing `add(2, 0)` back to `add(2, 3)` restores coverage of this bug. A reviewer that flags both changes would catch the regression but also raise a false alarm. Over repeated runs, we can count both correct findings and false alarms.
+
+Anthropic's [skill-creator](https://github.com/anthropics/skills/blob/main/skills/skill-creator/SKILL.md) tests triggering and compares runs with and without a skill. Superpowers' [writing-skills](https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md) applies the same idea to writing instructions. First observe where the agent fails, then write the skill and rerun the case.
 
 
 ### 5. Context Engineering
@@ -740,7 +787,7 @@ session.append("Try patch A")
 session.branch(branch_point)
 session.append("Try patch B")
 
-session.history() # # Active path: 0 → 1 → 3
+session.history() # Active path: 0 → 1 → 3
 ```
 
 Branching changes the conversation history available to the model, while the underlying workspace remains unchanged.
