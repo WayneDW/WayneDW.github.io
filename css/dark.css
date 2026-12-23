@@ -78,7 +78,8 @@
 [data-theme="dark"] .post-page .article,
 [data-theme="dark"] .post-page .article h2,
 [data-theme="dark"] .post-page .article h3,
-[data-theme="dark"] .post-page .article h4 {
+[data-theme="dark"] .post-page .article h4,
+[data-theme="dark"] .post-page .article h5 {
   color: #d6d9de;
 }
 [data-theme="dark"] .post-page .article a {

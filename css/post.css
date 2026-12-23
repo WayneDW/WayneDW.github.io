@@ -50,7 +50,8 @@
 }
 .post-page .article h2,
 .post-page .article h3,
-.post-page .article h4 {
+.post-page .article h4,
+.post-page .article h5 {
   font-family: Georgia, 'Times New Roman', serif;
   font-weight: 600;
   color: #1f2933;
@@ -63,6 +64,10 @@
 .post-page .article h4 {
   font-size: 19px;
   margin: 32px 0 10px;
+}
+.post-page .article h5 {
+  font-size: 17px;
+  margin: 26px 0 8px;
 }
 .post-page .article img {
   max-width: 100%;
