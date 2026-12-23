@@ -87,6 +87,11 @@
 [data-theme="dark"] .post-page .article code {
   background: rgba(255, 255, 255, 0.08);
 }
+/* Inline-code background must not paint each line of a block separately. */
+[data-theme="dark"] .post-page .article pre code {
+  background: none;
+  padding: 0;
+}
 [data-theme="dark"] .post-page .article pre.highlight {
   background: rgba(255, 255, 255, 0.05);
 }
@@ -195,4 +200,45 @@
 [data-theme="dark"] .highlight .gi {
   color: #9fd8a8;
   background-color: rgba(63, 185, 80, 0.15);
+}
+/* BibTeX field names and other names keep light-theme colours unless overridden. */
+[data-theme="dark"] .highlight .na,
+[data-theme="dark"] .highlight .nv,
+[data-theme="dark"] .highlight .vc,
+[data-theme="dark"] .highlight .vg,
+[data-theme="dark"] .highlight .vi,
+[data-theme="dark"] .highlight .vm,
+[data-theme="dark"] .highlight .no {
+  color: #7dcdc4;
+}
+[data-theme="dark"] .highlight .nl,
+[data-theme="dark"] .highlight .nn,
+[data-theme="dark"] .highlight .bp,
+[data-theme="dark"] .highlight .n {
+  color: #d6d9de;
+}
+[data-theme="dark"] .highlight .sh,
+[data-theme="dark"] .highlight .si,
+[data-theme="dark"] .highlight .sa,
+[data-theme="dark"] .highlight .se,
+[data-theme="dark"] .highlight .sx,
+[data-theme="dark"] .highlight .ss,
+[data-theme="dark"] .highlight .sc,
+[data-theme="dark"] .highlight .dl {
+  color: #a5d6ff;
+}
+[data-theme="dark"] .highlight .gp,
+[data-theme="dark"] .highlight .gh,
+[data-theme="dark"] .highlight .gu,
+[data-theme="dark"] .highlight .go {
+  color: #9aa3ad;
+}
+[data-theme="dark"] .highlight .nt,
+[data-theme="dark"] .highlight .kt,
+[data-theme="dark"] .highlight .mh,
+[data-theme="dark"] .highlight .il {
+  color: #79c0ff;
+}
+[data-theme="dark"] .highlight .sr {
+  color: #d2a8ff;
 }
