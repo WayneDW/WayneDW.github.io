@@ -459,89 +459,170 @@ DeepSeek's [skill subsystem](https://github.com/deepseek-ai/deepseek-harness/blo
 
 ### 5. Context Engineering
 
-The **history** records everything that happened; the **context** is the part, or a compressed version, sent to the next model call. As steps accumulate, tool outputs dominate the window. Two common remedies are truncation and compaction.
+Suppose we run 1,000 tests and only `test_add` fails. If the traceback appears halfway through the log, keeping the first and last 1,000 characters may hide the very line we need to fix `calc.py`.
 
-#### 5.1 Truncation and Compaction
+The **history** records what happened. The **context** is what the model sees on its next call. How much of the log should we send? And after we fix the bug and rerun the tests, how much of the *previous* run do we still need?
 
-**Truncation** shortens a single long output. For a test log, we keep the head and tail, which often contain the command and the failing assertion. The full log stays readable through `read_log`.
+#### 5.1 Tool Output Compression
+
+**Filtering.** [RTK](https://github.com/rtk-ai/rtk) uses a [different filter for each command](https://www.rtk-ai.app/docs/resources/what-rtk-covers/). It keeps failures from `pytest`, groups `grep` matches by file, and removes duplicate lines from `docker logs`. We can do something similar for `run_tests` by looking for failed tests and assertions in the `unittest` output.
 
 ```python
 class Context:
     def __init__(self, rules, skills, budget=32000, limit=2000):
+        if limit < 2:
+            raise ValueError("A log page must hold at least one character")
         self.rules, self.skills = rules, skills
-        self.budget, self.limit = budget, limit   # in characters
+        self.budget, self.limit = budget, limit  # in characters
         self.logs = {}
 
-    def shorten(self, message):
+    def filter_tests(self, text):
+        # 1. Parse the serialized tool result.
+        result = json.loads(text)
+        if "output" not in result or "exit_code" not in result:
+            return text
+
+        # 2. Extract failed tests and assertion errors.
+        lines = result["output"].splitlines()
+        errors = [line for line in lines
+                  if line.startswith(("FAIL: ", "ERROR: ", "AssertionError:"))]
+        
+        # 3. Keep the original output if no errors are found.
+        if not errors:
+            return text
+        
+        # 4. Return the exit code and selected error messages.
+        return "\n".join([f"exit_code={result['exit_code']}", *errors])
+```
+
+For the original bug, three lines tell us which test failed and what it observed.
+
+```text
+exit_code=1
+FAIL: test_add (test_calc.TestCalc.test_add)
+AssertionError: -1 != 5
+```
+
+**Truncation and retrieval.** We filter long test logs first. For other tools, or if the filtered log is still too long, we keep the head and tail. In either case, `read_log` lets us recover the original output one page at a time.
+
+```python
+    # class Context (continued)
+    def shorten(self, message, name=None):
         text = message.get("content", "")
-        # Only truncate tool messages if the context is too long
-        if message["role"] != "tool" or len(text) <= self.limit:
+        if message["role"] != "tool" or name == "read_log" or len(text) <= self.limit:
             return message
-        log_id, half = message["tool_call_id"], self.limit // 2
-        # Save the full log.
-        self.logs[log_id] = text
-        note = f"\n... shortened, see read_log({log_id!r}, start) ...\n"
-        # Example: 10,000 characters, limit = 2,000
-        # Original: [Head 1,000 | Middle 8,000 | Tail 1,000]
-        # Context:  [Head 1,000 | read_log hint | Tail 1,000]
-        # The full output remains accessible via read_log.
-        return {**message, "content": text[:half] + note + text[-half:]}
+
+        log_id = message["tool_call_id"]
+        self.logs[log_id] = text  # save before filtering
+        if name == "run_tests":
+            text = self.filter_tests(text)
+
+        hint = f"Full output: read_log({log_id!r}, start=0)"
+        if len(text) > self.limit:
+            # 10,000 chars → first 1,000 + hint + last 1,000
+            half = self.limit // 2
+            text = text[:half] + f"\n... {hint} ...\n" + text[-half:]
+        else:
+            text += "\n" + hint
+        return {**message, "content": text}
 
     def read_log(self, log_id: str, start: int):
-        """Read part of a shortened tool output, from a character offset."""
+        """Retrieve part of the original tool output."""
+        # For a 10,000-character log with limit=2,000,
+        # read_log('abc', 1000) returns the original characters [1000:2000].
         return self.logs[log_id][start:start + self.limit // 2]
 ```
 
-**Compaction** replaces older steps with a summary. Ours keeps the first 100 characters of each result, enough for a file revision or an exit code. Real harnesses usually ask an LLM to write the summary, which can also preserve the reasoning behind earlier decisions.
+The offset refers to the original serialized result. Our log lives in memory for the lifetime of this `Context`. RTK's optional [proxy compression](https://www.rtk-ai.app/docs/proxy/compression/) uses a similar preview and retrieval mechanism.
+
+#### 5.2 History Compaction and Context Construction
+
+**Compaction.** Even short tool results accumulate over a long turn. Suppose we have six steps but only enough room for the three most recent ones. We summarize the first three and keep the remaining three. For simplicity, the summary retains the first 100 characters of each of the last eight tool results from the older steps.
 
 ```python
     # class Context (continued)
+    # Context Construction (6 steps, cut=3)
+    #
+    # System Prompt       → Keep
+    # User Task           → Keep
+    # Loaded Skills       → Keep
+    # S1, S2, S3          → Summarize
+    # S4, S5, S6          → Keep
+    def tool_names(self, message):
+        return {call["id"]: call["function"]["name"]
+                for call in message.get("tool_calls") or []}
+
     def summarize(self, steps):
-        lines = ["Earlier steps:"]
+        lines = []
         for message, *results in steps:
-            for call, result in zip(message["tool_calls"], results):
-                name = call["function"]["name"]
-                # Record a compact tool execution log.
-                lines.append(f"{name}: {result['content'][:100]}") 
-        return "\n".join(lines)
+            names = self.tool_names(message)
+            for result in results:
+                name = names[result["tool_call_id"]]
+                lines.append(f"{name}: {result['content'][:100]}")
+        return "Earlier tool results (last 8):\n" + "\n".join(lines[-8:])
 ```
 
-To build the context, we keep the most recent steps in full, as many as the budget allows, and summarize the rest. The rules, task and loaded skills are always kept.
+This summary is a short execution log. We could also ask an LLM to summarize why we tried a patch and what remains unresolved.
+
+**Context construction.** We first try to fit all steps after shortening their tool outputs. If the request is too large, we move the oldest step into the summary and try again. Each model reply stays with all its tool results.
 
 ```python
     # class Context (continued)
-    # Context = System Prompt + User Task + Loaded Skills
-    #         + Summary of Older Steps + Recent Steps
     def build(self, task, steps):
-        # 1. Always keep the rules, task and loaded skills.
+        # Context = rules + skill catalog + task + active skills
+        #         + summary of older steps + recent steps
+
+        # 1. Build the fixed part of the request.
         head = [{"role": "system", "content": self.rules + self.skills.index()},
                 {"role": "user", "content": task}]
         for text in self.skills.active.values():
             head.append({"role": "user", "content": text})
 
-        # 2. Add steps from the newest backwards until the budget is full.
-        # Use character counts instead of token for simplicity, ignoring tool schemas.
-        recent, used = [], len(json.dumps(head))
-        for step in reversed(steps):
-            step = [self.shorten(message) for message in step]
-            used += len(json.dumps(step))
-            if recent and used > self.budget:
-                break
-            recent.insert(0, step)
+        # 2. Match each result to its tool by call ID.
+        blocks = []
+        for message, *results in steps:
+            names = self.tool_names(message)
+            # Shorten each tool result using its tool-specific filter.
+            outputs = [self.shorten(r, names[r["tool_call_id"]]) for r in results]
+            blocks.append([message, *outputs])
 
-        # 3. Summarize the steps that did not fit.
-        older = steps[:len(steps) - len(recent)]
-        if older:
-            head.append({"role": "user", "content": self.summarize(older)})
-        return head + sum(recent, [])
+        # 3. Gradually compact older steps until the context fits.
+        for cut in range(max(1, len(blocks))):
+            messages = head.copy()
+            # Summarize older steps.
+            if cut:
+                summary = self.summarize(blocks[:cut])
+                messages.append({"role": "user", "content": summary})
+
+            # Keep recent steps together with their tool results.
+            for block in blocks[cut:]:
+                messages.extend(block)
+
+            # Stop once the context fits the budget.
+            if len(json.dumps(messages)) <= self.budget:
+                return messages
+        raise ValueError("Context budget too small for the required messages")
 ```
 
-DeepSeek separates the compaction trigger from the summarization itself ([compaction](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/README.md)). In Codex, [history.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/context_manager/history.rs) holds the history used by the turn loop.
+For simplicity, we count characters in the serialized messages. A token budget also needs to account for tool schemas, message framing and space for the reply. We try each cut in turn since our example has only a few steps. If even the required messages exceed the budget, we raise an error.
 
-#### 5.2 Prompt Caching
+DeepSeek Harness separates [when to compact from how to summarize](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/README.md). In Codex, [history.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/context_manager/history.rs) manages the conversation history used by the turn loop.
 
+#### 5.3 Prompt Caching
 
-Providers can reuse [KV cache](https://www.weideng.org/posts/inside_transformers/) across requests with identical prompt prefixes. Stable components (tools, rules, and task) should therefore come first and remain in a fixed order. Appending new steps preserves the cached prefix, while reordering tools, compacting history, or inserting skill instructions can invalidate it. See [Unrolling the Codex Agent Loop](https://openai.com/index/unrolling-the-codex-agent-loop/). for more details.
+Providers can reuse the [KV cache](https://www.weideng.org/posts/inside_transformers/) across requests that share an identical prompt prefix. How much of this prefix survives compaction? Let S1, S2, etc. denote steps and assume the tools and skills remain unchanged.
+
+| Call | Shared prefix with the previous call | New suffix |
+|---|---|---|
+| 1 | – | Rules, Task, S1, S2 |
+| 2 | Rules, Task, S1, S2 | S3 |
+| 3 | Rules, Task | Summary(S1, S2), S3, S4 |
+
+Call 2 simply appends S3 to the previous prompt. After compaction, Call 3 shares only the rules and task with Call 2. Although S3 remains unchanged, its preceding tokens have changed, so its KV states must be recomputed.
+
+Cache-Stable Compression. Shortening the same tool output differently across model calls can invalidate the cached prefix. We therefore use a fixed truncation limit and preserve the original call ID in read_log. RTK follows a similar principle by requiring its proxy rules to be cache-stable.
+
+Tool order matters too. In [Unrolling the Codex Agent Loop](https://openai.com/index/unrolling-the-codex-agent-loop/), the Codex team describes how listing the same MCP tools in different orders caused cache misses. 
 
 
 ### 6. Session Management
@@ -648,12 +729,10 @@ class SessionTree:
 # Session Tree
 #
 # [0] Inspect calc.py
-#   └── [1] Identify the bug (branch point)
+#   └── [1] Identify the bug
 #         ├── [2] Try patch A
-#         └── [3] Try patch B (active leaf)
-#
-# Both branches are preserved, but only the active
-# path (0 → 1 → 3) enters the model's context.
+#         └── [3] Try patch B (active)
+
 session = SessionTree()
 session.append("Inspect calc.py")
 branch_point = session.append("Identify the bug")
@@ -661,12 +740,10 @@ session.append("Try patch A")
 session.branch(branch_point)
 session.append("Try patch B")
 
-session.history()
-# ['Inspect calc.py', 'Identify the bug', 'Try patch B']
-# Patch A remains in the tree.
+session.history() # # Active path: 0 → 1 → 3
 ```
 
-Branching changes the conversation history available to the model. Exploring multiple patches concurrently also requires workspace isolation, e.g., through [Git worktrees](https://git-scm.com/docs/git-worktree).
+Branching changes the conversation history available to the model, while the underlying workspace remains unchanged.
 
 
 ### 7. Memory Management (TODO)
