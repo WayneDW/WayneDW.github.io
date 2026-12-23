@@ -218,19 +218,11 @@ makes the transformer filter $$\eta$$-close to the Kalman filter. The same tempe
 Two consequences follow from this construction. The Kalman approximation does not need a positional embedding: the tokens already carry the state and the observation. The argument above also does not use the order of the earlier tokens, only their distances to the current prediction. Whether a permutation of that history leaves the estimate unchanged is a separate question. The construction uses one head; it does not explain why a trained transformer uses several.
 
 
-## How the Three Views Meet
+## The Common Thread
 
-The three views are not three models. They are three statements about one softmax.
+Optimal transport tells us how attention chooses its weights. Policy gradient tells us how it learns to change them. Kalman filtering shows us what those weights can compute.
 
-The transport view identifies the forward weights. With cost $$-QK^{\intercal}$$ and entropy weight $$\sqrt{d}$$, the optimal one-sided coupling is the attention matrix. ALiBi and a KL prior change the cost, and the same calculation returns a biased softmax.
-
-The policy-gradient view begins after the forward pass. The row $$\mathrm{u}$$ is already a distribution, so the loss gradient with respect to the scores is $$\frac{u_j}{\varepsilon}(g_j-E_u[g])$$. Optimal transport says which distribution the head chose. Policy gradient says how a scalar loss changes the choice.
-
-The filtering view asks what those weights can represent. Once the query and key features lift a squared distance, the softmax is a Gaussian kernel smoother. On a stable linear Gaussian model, a large enough inverse temperature keeps that smoother within $$\eta$$ of the Kalman estimate. The transport temperature and the filter temperature play the same role: they decide whether the row stays spread out or concentrates on one key. The Kalman argument says which estimator that distribution can imitate.
-
-Each statement has a limited scope. The transport identity uses a separate simplex for each query, not a coupling with two fixed marginals. The Kalman result is an approximation for a linear Gaussian filter, not a claim that a language model is a Kalman filter. The policy-gradient identity is the softmax Jacobian written as an advantage; it does not turn attention training into interaction with an environment.
-
-A few questions remain from the filtering construction. The approximation does not need positional embeddings. The multi-head mechanism is outside the one-head argument. And the backward pass of the filter, like the backward pass of ordinary attention, is still the policy-gradient identity above: the smoother is trained by reinforcing the tokens whose values reduce the loss.
+Perhaps the most remarkable feature of attention is how much mathematics lies behind something as simple as a weighted average.
 
 
 ### Citation
