@@ -1,7 +1,7 @@
 ---
 title: 'Inside the Agent Harness'
-subtitle: Documenting my learning notes on a mini Codex agent
-date: 2026-12-22
+subtitle: Learning notes on a mini Codex agent
+date: 2026-12-25
 permalink: /posts/agent-harness/
 categories: [Agent]
 ---
@@ -26,7 +26,7 @@ After studying [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harnes
 | [Session Management](#6-session-management-todo) | [session-persistence](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-persistence/README.md) | [rollout.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/rollout.rs) | [Pi](https://github.com/earendil-works/pi) |
 | [Memory Management](#7-memory-management) | – | [memories](https://github.com/openai/codex/blob/main/codex-rs/memories/README.md) | [Claude-Mem](https://github.com/thedotmack/claude-mem) · [Hindsight](https://github.com/hindsightai/hindsight) · [Mem0](https://github.com/mem0ai/mem0) · [MemPalace](https://github.com/MemPalace/mempalace) |
 | **Part III. Planning and Coordination** | | | |
-| [Planning and Task Management](#8-planning-and-task-management-todo) | [tool-todo](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/todo/tool-todo/README.md) | [plan_spec.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/plan_spec.rs) | [Superpowers](https://github.com/obra/superpowers) · [Agency Agents](https://github.com/msitarzewski/agency-agents) · [DeerFlow](https://github.com/bytedance/deer-flow) |
+| [Planning and Task Management](#8-planning-and-task-management) | [plan-mode](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/plan/plan-mode/README.md) · [tool-todo](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/todo/tool-todo/README.md) | [plan_spec.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/plan_spec.rs) | [Superpowers](https://github.com/obra/superpowers) · [Agency Agents](https://github.com/msitarzewski/agency-agents) · [DeerFlow](https://github.com/bytedance/deer-flow) |
 | [Multi-Agent Orchestration](#9-multi-agent-orchestration-todo) | [subagent](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md) | [multi_agents_spec.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/multi_agents_spec.rs) | [Superpowers](https://github.com/obra/superpowers) · [MiroFish](https://github.com/666ghj/MiroFish) · [DeerFlow](https://github.com/bytedance/deer-flow) · [Ruflo](https://github.com/ruvnet/ruflo) · [MetaGPT](https://github.com/FoundationAgents/MetaGPT) · [CrewAI](https://github.com/crewAIInc/crewAI) · [AutoGen](https://github.com/microsoft/autogen) |
 | **Part IV. Evaluation** | | | |
 | [Evaluation and Observability](#10-evaluation-and-observability-todo) | [session-telemetry](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry/README.md) | [rollout-trace](https://github.com/openai/codex/blob/main/codex-rs/rollout-trace/README.md) | – |
@@ -1490,70 +1490,200 @@ For each strategy, measure task accuracy, total input tokens and end-to-end late
 ## Part III. Planning and Coordination
 
 
-### 8. Planning and Task Management (TODO)
+### 8. Planning and Task Management
 
-Our original test checks `add(2, 3)`. Suppose we now want both a fix and a regression test. If we fix the code first and the new test passes, how do we know that the test would have caught the bug?
-
-#### 8.1 Task Dependencies
-
-We can run the new test against the old code first. The failure should come from the expected assertion, since a syntax error in the test would also give a nonzero exit code. Such ordering constraints form a plan.
+Both tests pass. Are we done?
 
 ```python
-# Each task lists its prerequisites.
-dependencies = {
-    "inspect": set(),
-    "write_test": {"inspect"},
-    "reproduce": {"write_test"},
-    "patch": {"reproduce"},
-    "verify": {"patch"},
-    "review": {"patch"},
+assert add(2, 3) == 5
+assert multiply(3, 1) == 3
+```
+
+Recall the two bugs from Section 7. The old `add` returned `a - b`, and the old `multiply` simply returned `a`. Suppose we give our mini Codex the following task.
+
+> Add a regression test for each bug. Show that each test catches the original bug. Keep the existing tests and leave `calc.py` unchanged.
+
+The first assertion catches the subtraction bug. The second passes even if we put the multiplication bug back.
+
+#### 8.1 What makes a good plan?
+
+If we only want to know what `add(2, 3)` returns, one tool call will do. Here we need to verify two fixes and preserve the existing coverage. How should we split the work?
+
+**Task decomposition.** We can give the model a short planning prompt along with the user request and the contents of `test_calc.py`.
+
+```text
+Group the work into tasks we can verify independently.
+For each task, list its prerequisites and the result we expect.
+Which user requirements would a passing test suite leave unchecked?
+```
+
+Here is one possible plan. A single task may take several model calls and tool calls.
+
+| Task | What counts as done? |
+|---|---|
+| Test `add` | The assertion fails on subtraction and passes on addition. |
+| Test `multiply` | The assertion fails when the function returns its first argument and passes on multiplication. |
+| Run the suite | All tests pass on the current revision. |
+| Review the diff | The original assertions are still present and only the test file changed. |
+
+[Agency Agents](https://github.com/msitarzewski/agency-agents/blob/main/project-management/project-manager-senior.md) asks its project manager to give each task testable acceptance criteria. [Superpowers](https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md) pairs each verification command with its expected output.
+
+**Plan review.** How can we run a test on the old code without editing `calc.py`? We can use a separate checkout for the old revision. If the user wants to review this approach first, the agent can present it before editing any files.
+
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/plan/plan-mode/README.md) presents the proposed plan through `exit_plan_mode`. The user can approve it or request changes. Its planning instructions leave the tools available, so we enforce file permissions separately, as in Section 3.
+
+#### 8.2 How do we track progress?
+
+**Progress updates.** We have checked `add` and just started on `multiply`. What should the user see? Here is the `plan` field of a Codex [`update_plan` call](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/plan_spec.rs).
+
+```json
+[
+  {"step": "Verify the addition test",       "status": "completed"},
+  {"step": "Verify the multiplication test", "status": "in_progress"},
+  {"step": "Run the suite",                  "status": "pending"},
+  {"step": "Review the diff",                "status": "pending"}
+]
+```
+
+When is the checklist available, and what happens to it between turns?
+
+| Harness | How does the agent report progress? |
+|---|---|
+| [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/plan.rs) | `update_plan` emits a progress update. The handler rejects this call in Plan Mode. |
+| [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/todo/tool-todo/README.md) | `todo_write` replaces the agent's whole list. The latest list survives reopening the session. |
+| [DeerFlow](https://github.com/bytedance/deer-flow/blob/main/backend/packages/harness/deerflow/agents/lead_agent/agent.py) | Plan Mode enables `write_todos`. The instructions distinguish work that is blocked from work waiting on a user or external resource. |
+
+The checklist records what the model reports. If it marks both cases as `completed`, how can the harness tell that the second one still needs work?
+
+#### 8.3 Which tasks are ready?
+
+**Acceptance checks.** For simplicity, we represent the two revisions with Python functions. Each case contains the old and current implementations, the input and the expected result.
+
+```python
+cases = {
+    "add":      (lambda a, b: a - b, lambda a, b: a + b, (2, 3), 5),
+    "multiply": (lambda a, b: a,     lambda a, b: a * b, (3, 1), 3),
 }
 
-class Plan:
-    def __init__(self, dependencies):
-        self.dependencies = dependencies
-        self.done = set()
+def check(case):
+    old, current, args, expected = case
+    before, after = old(*args), current(*args)
+    caught = before != expected and after == expected
+    return before, after, caught
 
-    def ready(self):
-        return [task for task, deps in self.dependencies.items()
-                if task not in self.done and deps <= self.done]
-
-    def complete(self, task):
-        if task not in self.ready():
-            raise ValueError(f"Task is not ready: {task}")
-        self.done.add(task)
+print(check(cases["add"]))       # (-1, 5, True)
+print(check(cases["multiply"]))  # (3, 3, False)
 ```
 
-A plan is most useful when the order is only partly specified. Once the patch is done, the review can inspect the diff while the tests run.
+We supply the expected values independently. With a real test runner we would also check which assertion failed. An import error can give us a nonzero exit code before the test even runs.
+
+**Task dependencies.** The two cases can be checked independently. For this example, we wait until both checks pass before running the full suite or reviewing the diff. We can then do those two tasks in either order.
 
 ```python
-# plan = Plan(dependencies)
-# for task in ["inspect", "write_test", "reproduce", "patch"]:
-#     plan.complete(task)      # the host has checked the evidence for each
-# plan.ready()                 # ['verify', 'review']
+requires = {
+    "add":      set(),
+    "multiply": set(),
+    "suite":    {"add", "multiply"},
+    "review":   {"add", "multiply"},
+    "report":   {"suite", "review"},
+}
+
+def ready(done):
+    return [task for task, deps in requires.items()
+            if task not in done and deps <= done]
+
+def verified_cases():
+    return {name for name, case in cases.items() if check(case)[2]}
+
+done = verified_cases()
+print(ready(done))  # ['multiply']
 ```
 
-#### 8.2 Replanning
+This small dependency graph is our addition to the checklist. The model proposes the work. The harness checks the results and computes which tasks are ready. A task can be ready while its status is still `pending`.
 
-Suppose the reviewer finds a second bug. A new patch invalidates both the test result and the review of the previous patch, so we reopen the affected tasks by following their dependencies.
+#### 8.4 When should we revise the plan?
+
+Running `multiply(3, 1)` again will give us the same result. The observation tells us what to change. For which inputs does the faulty implementation agree with the correct one?
+
+$$\begin{align}
+ab = a \quad\Longleftrightarrow\quad a = 0 \text{ or } b = 1.\notag
+\end{align}$$
+
+For integer inputs, `(3, 2)` avoids both cases. We keep the addition test and revise the multiplication test.
 
 ```python
-def reopen(plan, task):
-    plan.done.discard(task)
-    for child, deps in plan.dependencies.items():
-        if task in deps and child in plan.done:
-            reopen(plan, child)
+old, current, _, _ = cases["multiply"]
+cases["multiply"] = (old, current, (3, 2), 6)
 
-# reopen(plan, "patch")
-# plan.ready()                 # ['patch']
+print(check(cases["multiply"]))  # (3, 6, True)
+done = verified_cases()
+print(ready(done))               # ['suite', 'review']
 ```
 
-This example assumes that the dependencies form no cycle. The model can propose the tasks, and the harness computes which ones are ready. Codex lets the model maintain a plan with `update_plan`, and DeepSeek Harness provides a [todo list](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/todo/tool-todo/README.md) that survives across turns. [Beads](https://github.com/gastownhall/beads) takes the idea further with persistent issues and dependencies.
+**Retry or replan?** The next step depends on what went wrong.
+
+| Observation | Next step |
+|---|---|
+| The test worker disconnected. | Retry the same check on the same revision if it is safe to do so. |
+| The test passed on both versions. | Choose an input that exposes the bug. |
+| The old revision is unavailable. | Mark reproduction as blocked and record what is missing. |
+| We need the user to choose which release to support. | Record the question and wait for the answer. |
+
+**Replanning.** Suppose the suite passes, but the reviewer notices that we replaced the old `add(2, 0)` case. We add a task to restore it and reopen both checks. As in Section 7.3, a change can invalidate downstream results.
+
+```python
+def reopen(task, done):
+    # Assume the dependency graph is acyclic.
+    done.discard(task)
+    for child, deps in requires.items():
+        if task in deps and child in done:
+            reopen(child, done)
+
+# Suppose the harness verified the suite on the first patch.
+done.add("suite")
+requires["restore_zero"] = set()
+for task in ("suite", "review"):
+    requires[task].add("restore_zero")
+    reopen(task, done)
+
+print(ready(done))  # ['restore_zero']
+# Once restore_zero is verified, ready(done) returns ['suite', 'review'].
+```
+
+**Resuming work.** If we stop here, a useful checkpoint records the new task and why it exists. [Superpowers](https://github.com/obra/superpowers/blob/main/skills/executing-plans/SKILL.md) keeps a separate execution ledger. In our example, we could save the following alongside the session from Section 6.
+
+| Task | Evidence | Next action |
+|---|---|---|
+| `add`, `multiply` | Both cases distinguish the two implementations. | Keep if the cases and implementations are unchanged. |
+| `restore_zero` | The diff removed `add(2, 0)`. | Restore it alongside `add(2, 3)`. |
+| `suite`, `review` | Earlier results cover the previous diff. | Check the revised patch. |
+
+Save the patch revision with the checkpoint and compare it with the workspace on resume. The `done` set alone cannot tell us which patch passed.
+
+#### 8.5 Beyond Task Management
+
+Our dependency graph tells us which tasks are ready. How do we choose the next action within a task?
+
+Suppose we can run the old `multiply` but cannot read its source. It might multiply correctly, return just `a`, or add the two inputs. Which input should we try first?
+
+| Input | Correct product | Returns `a` | Returns `a + b` |
+|---|---:|---:|---:|
+| `(3, 1)` | 3 | 3 | 4 |
+| `(2, 2)` | 4 | 2 | 4 |
+| `(3, 2)` | 6 | 3 | 5 |
+
+With `(3, 2)`, a single call distinguishes all three implementations. If we try `(2, 2)` and get `4`, we still need another call.
+
+**Search-based planning.** Here we can enumerate the possibilities by hand. For a harder bug, each observation may suggest several new hypotheses and tests. [Tree of Thoughts](https://arxiv.org/abs/2305.10601) explores alternative reasoning paths and evaluates intermediate steps. [Language Agent Tree Search](https://proceedings.mlr.press/v235/zhou24r.html) uses Monte Carlo tree search (MCTS) to balance exploring new branches with revisiting promising ones. Feedback from a tool call can change which branch we pursue next.
+
+**Learning to plan.** Suppose we solve thousands of similar debugging tasks. We could reward a correct diagnosis and charge a small cost per tool call. A policy can learn which test to try next, and a value function can estimate the expected return from the evidence so far. Search and learning can work together. [MuZero](https://arxiv.org/abs/1911.08265), for example, uses a learned model to guide tree search in games.
+
+So far one agent has handled the entire plan. What if we want two independent reviews of the same patch, one checking the arithmetic and the other looking for missing tests?
 
 
 ### 9. Multi-Agent Orchestration (TODO)
 
-In Tool Engineering, we ran two `read_file` calls in parallel. What if we want two independent reviews of the same patch, one checking the arithmetic and the other looking for a missing test case? Each review may take several model calls.
+Section 8 ended by asking for two independent reviews of the same patch. In Tool Engineering, we ran two `read_file` calls in parallel inside one context. Each review here may take several model calls, so each reviewer needs a context of its own.
 
 #### 9.1 Subagents and Context Isolation
 
@@ -1677,7 +1807,7 @@ Codex records traces through [OpenTelemetry](https://github.com/openai/codex/blo
 
 ## Putting the Modules Together
 
-The original repair already comes with a failing test. We keep the test file read-only and use a shorter plan. The host checks the patch and runs the two reviews on the same revision. The reviews are advisory, so we report them separately from the test verdict.
+The original repair already comes with a failing test. We keep the test file read-only and use a shorter dependency graph than in Section 8. The host checks the patch and runs the two reviews on the same revision. The reviews are advisory, so we report them separately from the test verdict.
 
 ```python
 from difflib import unified_diff
@@ -1703,21 +1833,23 @@ def solve(task, sample, workspace, skills, session, memory, budget=32000):
             "seconds": perf_counter() - start}
 
 def repair(make_sample, workspace, skill_root, session, memory):
-    plan = Plan({"patch": set(), "verify": {"patch"}, "review": {"patch"}})
+    requires = {"patch": set(), "verify": {"patch"}, "review": {"patch"}}
+    done = set()
     before = workspace.read_file("calc.py")["text"]
     row = solve("Fix add in calc.py and run the tests.", make_sample(),
                 workspace, Skills(skill_root), session, memory)
     after = workspace.read_file("calc.py")["text"]
     if before != after:
-        plan.complete("patch")
+        done.add("patch")
         if row["verdict"] == "passed":
-            plan.complete("verify")
+            done.add("verify")
         diff = "".join(unified_diff(before.splitlines(True), after.splitlines(True),
                                     "old/calc.py", "new/calc.py"))
         row["reviews"] = review_patch(diff, make_sample, workspace, skill_root)
         if all(r != "Review incomplete." for r in row["reviews"].values()):
-            plan.complete("review")
-    row["pending"] = sorted(set(plan.dependencies) - plan.done)
+            done.add("review")
+    row["pending"] = sorted(task for task, deps in requires.items()
+                            if task not in done)
     return row
 ```
 
