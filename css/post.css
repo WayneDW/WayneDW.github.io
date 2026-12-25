@@ -73,6 +73,19 @@
   max-width: 100%;
   height: auto;
 }
+.post-page .article .mermaid-diagram {
+  margin: 1.2em 0 1.6em;
+  text-align: center;
+  overflow-x: auto;
+}
+.post-page .article .mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+}
+.post-page .article .mermaid-compact {
+  max-width: 280px;
+  margin: 0.8em auto 1.2em;
+}
 .post-page .article figcaption {
   font-size: 14px;
   color: #66717e;

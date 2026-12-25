@@ -29,7 +29,7 @@ After studying [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harnes
 | [Planning and Task Management](#8-planning-and-task-management) | [plan-mode](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/plan/plan-mode/README.md) · [tool-todo](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/todo/tool-todo/README.md) | [plan_spec.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/plan_spec.rs) | [Superpowers](https://github.com/obra/superpowers) · [Agency Agents](https://github.com/msitarzewski/agency-agents) · [DeerFlow](https://github.com/bytedance/deer-flow) |
 | [Multi-Agent Orchestration](#9-multi-agent-orchestration-todo) | [subagent](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md) | [multi_agents_spec.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/multi_agents_spec.rs) | [Superpowers](https://github.com/obra/superpowers) · [MiroFish](https://github.com/666ghj/MiroFish) · [DeerFlow](https://github.com/bytedance/deer-flow) · [Ruflo](https://github.com/ruvnet/ruflo) · [MetaGPT](https://github.com/FoundationAgents/MetaGPT) · [CrewAI](https://github.com/crewAIInc/crewAI) · [AutoGen](https://github.com/microsoft/autogen) |
 | **Part IV. Evaluation** | | | |
-| [Evaluation and Observability](#10-evaluation-and-observability-todo) | [session-telemetry](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry/README.md) | [rollout-trace](https://github.com/openai/codex/blob/main/codex-rs/rollout-trace/README.md) | – |
+| [Evaluation and Observability](#10-evaluation-and-observability) | [session-telemetry](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry/README.md) | [rollout-trace](https://github.com/openai/codex/blob/main/codex-rs/rollout-trace/README.md) | – |
 
 The Python code is written for learning. It keeps the ideas and leaves out what a production harness needs around them, such as async I/O, timeouts and retries. It needs Python 3.12+ and PyYAML; the blocks build on each other in order.
 
@@ -830,7 +830,7 @@ $$\begin{align}
 \mathrm{a + b = a - b \quad\Longleftrightarrow\quad b = 0}.\notag
 \end{align}$$
 
-The same repair gives us three kinds of memory.
+The same repair gives us three kinds of memory. A regression test checks whether a previously fixed bug reappears after a code change.
 
 | Memory | Question | Example |
 |---|---|---|
@@ -1528,7 +1528,13 @@ Here is one possible plan. A single task may take several model calls and tool c
 
 [Agency Agents](https://github.com/msitarzewski/agency-agents/blob/main/project-management/project-manager-senior.md) asks its project manager to give each task testable acceptance criteria. [Superpowers](https://github.com/obra/superpowers/blob/main/skills/writing-plans/SKILL.md) pairs each verification command with its expected output.
 
-**Plan review.** How can we run a test on the old code without editing `calc.py`? We can use a separate checkout for the old revision. If the user wants to review this approach first, the agent can present it before editing any files.
+**Plan review.** Before execution, the agent can present its plan for user approval.
+
+- [ ] Add regression tests for `add` and `multiply`.
+- [ ] Run the tests on both the old and current implementations.
+- [ ] Verify that `calc.py` remains unchanged.
+
+The user can approve the plan or request changes before execution.
 
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/plan/plan-mode/README.md) presents the proposed plan through `exit_plan_mode`. The user can approve it or request changes. Its planning instructions leave the tools available, so we enforce file permissions separately, as in Section 3.
 
@@ -1601,6 +1607,18 @@ print(ready(done))  # ['multiply']
 
 This small dependency graph is our addition to the checklist. The model proposes the work. The harness checks the results and computes which tasks are ready. A task can be ready while its status is still `pending`.
 
+```mermaid
+flowchart TD
+    A["add · Completed"] --> C["suite · Blocked"]
+    B["multiply · Ready"] --> C
+    A --> D["review · Blocked"]
+    B --> D
+    C --> E["report · Blocked"]
+    D --> E
+    style A fill:#dcfce7,stroke:#16a34a,color:#166534
+    style B fill:#fef3c7,stroke:#d97706,color:#92400e
+```
+
 #### 8.4 When should we revise the plan?
 
 Running `multiply(3, 1)` again will give us the same result. The observation tells us what to change. For which inputs does the faulty implementation agree with the correct one?
@@ -1672,11 +1690,33 @@ Suppose we can run the old `multiply` but cannot read its source. It might multi
 | `(2, 2)` | 4 | 2 | 4 |
 | `(3, 2)` | 6 | 3 | 5 |
 
-With `(3, 2)`, a single call distinguishes all three implementations. If we try `(2, 2)` and get `4`, we still need another call.
+A single call to `multiply(3, 2)` distinguishes all three possibilities. What if we try `(2, 2)` first? A result of `2` identifies the bug immediately. A result of `4` leaves two possibilities. We can then try `(3, 1)` to tell multiplication from addition.
 
-**Search-based planning.** Here we can enumerate the possibilities by hand. For a harder bug, each observation may suggest several new hypotheses and tests. [Tree of Thoughts](https://arxiv.org/abs/2305.10601) explores alternative reasoning paths and evaluates intermediate steps. [Language Agent Tree Search](https://proceedings.mlr.press/v235/zhou24r.html) uses Monte Carlo tree search (MCTS) to balance exploring new branches with revisiting promising ones. Feedback from a tool call can change which branch we pursue next.
+**Search-based planning.** Each branch now describes a sequence of tests and observations. With three hypotheses we can inspect the whole tree. With hundreds of possible tests, which branches deserve a closer look?
 
-**Learning to plan.** Suppose we solve thousands of similar debugging tasks. We could reward a correct diagnosis and charge a small cost per tool call. A policy can learn which test to try next, and a value function can estimate the expected return from the evidence so far. Search and learning can work together. [MuZero](https://arxiv.org/abs/1911.08265), for example, uses a learned model to guide tree search in games.
+[Tree of Thoughts](https://arxiv.org/abs/2305.10601) explores and evaluates alternative reasoning paths. [Language Agent Tree Search](https://proceedings.mlr.press/v235/zhou24r.html) uses Monte Carlo tree search (MCTS) to explore actions and incorporate feedback from the environment.
+
+**One MCTS iteration.** Suppose the three implementations are equally likely. We can simulate a tool call by sampling an implementation and using it throughout the trial. Our goal is to identify it in as few calls as possible.
+
+| Step | Example |
+|---|---|
+| Selection | Follow the search tree to a node with untried tests. Suppose we are at the root. |
+| Expansion | Try `(2, 2)`. The simulated result is `4`. Add a child with two remaining hypotheses. |
+| Simulation | Try `(3, 1)`. The result is `4`, so the function adds its inputs. |
+| Backpropagation | Record a cost of two calls and update the visit counts and average costs along the search path. |
+
+**Exploration and exploitation.** Once we have tried every candidate at a node $s$, we can use the [UCT rule](https://cris.maastrichtuniversity.nl/files/266486413/Winands-2024-Monte-Carlo-Tree-Search.pdf) to select the next test $a$. Since we minimize cost, we subtract the exploration bonus.
+
+$$\begin{align}
+a^* = \arg\min_a \left[
+\underbrace{\bar C(s,a)}_{\text{average calls to diagnosis}}
+- c\underbrace{\sqrt{\frac{\log N(s)}{N(s,a)}}}_{\text{exploration bonus}}
+\right].\notag
+\end{align}$$
+
+Here $N(s)$ counts visits to $s$, and $N(s,a)$ counts how often we tried $a$ there. Increasing $c$ encourages us to revisit less explored tests.
+
+We can check the answer by hand. Starting with `(2, 2)` costs one call with probability $1/3$ and two with probability $2/3$, or $5/3$ calls on average. Starting with `(3, 2)` always costs one. After spending our simulation budget, we can run the most visited root test on the actual function.
 
 So far one agent has handled the entire plan. What if we want two independent reviews of the same patch, one checking the arithmetic and the other looking for missing tests?
 
@@ -1754,13 +1794,23 @@ Codex exposes subagents through tools such as `spawn_agent` and `wait_agent`, an
 ## Part IV. Evaluation
 
 
-### 10. Evaluation and Observability (TODO)
+### 10. Evaluation and Observability
 
-Suppose two agents both fix `calc.py`. One reads the implementation and the test in the same step, while the other reads them in two consecutive steps. Both make two file reads, but the second needs one more model call. The final verdict alone does not show this difference.
+Two agents fix the same bug in `calc.py`. Both patches pass the tests. Did the agents do the same amount of work?
+
+| Model call | Agent A | Agent B |
+|---|---|---|
+| 1 | Read `calc.py` and `test_calc.py` | Read `calc.py` |
+| 2 | Edit `calc.py` | Read `test_calc.py` |
+| 3 | Run tests | Edit `calc.py` |
+| 4 | Reply | Run tests |
+| 5 | | Reply |
+
+Both agents request four tool calls. Agent A saves one model call by requesting both files in the same reply. Running those reads in parallel can save additional time.
 
 #### 10.1 Tracing a Turn
 
-By wrapping `sample`, we can record what the model requested at each step. The corresponding tool results can be recovered from the session through the call IDs.
+Which step accounts for the difference? We wrap `sample` from Section 1 and record one event per model call, including the final reply.
 
 ```python
 from time import perf_counter
@@ -1772,102 +1822,201 @@ class Trace:
     def wrap(self, sample):
         def traced(messages, tools):
             start = perf_counter()
-            reply = sample(messages, tools)
-            calls = reply.get("tool_calls", [])
-            self.events.append({
-                "seconds": perf_counter() - start,
-                "calls": [(c["id"], c["function"]["name"]) for c in calls],
-            })
-            return reply
+            event = {"calls": []}
+            try:
+                # sample returns the complete assistant message.
+                reply = sample(messages, tools)
+                calls = reply.get("tool_calls") or []
+
+                # Match each request to its result in the session by ID.
+                event["calls"] = [(c["id"], c["function"]["name"])
+                                  for c in calls]
+                return reply
+            except Exception as exc:
+                # Count failed requests and let the caller handle the error.
+                event["error"] = type(exc).__name__
+                raise
+            finally:
+                event["seconds"] = perf_counter() - start
+                self.events.append(event)
         return traced
 ```
 
-Here `seconds` measures the model request, including streaming, so we time the whole turn separately to include tool execution. With parallel workers, adding up their individual running times can overestimate the wall-clock time.
+For Agent A, the first event might contain `[("c1", "read_file"), ("c2", "read_file")]`. The names are identical. The IDs tell us which result contains `calc.py`.
+
+**Latency.** Suppose two reviewers start together and finish after two and three seconds. The reviews add about three seconds to the repair. Adding their durations gives five seconds of worker time. We measure elapsed time with a separate clock around the whole repair.
+
+**Cost.** Two model calls can have very different prompt lengths. When the model interface exposes usage, record input, cached input and output tokens for each agent. The wrapper above counts requests and elapsed time only.
 
 #### 10.2 Evaluating a Harness
 
-A simple experiment is to keep the model and the test suite fixed and vary the context budget. Does a shorter context save time, or does the model spend extra calls retrieving information that was just discarded?
+Start each run from the same broken checkout, with a fresh session and a copy of the same initial memories. Keep the model, test suite and step limit fixed. Count failed runs as well.
 
 ```python
 from statistics import mean
 
 def evaluate(rows):
+    # Each row represents one attempted repair, including its reviews.
     return {
         "success_rate": mean(r["verdict"] == "passed" for r in rows),
+        "error_rate": mean(r.get("error") is not None for r in rows),
         "model_calls": mean(len(r["events"]) for r in rows),
-        "tool_calls": mean(sum(len(e["calls"]) for e in r["events"]) for r in rows),
+        # One model reply can request several tools or none at all.
+        "tool_calls": mean(sum(len(e["calls"]) for e in r["events"])
+                           for r in rows),
         "seconds": mean(r["seconds"] for r in rows),
     }
 ```
 
-For each budget, we start from the same broken checkout, reset the session and freeze the initial memories, and we count failed attempts as well. The metrics above cover the main agent. If we delegate reviews, the workers' calls and costs should be recorded separately.
+Here success means the tests passed on the final revision. A reviewer may still find a missing test. We report review findings separately.
 
-Codex records traces through [OpenTelemetry](https://github.com/openai/codex/blob/main/codex-rs/otel/README.md), and DeepSeek Harness reports session activity through [telemetry](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry/README.md). [Langfuse](https://langfuse.com) is a useful reference for tracing, and [Harbor](https://github.com/harbor-framework/harbor) provides environments for evaluating agents and collecting rollouts for reinforcement learning.
+**Failure analysis.** A failed assertion tells us the test ran. An import error can prevent it from running. A timeout may leave us without a result. Keeping these outcomes separate helps us decide whether to inspect the patch, the environment or the execution budget.
 
+#### 10.3 Ablation Studies
+
+Did parallel execution save Agent A a model call? We can replay its first reply with parallel execution disabled. The two reads now run in sequence, but the model still requested them together. This isolates the effect of scheduling.
+
+For an end-to-end comparison, let the model act again on the same tasks. Change one component at a time and repeat each condition.
+
+| Change | What should we measure? |
+|---|---|
+| Execute tools serially | Does wall-clock time increase for the same batch? |
+| Disable memory retrieval | Can the agent recover the exact inputs used in Section 7? |
+| Remove the explicit plan | How often does the agent omit a required check? |
+| Skip independent reviews | How many defects go unreported, and how many calls do we save? |
+
+```python
+def ablation(full_rows, reduced_rows):
+    # Positive values mean the full harness scored higher or spent more.
+    full, reduced = evaluate(full_rows), evaluate(reduced_rows)
+    return {key: full[key] - reduced[key] for key in full}
+```
+
+For example, if success rises from 80% to 85% at the cost of two extra calls per task, the gain is five percentage points. To evaluate advisory reviews, also compare the findings against known defects. A review that catches a weak test can leave the test verdict unchanged.
+
+[Codex](https://github.com/openai/codex/blob/main/codex-rs/otel/README.md) and [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry/README.md) provide examples of telemetry in a harness. See [Langfuse](https://langfuse.com/) for tracing and [Harbor](https://github.com/harbor-framework/harbor) for running evaluations.
 
 ## Putting the Modules Together
 
-The original repair already comes with a failing test. We keep the test file read-only and use a shorter dependency graph than in Section 8. The host checks the patch and runs the two reviews on the same revision. The reviews are advisory, so we report them separately from the test verdict.
+We return to the original task. The failing test already exists, so only `calc.py` is editable. The main agent runs the tests. If it changes the file, two reviewers inspect the same diff.
+
+```mermaid
+%% compact
+%%{init: {"flowchart": {"nodeSpacing": 8, "rankSpacing": 16, "padding": 2}, "themeVariables": {"fontSize": "12px"}}}%%
+flowchart TD
+    A[Register tools and load context] --> B[Run the main agent]
+    B --> C[Check the test verdict and save the turn]
+    C --> D{Did calc.py change?}
+    D -->|No| H[Collect traces and report results]
+    D -->|Yes| E[Build the diff]
+    E --> F[Review arithmetic]
+    E --> G[Review test coverage]
+    F --> H
+    G --> H
+```
+
+**One turn.** We use the `run_turn` loop from Section 1. The harness creates a fresh registry for each agent. Only the main agent can edit files.
 
 ```python
 from difflib import unified_diff
+from concurrent.futures import ThreadPoolExecutor
 
 RULES = "Read a file before editing it. Run the tests after editing."
 
-def solve(task, sample, workspace, skills, session, memory, budget=32000):
-    registry = Registry()
-    registry.add(workspace.read_file, parallel=True)
-    registry.add(workspace.edit_file)
-    registry.add(workspace.run_tests)
-    context = start_turn(RULES, skills, session, memory, task, registry)
-    context.budget = budget
-    registry.add(context.read_log, parallel=True)
-    registry.add(skills.load_skill)
+def solve(task, sample, workspace, skills, session, memory, trace, budget=32000):
+    # Sections 2–3. Expose the workspace through a small set of tools.
+    tools = Registry()
+    tools.add(workspace.read_file, parallel=True)
+    tools.add(workspace.edit_file)
+    tools.add(workspace.run_tests)
 
-    trace = Trace()
-    start = perf_counter()
-    answer, verdict = run_turn(task, trace.wrap(sample), registry,
+    # Sections 4–7. Load the previous turn and retrieve memory previews.
+    # start_turn also registers read_memory for on-demand access.
+    context = start_turn(RULES, skills, session, memory, task, tools)
+    context.budget = budget
+    tools.add(context.read_log, parallel=True)
+    tools.add(skills.load_skill)
+
+    # Sections 1 and 10. Trace the model calls inside the agent loop.
+    answer, verdict = run_turn(task, trace.wrap(sample), tools,
                                context, workspace.verify)
     session.save(task, context.steps, verdict)
-    return {"answer": answer, "verdict": verdict, "events": trace.events,
-            "seconds": perf_counter() - start}
-
-def repair(make_sample, workspace, skill_root, session, memory):
-    requires = {"patch": set(), "verify": {"patch"}, "review": {"patch"}}
-    done = set()
-    before = workspace.read_file("calc.py")["text"]
-    row = solve("Fix add in calc.py and run the tests.", make_sample(),
-                workspace, Skills(skill_root), session, memory)
-    after = workspace.read_file("calc.py")["text"]
-    if before != after:
-        done.add("patch")
-        if row["verdict"] == "passed":
-            done.add("verify")
-        diff = "".join(unified_diff(before.splitlines(True), after.splitlines(True),
-                                    "old/calc.py", "new/calc.py"))
-        row["reviews"] = review_patch(diff, make_sample, workspace, skill_root)
-        if all(r != "Review incomplete." for r in row["reviews"].values()):
-            done.add("review")
-    row["pending"] = sorted(task for task, deps in requires.items()
-                            if task not in done)
-    return row
+    return answer, verdict
 ```
 
-For a clean run, `make_sample()` returns a fresh model interface for each agent. We keep the session and memory files outside the checkout, and only `calc.py` is editable through the registry.
+**One repair.** We reuse the read-only `review` function from Section 9. Each reviewer gets a separate trace so we can see where the extra calls went.
 
 ```python
-# Given a configured make_sample and a trusted checkout with a failing test.
-# workspace = Workspace("project", editable={"calc.py"})
-# row = repair(make_sample, workspace, "skills", Session("session.jsonl"), memory)
-# print(row["verdict"], row["pending"])    # passed []
+def repair(make_sample, workspace, skill_root, session, memory, budget=32000):
+    start = perf_counter()  # Include setup, tools, saving and both reviews.
+    traces, reports = {"main": Trace()}, {}
+    pending = {"patch", "verify", "review"}
+    answer, verdict, error = None, "untested", None
+    try:
+        before = workspace.read_file("calc.py")["text"]
+        answer, verdict = solve(
+            "Fix add in calc.py and run the tests.", make_sample(),
+            workspace, Skills(skill_root), session, memory, traces["main"], budget)
+        after = workspace.read_file("calc.py")["text"]
+
+        # Section 8. A changed file and a verified fix are separate milestones.
+        if before != after:
+            pending.remove("patch")
+            if verdict == "passed":
+                pending.remove("verify")
+
+            diff = "".join(unified_diff(before.splitlines(True),
+                                        after.splitlines(True),
+                                        "old/calc.py", "new/calc.py"))
+
+            # Section 9. Both reviewers read the same unchanged workspace.
+            def reviewer(focus):
+                trace = traces[focus]
+                report = review(focus, diff, trace.wrap(make_sample()),
+                                workspace, skill_root)
+                return report
+
+            checks = ["arithmetic correctness", "test coverage"]
+            traces.update({name: Trace() for name in checks})
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                reports.update(zip(checks, pool.map(reviewer, checks)))
+
+            # A completed review may still contain findings.
+            if all(r and r != "Review incomplete." for r in reports.values()):
+                pending.remove("review")
+
+    except Exception as exc:
+        # Keep failed attempts in the denominator and preserve partial traces.
+        # A reviewer error leaves the main agent's test verdict intact.
+        error = type(exc).__name__
+
+    # Tag each event by agent. Their local call IDs may overlap.
+    events = [dict(event, agent=name) for name, log in traces.items()
+              for event in log.events]
+    return {"answer": answer, "verdict": verdict, "reviews": reports,
+            "error": error,
+            "pending": sorted(pending), "events": events,
+            "seconds": perf_counter() - start}
 ```
 
-The next question is how much the harness contributes when the model is held fixed. With a fixed inference budget, should the next model call go to a longer trajectory, a second attempt, or an independent review?
+Use a trusted checkout with a known failing test. Keep session and memory files outside it. Here `make_sample()` supplies a fresh model interface for each agent.
+
+```python
+# Run once on a fresh checkout with the earlier modules loaded.
+# workspace = Workspace("project", editable={"calc.py"})
+# row = repair(make_sample, workspace, "skills", Session("session.jsonl"), memory)
+# print(row["verdict"], row["pending"])  # passed [] on a successful run
+# print(row["reviews"])                  # Inspect findings separately.
+```
+
+The workspace must stay fixed during review. A reviewer error leaves `review` pending. The test verdict still tells us whether the patch passed. A process crash requires an external runner to record the interrupted attempt.
+
+With one model call left, would we let the main agent keep working, start a second attempt or ask for an independent review?
 
 
 ### Acknowledgments
 
-I thank GPT/ Claude/ Grok for helping me organize these notes, refine the examples/ the code.
+I used GPT and Claude extensively to organize these notes and refine the examples and the code.
 
 
 <br><br><br>

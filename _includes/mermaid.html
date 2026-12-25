@@ -1,0 +1,38 @@
+<script>
+  (function () {
+    var blocks = [];
+    document.querySelectorAll('code.language-mermaid').forEach(function (code) {
+      var host = document.createElement('div');
+      host.className = 'mermaid-diagram';
+      if (/\bcompact\b/.test(code.textContent)) host.classList.add('mermaid-compact');
+      blocks.push({ host: host, source: code.textContent });
+      code.parentElement.replaceWith(host);
+    });
+    if (!blocks.length) return;
+
+    function dark() {
+      return document.documentElement.getAttribute('data-theme') === 'dark';
+    }
+    function draw() {
+      if (!window.mermaid) return;
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: dark() ? 'dark' : 'neutral',
+        securityLevel: 'strict'
+      });
+      blocks.forEach(function (block, i) {
+        mermaid.render('mermaid-' + i + '-' + Date.now(), block.source).then(function (out) {
+          block.host.innerHTML = out.svg;
+        });
+      });
+    }
+
+    var script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js';
+    script.onload = draw;
+    document.head.appendChild(script);
+
+    var button = document.querySelector('.theme-toggle');
+    if (button) button.addEventListener('click', function () { setTimeout(draw, 0); });
+  })();
+</script>
