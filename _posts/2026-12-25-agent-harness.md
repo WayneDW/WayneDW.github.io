@@ -1,6 +1,6 @@
 ---
 title: 'Inside the Agent Harness'
-subtitle: Learning notes on a mini Codex agent
+subtitle: Learning notes on building a mini Codex
 date: 2026-12-25
 permalink: /posts/agent-harness/
 categories: [Agent]
