@@ -51,7 +51,7 @@ The table links each module to its source code. The last column lists other popu
 | **Part IV. Evaluation** | | | |
 | [Evaluation and Observability](#10-evaluation-and-observability) | [session-telemetry](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry/README.md) | [rollout-trace](https://github.com/openai/codex/blob/main/codex-rs/rollout-trace/README.md) | – |
 
-The Python code is written for learning. It keeps the ideas and leaves out what a production harness needs around them, such as async I/O, timeouts and retries. It needs Python 3.12+ and PyYAML. The blocks build on each other in order, and ★ marks the lines to read first.
+The Python code is written for learning. It keeps the ideas and leaves out what a production harness needs around them, such as async I/O, timeouts and retries. It needs Python 3.12+ and PyYAML. The blocks build on each other in order, and stars mark the key lines: ★★★ first, then ★★.
 
 
 ## Part I. Agent Fundamentals
@@ -105,7 +105,7 @@ def collect(stream):
             call["name"] += part.function.name or ""
             call["arguments"] += part.function.arguments or ""
 
-    # 3. Assemble the complete reply.
+    # 3. Assemble the complete reply. Only now can the calls be executed.
     message = {"role": "assistant", "content": text}
     if calls:
         message["tool_calls"] = [
@@ -140,7 +140,7 @@ def run_turn(task, sample, registry, context, verify, max_steps=12):
         # 1. Call the model with the current context.
         message = sample(context.build(task, steps), registry.schemas())
 
-        # 2. Run the requested tools and record the step.
+        # ★★★ 2. Run the requested tools and record the results for the next call.
         calls = message.get("tool_calls", [])
         steps.append([message] + registry.batch(calls))
 
@@ -193,6 +193,7 @@ import inspect   # read the signature of a Python function
 TYPES = {str: "string", int: "integer", float: "number", bool: "boolean"}
 
 def describe(fn):
+    # Turn a Python signature into the JSON schema shown to the model.
     params = inspect.signature(fn).parameters.values()
     return {
         "name": fn.__name__,
@@ -256,10 +257,10 @@ Reads change nothing, so they can run in parallel; edits and tests must run one 
         results = []
         # Group consecutive calls of the same kind: [read, read], [edit, test].
         for parallel, group in groupby(calls, key=is_parallel):
-            if parallel:   # run together
+            if parallel:   # reads run together
                 with ThreadPoolExecutor() as pool:
                     results += pool.map(self.invoke, group)
-            else:          # run one by one
+            else:          # edits and tests run one by one
                 results += map(self.invoke, group)
         return results
 ```
@@ -284,6 +285,7 @@ Both harnesses default to serial execution. DeepSeek Harness ([batch.ts](https:/
 ```python
 def import_mcp(registry, client, approved):
     for tool in client.list_tools():
+        # Import only the tools we approved.
         if tool.name in approved:
             schema = {"name": tool.name, "description": tool.description,
                       "parameters": tool.inputSchema}
@@ -345,10 +347,12 @@ Each read returns a content hash as the file's revision. An edit must name that 
 
     def edit_file(self, path: str, revision: str, old: str, new: str):
         """Replace a unique piece of text in a file at a known revision."""
-        self.check_edit(path)                                   # boundary
+        self.check_edit(path)
         text = self.resolve(path).read_text()
-        if digest(text) != revision:                            # revision
+        # Reject the edit if the file changed after the model read it.
+        if digest(text) != revision:
             raise ValueError("Stale revision, read the file again")
+        # The old text must identify exactly one place.
         if text.count(old) != 1:
             raise ValueError("The old text must match exactly once")
         text = text.replace(old, new)
@@ -370,6 +374,7 @@ A pass counts only for the file versions it ran on. The workspace records a snap
 
     def run_tests(self):
         """Run the unit tests."""
+        # Record which file versions this test run covers.
         before = self.snapshot()
         # -B: skip the bytecode cache, so the test runs the current code.
         run = subprocess.run([sys.executable, "-B", "-m", "unittest"],
@@ -381,7 +386,8 @@ A pass counts only for the file versions it ran on. The workspace records a snap
         if self.tested is None:            # no test was run
             return "untested"
         snapshot, exit_code = self.tested
-        if snapshot != self.snapshot():    # files changed after the test
+        # ★★ A pass counts only if no file changed after the test.
+        if snapshot != self.snapshot():
             return "stale"
         return "passed" if exit_code == 0 else "failed"
 ```
@@ -493,13 +499,13 @@ class Skills:
             self.texts[name] = "\n".join(lines[end + 1:]).strip()
 
     def index(self):
-        # Level 1. Include the catalog in the system prompt.
+        # Level 1. Only names and descriptions go into the system prompt.
         entries = [f"{name}: {desc}" for name, desc in self.descriptions.items()]
         return "\nAvailable skills:\n" + "\n".join(entries)
 
     def load_skill(self, name: str):
         """Load a skill from the catalog for the next model call."""
-        # Level 2. Keep the instructions active across steps.
+        # ★★ Level 2. Keep the full instructions active across steps.
         self.active[name] = self.texts[name]
         return {"loaded": name}
 ```
@@ -606,7 +612,8 @@ AssertionError: -1 != 5
             return message
 
         log_id = message["tool_call_id"]
-        self.logs[log_id] = text  # save before filtering
+        # Save the original first, so that nothing is lost.
+        self.logs[log_id] = text
         if name == "run_tests":
             text = self.filter_tests(text)
 
@@ -646,6 +653,7 @@ For simplicity, the summary keeps the first 100 characters of the last eight too
                 for call in message.get("tool_calls") or []}
 
     def summarize(self, steps):
+        # Keep one short line per tool result.
         lines = []
         for message, *results in steps:
             names = self.tool_names(message)
@@ -679,7 +687,7 @@ This summary is a short execution log. We could also ask an LLM to summarize why
             outputs = [self.shorten(r, names[r["tool_call_id"]]) for r in results]
             blocks.append([message, *outputs])
 
-        # 3. Gradually compact older steps until the context fits.
+        # ★★★ 3. Summarize as few old steps as possible until the context fits.
         for cut in range(max(1, len(blocks))):
             messages = head.copy()
             # Summarize older steps.
@@ -760,6 +768,7 @@ class Session:
             self.turns = [json.loads(line) for line in lines]
 
     def save(self, task, steps, verdict):
+        # Append one line per turn. Earlier turns are never rewritten.
         turn = {"task": task, "steps": steps, "verdict": verdict}
         with self.path.open("a") as f:
             f.write(json.dumps(turn) + "\n")
@@ -775,6 +784,7 @@ For the follow-up question, the most useful evidence is the earlier `read_file` 
     def previous(self):
         if not self.turns:
             return []
+        # Replay the last turn, including its tool results.
         turn = self.turns[-1]
         messages = [{"role": "user", "content": turn["task"]}]
         for step in turn["steps"]:
@@ -799,13 +809,15 @@ class SessionTree:
         self.leaf = None     # the latest entry of the active branch
 
     def append(self, message):
+        # Attach the message to the active branch, then move the leaf.
         i = len(self.entries)
         self.entries[i] = (self.leaf, message)
         self.leaf = i
         return i
 
     def branch(self, entry_id):
-        self.leaf = entry_id   # continue from an earlier entry
+        # Continue from an earlier entry. The other branch is kept.
+        self.leaf = entry_id
 
     def history(self):
         # Follow parent IDs from the current leaf back to the root.
@@ -932,6 +944,7 @@ evidence = compare(lambda a, b: a - b, lambda a, b: a + b, [0, 3])
 # [[0, 2, 2], [3, -1, 5]]
 
 def record_comparison(memory, rows, source):
+    # Zero must hide the bug, and some nonzero input must reveal it.
     missed = any(b == 0 and old == new for b, old, new in rows)
     caught = any(b != 0 and old != new for b, old, new in rows)
     if missed and caught:
@@ -955,6 +968,7 @@ def extract_memories(memory, history, source, ask_llm):
 
     Return [] if nothing is worth remembering.
     """
+    # The LLM decides what is worth keeping. We store it with its source.
     notes = json.loads(ask_llm(prompt + "\n" + json.dumps(history)))
     for item in notes:
         memory.remember(item["key"], item["note"],
@@ -1025,6 +1039,7 @@ We then store the principle in long-term memory, with links to the original obse
 ```python
 def consolidate(memory, key, memory_ids, ask_llm):
     rule = reflect(memory, memory_ids, ask_llm)
+    # Keep the parent IDs, so that we can check the rule later.
     if rule.strip():
         return memory.remember(key, rule,
             source="reflection",
@@ -1085,6 +1100,7 @@ class Memory:
 
     def expire(self, memory_id, until):
         row = self.read_memory(memory_id)
+        # Close the validity interval. The record itself is kept.
         if until <= row["since"]:
             raise ValueError("Expected a later end date")
         self.rows[memory_id]["until"] = until
@@ -1238,34 +1254,36 @@ flowchart LR
         vector = self.embed(query) if self.embed else None
         lexical, semantic = [], []
 
-        # 1. Retrieve relevant candidates.
+        # 1. Retrieve valid and relevant candidates.
         for i, row in enumerate(self.rows):
             if day < row["since"] or (row["until"] and day >= row["until"]):
                 continue
 
+            # Keyword search: cosine similarity of word sets.
             text = row["key"] + " " + row["note"]
             tokens = words(text)
-
             score = len(q & tokens) / sqrt(max(1, len(q) * len(tokens)))
             if score >= 0.25:
                 lexical.append((score, i))
 
+            # Semantic search: dot product of unit embeddings.
             if vector is not None:
                 pairs = zip(vector, self.embed(text), strict=True)
                 similarity = sum(a * b for a, b in pairs)
                 if similarity >= 0.6:
                     semantic.append((similarity, i))
 
-        # 2. Fuse relevance rankings.
+        # 2. Fuse the two rankings with RRF.
         relevance = Counter()
         for hits in (lexical, semantic):
             for rank, (_, i) in enumerate(sorted(hits, reverse=True), 1):
                 relevance[i] += 1 / (60 + rank)
 
+        # Recall nothing rather than something unrelated.
         if not relevance:
             return []
 
-        # 3. Combine recency, importance and relevance.
+        # ★★ 3. Combine recency, importance and relevance.
         scores = {}
         for i, score in relevance.items():
             row = self.rows[i]
@@ -1371,9 +1389,10 @@ class SessionContext(Context):
                 + json.dumps(notes)}]
 
     def build(self, task, steps):
-        self.steps = steps
+        self.steps = steps   # saved with the session later
         base = super().build(task, steps)
 
+        # Add the previous turn and memories only if they fit the budget.
         # Try both, then the previous turn, then memory alone.
         for extra in (self.previous + self.hints, self.previous, self.hints):
             messages = base[:1] + extra + base[1:]
@@ -1386,8 +1405,9 @@ We retrieve memories once per turn and register `read_memory` as a tool.
 
 ```python
 def start_turn(rules, skills, session, memory, task, registry):
-    notes = memory.recall(task)  # Automatic injection
-    registry.add(memory.read_memory, parallel=True)  # On-demand retrieval
+    # Inject short previews now. The model can request details later.
+    notes = memory.recall(task)
+    registry.add(memory.read_memory, parallel=True)
     return SessionContext(rules, skills, session, notes)
 ```
 
@@ -1454,6 +1474,7 @@ def retract(memory, memory_id):
     affected = {memory_id}
     memory.rows[memory_id]["status"] = "retracted"
 
+    # Flag every memory derived from an affected one.
     for i, row in enumerate(memory.rows):
         evidence = row["evidence"]
         if isinstance(evidence, dict):
@@ -1489,6 +1510,7 @@ We evaluate memory on retrieval quality, task performance, and compute cost.
 
 ```python
 def recall_at_k(hits, relevant, k):
+    # Which of the relevant memories appear in the top k?
     found = {hit["id"] for hit in hits[:k]}
     return len(found & relevant) / len(relevant) if relevant else None
 
@@ -1615,6 +1637,7 @@ cases = {
 def check(case):
     old, current, args, expected = case
     before, after = old(*args), current(*args)
+    # ★★ A regression test must fail on the old code and pass on the new code.
     caught = before != expected and after == expected
     return before, after, caught
 
@@ -1636,6 +1659,7 @@ requires = {
 }
 
 def ready(done):
+    # ★★ A task is ready once all of its prerequisites are done.
     return [task for task, deps in requires.items()
             if task not in done and deps <= done]
 
@@ -1704,6 +1728,7 @@ print(ready(done))               # ['suite', 'review']
 
 ```python
 def reopen(task, done):
+    # Reopen the task and everything that depends on it.
     # Assume the dependency graph is acyclic.
     done.discard(task)
     for child, deps in requires.items():
@@ -1813,7 +1838,8 @@ In Section 2, we ran two `read_file` calls in parallel. Here we do not know in a
 
 ```python
 def review(focus, diff, sample, workspace, skill_root):
-    # Start with an empty history. Load only the review skill from Section 4.
+    # ★★★ Start with an empty history, separate from the main agent.
+    # Load only the review skill from Section 4.
     rules = "Review only. Cite a changed line or give a counterexample."
     skills = Skills(skill_root)
     skills.load_skill("review-agent")
@@ -1865,6 +1891,7 @@ def review_patch(diff, checks, make_sample, workspace, skill_root):
         # Each reviewer gets a fresh model interface and the same diff.
         return review(checks[name], diff, make_sample(name), workspace, skill_root)
 
+    # The reviews are independent, so they run in parallel.
     with ThreadPoolExecutor() as pool:
         # map returns results in input order, even if coverage finishes first.
         return dict(zip(checks, pool.map(worker, checks)))
@@ -2005,11 +2032,13 @@ Neither agent knows the answer. Before making another tool call, A reads B's obs
 
 ```python
 def compatible(a, b, observed):
+    # Keep the hypotheses that agree with the observation.
     outputs = {"product": a * b, "sum": a + b, "first": a}
     return {name for name, value in outputs.items() if value == observed}
 
 mine = compatible(2, 2, 4)    # product or sum
 theirs = compatible(3, 1, 3)  # product or first
+# Sharing observations leaves only the hypotheses both agents allow.
 print(mine & theirs)          # {'product'}
 ```
 
@@ -2073,7 +2102,7 @@ class Trace:
             start = perf_counter()
             event = {"calls": []}
             try:
-                # sample returns the complete assistant message.
+                # Call the original function. The agent loop sees no difference.
                 reply = sample(messages, tools)
                 calls = reply.get("tool_calls") or []
 
@@ -2114,7 +2143,7 @@ One arithmetic bug tells us little about a harness. A small suite should exercis
 from statistics import mean
 
 def evaluate(rows):
-    # Each row represents one attempted repair, including its reviews.
+    # Each row is one attempted repair with its reviews. Failed runs count too.
     return {
         "success_rate": mean(r["verdict"] == "passed" for r in rows),
         "error_rate": mean(r.get("error") is not None for r in rows),
