@@ -27,7 +27,7 @@ After studying [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harnes
 | [Memory Management](#7-memory-management) | – | [memories](https://github.com/openai/codex/blob/main/codex-rs/memories/README.md) | [Claude-Mem](https://github.com/thedotmack/claude-mem) · [Hindsight](https://github.com/hindsightai/hindsight) · [Mem0](https://github.com/mem0ai/mem0) · [MemPalace](https://github.com/MemPalace/mempalace) |
 | **Part III. Planning and Coordination** | | | |
 | [Planning and Task Management](#8-planning-and-task-management) | [plan-mode](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/plan/plan-mode/README.md) · [tool-todo](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/todo/tool-todo/README.md) | [plan_spec.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/plan_spec.rs) | [Superpowers](https://github.com/obra/superpowers) · [Agency Agents](https://github.com/msitarzewski/agency-agents) · [DeerFlow](https://github.com/bytedance/deer-flow) |
-| [Multi-Agent Orchestration](#9-multi-agent-orchestration-todo) | [subagent](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md) | [multi_agents_spec.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/multi_agents_spec.rs) | [Superpowers](https://github.com/obra/superpowers) · [MiroFish](https://github.com/666ghj/MiroFish) · [DeerFlow](https://github.com/bytedance/deer-flow) · [Ruflo](https://github.com/ruvnet/ruflo) · [MetaGPT](https://github.com/FoundationAgents/MetaGPT) · [CrewAI](https://github.com/crewAIInc/crewAI) · [AutoGen](https://github.com/microsoft/autogen) |
+| [Multi-Agent Orchestration](#9-multi-agent-orchestration) | [subagent](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md) | [multi_agents_spec.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/multi_agents_spec.rs) | [Superpowers](https://github.com/obra/superpowers) · [MiroFish](https://github.com/666ghj/MiroFish) · [DeerFlow](https://github.com/bytedance/deer-flow) · [Ruflo](https://github.com/ruvnet/ruflo) · [MetaGPT](https://github.com/FoundationAgents/MetaGPT) · [CrewAI](https://github.com/crewAIInc/crewAI) · [AutoGen](https://github.com/microsoft/autogen) |
 | **Part IV. Evaluation** | | | |
 | [Evaluation and Observability](#10-evaluation-and-observability) | [session-telemetry](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry/README.md) | [rollout-trace](https://github.com/openai/codex/blob/main/codex-rs/rollout-trace/README.md) | – |
 
@@ -1718,77 +1718,246 @@ Here $N(s)$ counts visits to $s$, and $N(s,a)$ counts how often we tried $a$ the
 
 We can check the answer by hand. Starting with `(2, 2)` costs one call with probability $1/3$ and two with probability $2/3$, or $5/3$ calls on average. Starting with `(3, 2)` always costs one. After spending our simulation budget, we can run the most visited root test on the actual function.
 
-So far one agent has handled the entire plan. What if we want two independent reviews of the same patch, one checking the arithmetic and the other looking for missing tests?
+So far one agent has handled the entire plan. The next question is who reviews the patch, and what each reviewer is allowed to see.
 
 
-### 9. Multi-Agent Orchestration (TODO)
+### 9. Multi-Agent Orchestration
 
-Section 8 ended by asking for two independent reviews of the same patch. In Tool Engineering, we ran two `read_file` calls in parallel inside one context. Each review here may take several model calls, so each reviewer needs a context of its own.
+Both new tests catch the bugs they were written for. Why did we send the patch back in Section 8?
+
+```diff
+--- a/test_calc.py
++++ b/test_calc.py
+@@ -1,2 +1,3 @@
+-assert add(2, 0) == 2
++assert add(2, 3) == 5
+ assert multiply(3, 1) == 3
++assert multiply(3, 2) == 6
+```
+
+Recall that the user also asked us to *keep the existing tests*. Let us give the same diff to two reviewers. One checks the arithmetic. The other looks for a test we lost along the way. Who starts the reviewers, what does each see and where do their answers go?
 
 #### 9.1 Subagents and Context Isolation
 
-We already have most of the code. Each reviewer gets a fresh context, its own registry and a small step budget. It receives the patch and may read the surrounding code, but it has no editing tool.
+In Section 2, we ran two `read_file` calls in parallel. Here we do not know in advance which files to read. A reviewer might open `test_calc.py`, notice that it imports tests from another file and decide to read that file as well.
+
+**A subagent is another agent loop.** We can reuse `run_turn` from Section 1. Each reviewer gets its own context, tool registry and step limit. We use the synchronous version here, where `sample(messages, tools)` returns one complete assistant message.
 
 ```python
 def review(focus, diff, sample, workspace, skill_root):
+    # The only tool available to the reviewer is read_file.
     tools = Registry()
     tools.add(workspace.read_file, parallel=True)
-    context = Context("Review only. Support each finding with an example.",
-                      Skills(skill_root))
-    task = f"Check {focus}. Report any defect or say 'No findings.'\n{diff}"
+
+    # Start with an empty history and no skills loaded by the parent.
+    rules = "Review only. Cite a changed line or give a counterexample."
+    context = Context(rules, Skills(skill_root))
+    task = f"Review focus: {focus}\nReport any defect or say 'No findings.'\n{diff}"
+
+    # Skip test verification here. The caller tracks the test verdict.
     answer, _ = run_turn(task, sample, tools, context, lambda: None, max_steps=4)
-    return answer or "Review incomplete."
+    return (answer or "").strip() or "Review incomplete."
 ```
 
-Both reviewers can read the same workspace, as long as it stays unchanged during the review. For concurrent edits, each worker would need its own checkout.
+**What should we pass to a reviewer?** Suppose the main agent spent ten steps deciding why `multiply(3, 2)` was a good test. The coverage reviewer can skip all ten. But if we also leave out *keep the existing tests*, how would it know that replacing a weaker test violates the request?
 
-#### 9.2 Parallel Execution and Result Aggregation
+| | Main | Arithmetic | Coverage |
+|---|---|---|---|
+| History | ✅ | ❌ | ❌ |
+| Diff | ✅ | ✅ | ✅ |
+| Extra context | bugs and tests | original bugs | keep existing tests |
+| Other review | | ❌ | ❌ |
+{: .perm-table}
 
-Each reviewer runs on its own thread. The pool waits for both to finish and returns their reports, matched to the checks by position.
+| Tool | Main | Reviewer |
+|---|---|---|
+| `read_file` | ✅ | ✅ |
+| `edit_file`, `run_tests`, `read_memory`, `load_skill` | ✅ | ❌ |
+{: .perm-table}
+
+[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md) starts a child with a fresh context or forks the parent's completed history. [Superpowers](https://github.com/obra/superpowers/blob/main/skills/subagent-driven-development/SKILL.md) gives each implementer a fresh context and supplies the information needed.
+
+#### 9.2 Task Delegation and Parallel Execution
+
+The arithmetic reviewer needs the old implementations. The coverage reviewer needs the user's constraint. Neither needs to wait for the other.
 
 ```python
-def review_patch(diff, make_sample, workspace, skill_root):
-    checks = ["arithmetic correctness", "test coverage"]
+from concurrent.futures import ThreadPoolExecutor
 
-    def worker(focus):
-        return review(focus, diff, make_sample(), workspace, skill_root)
+def review_patch(diff, make_sample, workspace, skill_root):
+    checks = {
+        "arithmetic": "Would the new tests catch add returning a - b "
+                      "and multiply returning a?",
+        "coverage": "Did we keep every existing test as requested?",
+    }
+
+    def worker(name):
+        # Each agent gets a fresh model interface and the same diff.
+        return review(checks[name], diff, make_sample(), workspace, skill_root)
 
     with ThreadPoolExecutor(max_workers=2) as pool:
+        # map returns results in input order, even if coverage finishes first.
         return dict(zip(checks, pool.map(worker, checks)))
 ```
 
-For the same patch, the first reviewer may confirm that `add(2, 3)` now returns 5, while the second points out that a test using only `add(2, 0)` would pass either way. Both observations are useful, so a majority vote would make little sense here.
-
-The two reports go back to the caller, who keeps control of the task.
-
-#### 9.3 Communication and Agent Swarms
-
-Our two reviewers work independently and return their findings to the caller. For more complex tasks, agents may benefit from sharing intermediate results. A simple message board lets each agent publish findings and read messages from its peers.
-
-```python
-from threading import Lock
-
-class MessageBoard:
-    def __init__(self):
-        self.messages = []
-        self.lock = Lock()   # agents post from different threads
-
-    def post(self, sender: str, text: str):
-        """Publish a message to the shared board."""
-        with self.lock:
-            self.messages.append((sender, text))
-
-    def read(self, start: int = 0):
-        """Read the messages on the board, starting from an index."""
-        with self.lock:
-            return self.messages[start:]
+```mermaid
+%% compact-seq
+%%{init: {"sequence": {"actorMargin": 28, "messageMargin": 22, "boxMargin": 4, "noteMargin": 4, "width": 110, "actorFontSize": 12, "noteFontSize": 12, "messageFontSize": 12}, "themeVariables": {"fontSize": "12px"}}}%%
+sequenceDiagram
+    participant H as Harness
+    participant A as Arithmetic reviewer
+    participant C as Coverage reviewer
+    par Check the new assertions
+        H->>A: Diff and old implementations
+        A->>A: Compare old and expected results
+        A-->>H: No findings
+    and Check the original cases
+        H->>C: Diff and user requirement
+        C->>C: Compare old and new tests
+        C-->>H: Zero case removed
+    end
+    H->>H: Schedule a task to restore the zero case
 ```
 
-Each agent reaches the same board through the `post` and `read` tools, while keeping its own context. The lock matters because the agents run in parallel, as in 9.2.
+**Workspace isolation.** A fresh context gives each reviewer a private conversation. Both still read the same files. If the main agent restores the zero case halfway through the review, the reviewers may see different revisions. We keep the checkout fixed until both finish. For concurrent edits, we can give each worker a separate [Git worktree](https://git-scm.com/docs/git-worktree) and test the combined patch after merging.
 
-As the number of agents grows, broadcasting every message to every agent becomes expensive. Hugging Face's [Scaling Swarms to Thousands of Agents](https://huggingface.co/spaces/HuggingFaceSwarms/scaling-swarms) describes how 1,000 agents collaborated on a shared codebase through task-specific groups, separate channels and notifications.
+[DeerFlow](https://github.com/bytedance/deer-flow/blob/main/docs/guide/subagents.md) makes a similar distinction between independent reads and changes to shared files. For a diff this small, one reviewer could easily do both checks. Parallel reviews become more useful when each requires a separate investigation.
 
-Codex exposes subagents through tools such as `spawn_agent` and `wait_agent`, and DeepSeek Harness can start a [subagent](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md) with a fresh context or with the prior conversation. The [OpenAI Agents SDK](https://openai.github.io/openai-agents-python/handoffs/) also supports handoffs, where another agent takes over the conversation.
+#### 9.3 Communication and Handoffs
+
+The coverage reviewer notices the deletion. How can it get the missing test restored?
+
+| Mechanism | Example | What happens next? |
+|---|---|---|
+| Delegation | The reviewer returns “The zero case was removed.” | The main agent decides whether to revise the patch. |
+| Message passing | The reviewer asks “Did the zero case move to another file?” | The main agent can reply while the reviewer checks the remaining cases. |
+| Handoff | The reviewer transfers the conversation to the main agent. | The main agent takes over the next turn. |
+| Shared state | The reviewer adds restore_zero to a shared task list. | The main agent can pick it up after the reviewer exits. |
+
+Our `review_patch` uses delegation. The two reviewers never see each other's answers. [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/multi_agents_spec.rs) exposes tools such as `spawn_agent`, `send_message` and `wait_agent`. In [OpenAI Swarm](https://github.com/openai/swarm), a handoff changes the active agent. [AutoGen](https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/swarm.html) uses the latest handoff message to choose the next speaker.
+
+**Shared state.** The caller can also put the finding on the task list from Section 8. The implementer can pick it up after the reviewer exits. What if the patch has changed by then?
+
+```json
+{
+  "task": "restore_zero",
+  "path": "test_calc.py",
+  "revision": "r1",
+  "reason": "The patch removed add(2, 0) == 2."
+}
+```
+
+Here `r1` stands for the content hash returned by `read_file`. If the file is now at `r2`, someone may already have restored the test. Passing `r1` to `edit_file` from Section 3 makes the stale edit fail. We reread the file before deciding whether the task is still needed.
+
+#### 9.4 Result Aggregation
+
+How should we combine the results from multiple agents?
+
+| Strategy | When to use | Example |
+|---|---|---|
+| Majority Voting | Agents answer the same question. | Three agents return `5`, `5` and `6`. |
+| Merging Findings | Agents examine different aspects of a task. | Check arithmetic and test coverage separately. |
+| Conflict Resolution | Agents make conflicting claims. | Is the original zero case redundant? |
+| Failure Handling | An agent fails to complete its task. | A reviewer runs out of steps. |
+
+**Majority voting.** Suppose three agents independently predict the result of `add(2, 3)`.
+
+```python
+from collections import Counter
+
+answers = [5, 5, 6]
+answer, votes = Counter(answers).most_common(1)[0]
+print(answer, votes)  # 5, 2
+```
+
+Voting is useful when agents answer the same question and direct verification is expensive or unavailable. Here we can simply run the function. Agents using the same model may also make correlated errors.
+
+**Merging findings.** Suppose we have three reviewers.
+
+| Reviewer | Focus | Finding |
+|---|---|---|
+| A | Arithmetic | No findings. |
+| B | Arithmetic | No findings. |
+| C | Test coverage | The zero case was removed. |
+
+Should we approve the patch because two out of three reviewers found no issues? The reviewers examine different aspects of the patch. All three reports can be correct. We merge their findings rather than vote on them.
+
+**Conflict resolution.** Suppose one reviewer claims that the original zero case is redundant, while another disagrees. Can we find an implementation that passes the new test but fails the original one?
+
+```python
+def broken_add(a, b):
+    return a + b if b else 0
+
+print(broken_add(2, 3))  # 5: the new test passes.
+print(broken_add(2, 0))  # 0: the original test fails.
+```
+
+| Implementation | `add(2, 0) == 2` | `add(2, 3) == 5` |
+|---|---|---|
+| `return a - b` | Pass | Fail |
+| `return a + b if b else 0` | Fail | Pass |
+| `return a + b` | Pass | Pass |
+
+The two tests catch different bugs. A single counterexample settles the disagreement. We keep both tests and rerun the suite.
+
+**Incomplete reviews.** What if the coverage reviewer runs out of steps?
+
+| Reviewer response | Action |
+|---|---|
+| `No findings.` | Record the completed review. |
+| `The zero case was removed.` | Record the finding for the main agent. |
+| `Review incomplete.` | Retry within the remaining budget or leave the review pending. |
+
+If `run_turn` returns no answer, our `review` function returns `"Review incomplete."`. We retain the completed reports and track unfinished reviews separately. An exception propagates to the caller.
+
+A missing report is not evidence that the patch is correct. Section 10 records these failures separately from the test verdict.
+
+#### 9.5 Agent Swarms
+
+In `review_patch`, we assigned each reviewer a question in advance. In a *swarm*, we can give several agents the same goal and let them decide which cases to try and which discoveries to share.
+
+Recall the three possible implementations of `multiply` from Section 8.5. Suppose two agents can call the function but cannot read its source. This time the hidden function multiplies correctly.
+
+| Agent | Observation | Remaining possibilities |
+|---|---|---|
+| A | `multiply(2, 2) == 4` | `a * b`, `a + b` |
+| B | `multiply(3, 1) == 3` | `a * b`, `a` |
+
+Neither agent knows the answer. Before making another tool call, A reads B's observation.
+
+```python
+def compatible(a, b, observed):
+    outputs = {"product": a * b, "sum": a + b, "first": a}
+    return {name for name, value in outputs.items() if value == observed}
+
+mine = compatible(2, 2, 4)    # product or sum
+theirs = compatible(3, 1, 3)  # product or first
+print(mine & theirs)          # {'product'}
+```
+
+B's observation rules out addition since `3 + 1` would give `4`. If both agents had tried `(2, 2)`, sharing their results would have told us nothing new. And as we saw in Section 8.5, one well-chosen call to `multiply(3, 2)` would have solved the problem on its own.
+
+**Who talks to whom?** Suppose each of $N$ agents has one observation. In a star, each worker sends its observation to a single coordinator. In a ring, each agent sends it to the next agent. In a fully connected swarm, everyone can send it to everyone else. [Ruflo](https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-swarm/README.md) supports all three topologies.
+
+We count one transfer each time an observation is delivered to another agent, written to a shared log or read from it. For top-$k$ retrieval, we use $k=2$.
+
+| Communication Pattern | Cost per Round | $N=100$ |
+|---|---:|---:|
+| Star | $N-1$ | 99 |
+| Ring | $N$ | 100 |
+| Fully Connected | $N(N-1)$ | 9,900 |
+| Shared Log (read all) | $N^2$ | 10,000 |
+| Shared Log (top-$k$) | $N(1+k)$ | 300 |
+
+**Shared log.** Why does reading from a shared log cost more than sending every observation directly? Each agent writes once and reads the other 99 observations. That gives us 100 writes and 9,900 reads. If each agent retrieves only the two most relevant observations using Section 7's ranking methods, we have 100 writes and 200 reads. We omit the cost of ranking itself.
+
+What does each agent know after one round? In the star, only the coordinator sees all 100 observations. In the ring, each agent sees its own observation and its neighbor's. With top-$k$ retrieval, A can miss B's result if it ranks third.
+
+**When should we stop?** One remaining hypothesis gives us an answer. An empty intersection means the observations contradict each other or our list of implementations is incomplete. If several possibilities remain, we can try another input. A shared call limit keeps agents from handing the same unresolved question back and forth indefinitely.
+
+In [S³](https://arxiv.org/abs/2611.08615), agents learn when to work alone and when to read or share discoveries. [Swarm Scaling](https://www.tobyord.com/writing/swarm-scaling) asks how much extra work a larger team can accomplish in the same time.
+
+Did our two reviewers catch anything a single reviewer would have missed? How many extra model calls did they use? To answer either question, we need to record more than whether the tests passed.
 
 
 ## Part IV. Evaluation

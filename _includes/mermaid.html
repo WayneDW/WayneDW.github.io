@@ -4,7 +4,8 @@
     document.querySelectorAll('code.language-mermaid').forEach(function (code) {
       var host = document.createElement('div');
       host.className = 'mermaid-diagram';
-      if (/\bcompact\b/.test(code.textContent)) host.classList.add('mermaid-compact');
+      if (/\bcompact-seq\b/.test(code.textContent)) host.classList.add('mermaid-compact-seq');
+      else if (/\bcompact\b/.test(code.textContent)) host.classList.add('mermaid-compact');
       blocks.push({ host: host, source: code.textContent });
       code.parentElement.replaceWith(host);
     });
