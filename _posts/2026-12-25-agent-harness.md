@@ -12,7 +12,27 @@ $$\begin{align}
 \mathrm{Agent \approx LLM + Harness + Tools}.\notag
 \end{align}$$
 
-After studying [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) {% cite deepseek_harness_github %} and [OpenAI Codex](https://github.com/openai/codex) {% cite openai_codex_github %}, I gathered the components that helped me most and rebuilt them as a mini Codex in Python. The notes fall into four parts: [how an agent runs](#part-i-agent-fundamentals), [how it manages context and state](#part-ii-context-and-state-management), [how it plans and coordinates](#part-iii-planning-and-coordination), and [how we evaluate it](#part-iv-evaluation). The last column of the table lists other popular repositories for each topic.
+After studying [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) {% cite deepseek_harness_github %} and [OpenAI Codex](https://github.com/openai/codex) {% cite openai_codex_github %}, I gathered the components that helped me most and rebuilt them as a mini Codex in Python. The notes fall into four parts: [how an agent runs](#part-i-agent-fundamentals), [how it manages context and state](#part-ii-context-and-state-management), [how it plans and coordinates](#part-iii-planning-and-coordination), and [how we evaluate it](#part-iv-evaluation). Here is the overall structure, with section numbers.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 30, "padding": 6}, "themeVariables": {"fontSize": "13px"}}}%%
+flowchart LR
+    U([User]) --> P["Planning (8)"]
+    P --> C
+    K["Skills (4)"] --> C
+    S["Session (6)"] --> C
+    M["Memory (7)"] --> C
+    subgraph loop ["Agent loop (1)"]
+        C["Context (5)"] --> L[LLM]
+        L -->|tool call| T["Tools (2)"]
+        T --> E["Environment (3)"]
+        E -->|result| C
+    end
+    L -->|answer| R["Reviewers (9)"]
+    R --> V["Evaluation (10)"]
+```
+
+The table links each module to its source code. The last column lists other popular repositories.
 
 | Module | DeepSeek Harness | Codex | Others |
 |---|---|---|---|
@@ -23,7 +43,7 @@ After studying [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harnes
 | **Part II. Context and State Management** | | | |
 | [Agent Skills](#4-agent-skills) | [skills](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) | [skill loading](https://developers.openai.com/codex/skills) | [Superpowers](https://github.com/obra/superpowers) · [Anthropic Skills](https://github.com/anthropics/skills) |
 | [Context Engineering](#5-context-engineering) | [compaction](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/README.md) | [context_manager/history.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/context_manager/history.rs) | [RTK](https://github.com/rtk-ai/rtk) |
-| [Session Management](#6-session-management-todo) | [session-persistence](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-persistence/README.md) | [rollout.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/rollout.rs) | [Pi](https://github.com/earendil-works/pi) |
+| [Session Management](#6-session-management) | [session-persistence](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-persistence/README.md) | [rollout.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/rollout.rs) | [Pi](https://github.com/earendil-works/pi) |
 | [Memory Management](#7-memory-management) | – | [memories](https://github.com/openai/codex/blob/main/codex-rs/memories/README.md) | [Claude-Mem](https://github.com/thedotmack/claude-mem) · [Hindsight](https://github.com/hindsightai/hindsight) · [Mem0](https://github.com/mem0ai/mem0) · [MemPalace](https://github.com/MemPalace/mempalace) |
 | **Part III. Planning and Coordination** | | | |
 | [Planning and Task Management](#8-planning-and-task-management) | [plan-mode](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/plan/plan-mode/README.md) · [tool-todo](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/todo/tool-todo/README.md) | [plan_spec.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/plan_spec.rs) | [Superpowers](https://github.com/obra/superpowers) · [Agency Agents](https://github.com/msitarzewski/agency-agents) · [DeerFlow](https://github.com/bytedance/deer-flow) |
@@ -31,7 +51,7 @@ After studying [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harnes
 | **Part IV. Evaluation** | | | |
 | [Evaluation and Observability](#10-evaluation-and-observability) | [session-telemetry](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry/README.md) | [rollout-trace](https://github.com/openai/codex/blob/main/codex-rs/rollout-trace/README.md) | – |
 
-The Python code is written for learning. It keeps the ideas and leaves out what a production harness needs around them, such as async I/O, timeouts and retries. It needs Python 3.12+ and PyYAML; the blocks build on each other in order.
+The Python code is written for learning. It keeps the ideas and leaves out what a production harness needs around them, such as async I/O, timeouts and retries. It needs Python 3.12+ and PyYAML. The blocks build on each other in order, and ★ marks the lines to read first.
 
 
 ## Part I. Agent Fundamentals
@@ -39,20 +59,20 @@ The Python code is written for learning. It keeps the ideas and leaves out what 
 
 ### 1. Agent Loop
 
-A user turn usually takes several model calls. We use one toy repair throughout: `calc.py` defines `add(a, b)` but returns `a-b`, so its test fails.
+A user turn usually takes several model calls. Our running example is a toy repair: `calc.py` defines `add(a, b)` but returns `a - b`, so its test fails. Where the toy is too small to show the problem, we switch to a larger task, adding pagination to an orders API.
 
 ```python
-# step 0: run_tests()                                  → exit_code 1
-# step 1: read_file(calc.py), read_file(test_calc.py)  → contents + revisions
-# step 2: edit_file(a-b → a+b), run_tests()            → exit_code 0
-# step 3: no tool call                                 → stop, verdict: passed
+# step 1: run_tests()                                  → exit_code 1
+# step 2: read_file(calc.py), read_file(test_calc.py)  → contents + revisions
+# step 3: edit_file(a - b → a + b), run_tests()        → exit_code 0
+# step 4: no tool call                                 → stop, verdict: passed
 ```
 
-After each step, the harness appends the tool results to the conversation and calls the model again.
+We call one model reply together with its tool results a **step**. After each step, the harness appends the results to the conversation and calls the model again.
 
 #### 1.1 Message Protocol and Streaming
 
-The model maps messages and tool definitions to a reply, which contains text, tool calls, or both. One reply may call the same tool several times, as in step 1, so each call carries an ID that links it to its result.
+The model maps messages and tool definitions to a reply with text, tool calls, or both. One reply may call a tool several times, as in step 2, so each call has an ID that links it to its result.
 
 ```python
 def chat_model(client, model):
@@ -63,7 +83,7 @@ def chat_model(client, model):
     return sample
 ```
 
-The reply is streamed, so that text can be displayed as it arrives. Tool arguments, however, come in fragments, e.g. `{"pa` and then `th": "calc.py"}`, and must be assembled before the call can run.
+The reply is streamed, so text can be displayed as it arrives. Tool arguments come in fragments, e.g. `{"pa` and then `th": "calc.py"}`, and must be assembled before the call can run.
 
 ```python
 def collect(stream):
@@ -97,12 +117,24 @@ def collect(stream):
 
 #### 1.2 Loop and Termination
 
-The loop calls the model, runs the requested tools, and repeats until the model stops asking for tools or reaches the step limit. Each step keeps a reply together with its tool results, so that compaction never separates them.
+The loop calls the model and runs the requested tools until the model asks for no more or reaches the step limit. A model that stops may still have failed, so `verify` checks the workspace.
 
-A model that stops is not necessarily a model that succeeded, so `verify` checks the workspace independently.
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 24, "rankSpacing": 30, "padding": 6}, "themeVariables": {"fontSize": "13px"}}}%%
+flowchart LR
+    A[Build context] --> B[Call the model]
+    B --> C{Tool calls?}
+    C -->|Yes| D[Run the tools]
+    D -->|next step| A
+    C -->|No| E[Verify]
+    D -->|step limit| E
+```
+
+Each step keeps a reply together with its tool results, so that later summaries (Section 5) never separate them. If the step limit is reached first, there is no final answer.
 
 ```python
 def run_turn(task, sample, registry, context, verify, max_steps=12):
+    answer = None
     steps = []   # one step = [assistant message, tool result, tool result, ...]
     for _ in range(max_steps):
         # 1. Call the model with the current context.
@@ -114,13 +146,14 @@ def run_turn(task, sample, registry, context, verify, max_steps=12):
 
         # 3. No tool call means that the model considers the task finished.
         if not calls:
+            answer = message["content"]
             break
 
     # 4. Check the workspace, whatever the model claims.
-    return message.get("content"), verify()
+    return answer, verify()
 ```
 
-DeepSeek separates the [Agent handle](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent/README.md), which supports input, steering and cancellation, from the driver in `dsh-agent-loop`. In Codex, [regular.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tasks/regular.rs) invokes the turn loop in [turn.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/session/turn.rs), where `needs_follow_up` decides whether another model request is needed, e.g. after tool results or new user input.
+DeepSeek Harness separates the [Agent handle](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent/README.md), which supports input, steering and cancellation, from the driver in `dsh-agent-loop`. In Codex, [regular.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tasks/regular.rs) invokes the turn loop in [turn.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/session/turn.rs), where `needs_follow_up` decides whether another model request is needed, e.g. after tool results.
 
 
 ### 2. Tool Engineering
@@ -131,7 +164,7 @@ A tool is a **schema**, which tells the LLM how to call it, plus a **handler**, 
 
 The LLM decides whether to call a tool, which one to use, and what arguments to pass. The description tells it when a tool is useful; the schema tells it what arguments the tool expects.
 
-Our mini Codex has five tools, each implemented in a later section. The table below lists their closest counterparts in Codex and DeepSeek Harness, which also offer many others, such as web search and subagents.
+Our mini Codex starts with five tools, and Section 7 adds `read_memory`. The table lists the closest counterparts in Codex and DeepSeek Harness, which offer many more.
 
 | Mini Codex | Codex | DeepSeek Harness | Typical use |
 |---|---|---|---|
@@ -148,9 +181,7 @@ The choice appears in the reply as a tool name and its arguments. For example, t
  "function": {"name": "read_file", "arguments": '{"path": "calc.py"}'}}
 ```
 
-and the harness looks up `read_file` and runs `read_file(path="calc.py")`.
-
-The harness controls the rest: which tools are available, whether a call is allowed, and which handler runs.
+and the harness looks up `read_file` and runs `read_file(path="calc.py")`. The harness also decides which tools are available and whether a call is allowed.
 
 #### 2.2 Function Calling: Schema and Registry
 
@@ -208,9 +239,15 @@ class Registry:
                 "content": json.dumps(result)}
 ```
 
+For example, if the model passes `file` instead of `path` to `read_file`, it sees the following result and can fix the call in the next step.
+
+```json
+{"error": "TypeError(\"Workspace.read_file() got an unexpected keyword argument 'file'\")"}
+```
+
 #### 2.3 Parallel Tool Calls
 
-Reads change nothing, so they can run in parallel; edits and tests must run one by one. In our mini Codex, `read_file` and `read_log` are parallel, while `edit_file`, `run_tests` and `load_skill` are serial. For example, given `read(A), read(B), edit(A), run_tests()`, the harness runs the two reads together, then the edit, then the tests. The results are returned in the order of the calls.
+Reads change nothing, so they can run in parallel; edits and tests must run one by one. In our mini Codex, `read_file`, `read_log` and `read_memory` are parallel, while `edit_file`, `run_tests` and `load_skill` are serial.
 
 ```python
     # class Registry (continued)
@@ -227,25 +264,16 @@ Reads change nothing, so they can run in parallel; edits and tests must run one 
         return results
 ```
 
-The model never sees the parallel flag. It lists several calls in one reply when none of them needs the result of another, and the harness decides how to run them by looking up each name:
+The model never sees the parallel flag. It lists several calls in one reply, and the harness decides how to run them by looking up each name. Suppose one reply contains four calls.
 
-```python
-# From the harness: the names registered with parallel=True.
-parallel = {"read_file", "read_log"}
+| Call | Parallel? | When it runs |
+|---|---|---|
+| `read_file("A.py")` | Yes | First, together with the next call |
+| `read_file("B.py")` | Yes | First |
+| `edit_file("A.py", ...)` | No | After both reads |
+| `run_tests()` | No | After the edit |
 
-# From the model: four calls in one reply ("type" is omitted).
-calls = [
-    {"id": "1", "function": {"name": "read_file", "arguments": '{"path": "A.py"}'}},
-    {"id": "2", "function": {"name": "read_file", "arguments": '{"path": "B.py"}'}},
-    {"id": "3", "function": {"name": "edit_file", "arguments": '{"path": "A.py", ...}'}},
-    {"id": "4", "function": {"name": "run_tests", "arguments": '{}'}},
-]
-
-# Is the name in the parallel set?
-[call["function"]["name"] in parallel for call in calls]
-# → [True, True, False, False]
-#    1 and 2 run together, then 3, then 4
-```
+The results are returned in the order of the calls, whichever read finishes first.
 
 Both harnesses default to serial execution. DeepSeek Harness ([batch.ts](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tools/src/batch.ts)) batches up to 10 parallel calls, while Codex ([parallel.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/parallel.rs)) uses a read-write lock and also allows concurrent shell commands.
 
@@ -265,6 +293,8 @@ def remote(client, name):
     return lambda **arguments: client.call_tool(name, arguments)
 ```
 
+For example, an issue tracker might offer `search_issues` and `delete_issue`. If we approve only the first, the agent can look up a bug report but cannot delete one.
+
 
 ### 3. Execution Environment
 
@@ -272,7 +302,7 @@ The execution environment sits behind every tool call. A tool says what to do; t
 
 #### 3.1 Workspace and Boundaries
 
-Every file operation goes through one gate. `resolve` keeps paths inside the project, and `check_edit` allows writes only to approved files. This is not a sandbox: the tests still run arbitrary code.
+Every file operation passes one gate. `resolve` keeps paths inside the project, and `check_edit` allows writes only to approved files. This is not a sandbox: the tests still run arbitrary code.
 
 ```python
 import subprocess                # run the tests in a separate process
@@ -326,9 +356,11 @@ Each read returns a content hash as the file's revision. An edit must name that 
         return {"revision": digest(text)}
 ```
 
+Suppose the user saves `calc.py` just after the model has read it. The revisions no longer match, so the edit fails instead of overwriting the user's work. An edit that replaces only the word `return` also fails if the file contains it twice.
+
 #### 3.3 Running Code and Verification
 
-A passing test counts only for the version of the files it ran on. The workspace records a snapshot before `run_tests`, and `verify` checks it again at the end, so a later edit invalidates an earlier pass.
+A pass counts only for the file versions it ran on. The workspace records a snapshot before `run_tests`, and `verify` checks it again at the end, so a later edit invalidates an earlier pass.
 
 ```python
     # class Workspace (continued)
@@ -354,9 +386,23 @@ A passing test counts only for the version of the files it ran on. The workspace
         return "passed" if exit_code == 0 else "failed"
 ```
 
+| What the agent did | `verify()` |
+|---|---|
+| Edited the file and claimed success | `untested` |
+| Edited the file, then ran the tests | `passed` or `failed` |
+| Ran the tests, then edited the file again | `stale` |
+
 #### 3.4 Approval and Sandboxing
 
-*Approval* decides whether an action is allowed; *sandboxing* limits what it can reach while running. Both belong to the environment, so every tool follows the same policy. Our `check_edit` is a minimal approval rule; a real harness asks the user before risky actions and enforces the sandbox through the operating system, e.g. Seatbelt on macOS or bubblewrap on Linux.
+*Approval* decides whether an action is allowed; *sandboxing* limits what it can reach while running. Both belong to the environment, so every tool follows the same policy. Our `check_edit` is a minimal approval rule. For an agent working on the orders API, a policy might look like this.
+
+| Action | Decision |
+|---|---|
+| `git diff`, run the unit tests | Allow |
+| `pip install`, `git push`, run a database migration | Ask the user |
+| Read `~/.ssh`, connect to the production database | Deny |
+
+A real sandbox is enforced by the OS, e.g. Seatbelt on macOS or bubblewrap on Linux.
 
 DeepSeek Harness checks each call in its [tool pipeline](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tools/README.md) (allow, deny or ask) and sandboxes shells in a separate [package](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/sandbox/README.md). Codex's [ToolOrchestrator](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/orchestrator.rs) handles approval, sandboxing and retries. A sandbox denial should not be reported as a failed test: the test may never have run.
 
@@ -428,7 +474,7 @@ How much of a reporting skill should we send to the model when the user asks us 
 
 For example, Anthropic's [PDF skill](https://github.com/anthropics/skills/blob/main/skills/pdf/SKILL.md) covers text extraction directly in `SKILL.md`. For a request to fill out a form, it points the model to `FORMS.md`.
 
-Our mini Codex implements the first two levels. We assume the skill files are trusted and well formed. For simplicity, we read every `SKILL.md` into memory at startup and send only the catalog to the model initially.
+Our mini Codex implements the first two levels. We assume the skill files are trusted and well formed. For simplicity, we read every `SKILL.md` at startup and first send only the catalog.
 
 ```python
 from pathlib import Path
@@ -458,7 +504,7 @@ class Skills:
         return {"loaded": name}
 ```
 
-**Skill triggering.** We expose the loader with `registry.add(skills.load_skill)`. Given the request *Review this change to the tests*, how does the model know which skill to load? It can see only the catalog. This is why we mention test changes in the description, even though the instructions already cover them.
+**Skill triggering.** We expose the loader with `registry.add(skills.load_skill)`. Given the request *Review this change to the tests*, how does the model know which skill to load? It can see only the catalog. This is why the description mentions test changes.
 
 ```python
 # Assume the example above is saved as skills/review-agent/SKILL.md.
@@ -470,13 +516,13 @@ class Skills:
 
 Why does `load_skill` return only a confirmation? In Section 5, `Context.build` includes the contents of `skills.active` in each request. Even if we later summarize the step that loaded the skill, its instructions remain available.
 
-DeepSeek's [skill registry](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) combines local and packaged skills into one catalog. Loading its [office skill](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-office/README.md) makes three document tools available on the next step. Our loader leaves the tool list unchanged.
+DeepSeek's [skill registry](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) combines local and packaged skills into one catalog. Loading its [office skill](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/skill/skill-office/README.md) makes three document tools available on the next step. Our loader adds no tools.
 
 #### 4.3 Skill Composition
 
 Now suppose we ask the agent to *fix* the original bug in `calc.py`. How does it go from a failing assertion to a verified fix?
 
-In [Superpowers](https://github.com/obra/superpowers), one skill can refer to another. Its debugging skill directs the agent to two other skills, one for reproducing the bug and one for verifying the fix. With the original test in place, a run might look like this.
+In [Superpowers](https://github.com/obra/superpowers), one skill can refer to another. Its debugging skill directs the agent to two others, one to reproduce the bug and one to verify the fix. With the original test, a run might look like this.
 
 | Skill | What the agent does | What it learns |
 |---|---|---|
@@ -533,11 +579,11 @@ class Context:
         lines = result["output"].splitlines()
         errors = [line for line in lines
                   if line.startswith(("FAIL: ", "ERROR: ", "AssertionError:"))]
-        
+
         # 3. Keep the original output if no errors are found.
         if not errors:
             return text
-        
+
         # 4. Return the exit code and selected error messages.
         return "\n".join([f"exit_code={result['exit_code']}", *errors])
 ```
@@ -550,7 +596,7 @@ FAIL: test_add (test_calc.TestCalc.test_add)
 AssertionError: -1 != 5
 ```
 
-**Truncation and retrieval.** We filter long test logs first. For other tools, or if the filtered log is still too long, we keep the head and tail. In either case, `read_log` lets us recover the original output one page at a time.
+**Truncation and retrieval.** We filter long test logs first. For other tools, or if the filtered log is still too long, we keep the head and tail. In either case, `read_log` recovers the original page by page.
 
 ```python
     # class Context (continued)
@@ -584,17 +630,17 @@ The offset refers to the original serialized result. Our log lives in memory for
 
 #### 5.2 History Compaction and Context Construction
 
-**Compaction.** Even short tool results accumulate over a long turn. Suppose we have six steps but only enough room for the three most recent ones. We summarize the first three and keep the remaining three. For simplicity, the summary retains the first 100 characters of each of the last eight tool results from the older steps.
+**Compaction.** Even short tool results accumulate over a long turn. Suppose we have six steps but only enough room for the three most recent ones. We summarize the first three and keep the remaining three. The rules, the task and the loaded skills always stay.
+
+```text
+Before:  Rules | Task | Skills | S1 | S2 | S3 | S4 | S5 | S6
+After:   Rules | Task | Skills | Summary(S1–S3) | S4 | S5 | S6
+```
+
+For simplicity, the summary keeps the first 100 characters of the last eight tool results.
 
 ```python
     # class Context (continued)
-    # Context Construction (6 steps, cut=3)
-    #
-    # System Prompt       → Keep
-    # User Task           → Keep
-    # Loaded Skills       → Keep
-    # S1, S2, S3          → Summarize
-    # S4, S5, S6          → Keep
     def tool_names(self, message):
         return {call["id"]: call["function"]["name"]
                 for call in message.get("tool_calls") or []}
@@ -611,7 +657,7 @@ The offset refers to the original serialized result. Our log lives in memory for
 
 This summary is a short execution log. We could also ask an LLM to summarize why we tried a patch and what remains unresolved.
 
-**Context construction.** We first try to fit all steps after shortening their tool outputs. If the request is too large, we move the oldest step into the summary and try again. Each model reply stays with all its tool results.
+**Context construction.** We first try to fit all steps after shortening their tool outputs. If the request is too large, we move the oldest step into the summary and retry. A reply always stays with its results.
 
 ```python
     # class Context (continued)
@@ -651,13 +697,13 @@ This summary is a short execution log. We could also ask an LLM to summarize why
         raise ValueError("Context budget too small for the required messages")
 ```
 
-For simplicity, we count characters in the serialized messages. A token budget also needs to account for tool schemas, message framing and space for the reply. We try each cut in turn since our example has only a few steps. If even the required messages exceed the budget, we raise an error.
+For simplicity, we count characters in the serialized messages. A token budget also needs to account for tool schemas, message framing and space for the reply. We try each cut in turn since our example is short. If even the required messages exceed the budget, we raise an error.
 
 DeepSeek Harness separates [when to compact from how to summarize](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/README.md). In Codex, [history.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/context_manager/history.rs) manages the conversation history used by the turn loop.
 
 #### 5.3 Prompt Caching
 
-Providers can reuse the [KV cache](https://www.weideng.org/posts/inside_transformers/) across requests that share an identical prompt prefix. How much of this prefix survives compaction? Let S1, S2, etc. denote steps and assume the tools and skills remain unchanged.
+Providers can reuse the [KV cache](https://www.weideng.org/posts/inside_transformers/) across requests that share an identical prompt prefix. How much of it survives compaction? Let S1, S2, etc. denote steps, with the tools and skills unchanged.
 
 | Call | Shared prefix with the previous call | New suffix |
 |---|---|---|
@@ -667,14 +713,14 @@ Providers can reuse the [KV cache](https://www.weideng.org/posts/inside_transfor
 
 Call 2 simply appends S3 to the previous prompt. After compaction, Call 3 shares only the rules and task with Call 2. Although S3 remains unchanged, its preceding tokens have changed, so its KV states must be recomputed.
 
-Cache-Stable Compression. Shortening the same tool output differently across model calls can invalidate the cached prefix. We therefore use a fixed truncation limit and preserve the original call ID in read_log. RTK follows a similar principle by requiring its proxy rules to be cache-stable.
+**Cache-stable compression.** Shortening the same tool output differently across model calls can invalidate the cached prefix. We therefore use a fixed truncation limit and preserve the original call ID in `read_log`. RTK follows a similar principle by requiring its proxy rules to be cache-stable.
 
-Tool order matters too. In [Unrolling the Codex Agent Loop](https://openai.com/index/unrolling-the-codex-agent-loop/), the Codex team describes how listing the same MCP tools in different orders caused cache misses. 
+Tool order matters too. In [Unrolling the Codex Agent Loop](https://openai.com/index/unrolling-the-codex-agent-loop/), the Codex team describes how listing the same MCP tools in different orders caused cache misses.
 
 
 ### 6. Session Management
 
-A **session** corresponds roughly to a chat in ChatGPT. *Session management* keeps track of the conversation, tool calls, and agent state across multiple user turns. 
+A **session** corresponds roughly to a chat in ChatGPT. *Session management* keeps track of the conversation, tool calls, and agent state across multiple user turns.
 
 Suppose our mini Codex has fixed `add` in `calc.py`. We then ask a follow-up question: *would the old implementation have passed the test if the second argument were zero?* We know what "the old implementation" refers to, but the agent may not. Each call to `run_turn` starts with an empty list of steps, and reading `calc.py` again shows only the new code.
 
@@ -689,18 +735,17 @@ We distinguish four terms:
 | Turn | Everything from a user request to the agent's final answer. |
 | Session | A sequence of related turns. |
 
-A turn usually takes several steps, as in our running example:
+Turn 1 below is our running example. Turn 2 needs no tools.
 
 ```text
 Session
-└── Turn 1: Fix add in calc.py
-    ├── Step 1: LLM → read_file  → file contents
-    ├── Step 2: LLM → edit_file  → file updated
-    ├── Step 3: LLM → run_tests  → passed
-    └── Step 4: LLM → "Fixed."
+├── Turn 1: Fix add in calc.py
+│   ├── Step 1: LLM → run_tests             → failed
+│   ├── Step 2: LLM → read_file, read_file  → file contents
+│   ├── Step 3: LLM → edit_file, run_tests  → passed
+│   └── Step 4: LLM → "Fixed."
 └── Turn 2: Would the old code pass if b = 0?
-    ├── Step 1: LLM → analyze the previous code
-    └── Step 2: LLM → "Yes."
+    └── Step 1: LLM → "Yes, since a - 0 = a + 0."
 ```
 
 A session stores its turns in order, and each completed turn can be saved as one line of JSON.
@@ -739,9 +784,9 @@ For the follow-up question, the most useful evidence is the earlier `read_file` 
 
 The file stores every turn. For simplicity, we replay only the last one and assume it fits in the context window. We also save only at turn boundaries, so a crash in the middle of a turn loses its unfinished steps. [LangGraph](https://langchain-ai.github.io/langgraph/) is a useful reference for checkpointing within a workflow.
 
-One subtlety: resuming a conversation leaves the workspace untouched. Forking a session to try two different patches would also require two copies of the files.
+Resuming restores the conversation, not the files. If the user has edited `calc.py` in the meantime, the agent must read it again.
 
-Codex records each session as a [rollout](https://github.com/openai/codex/blob/main/codex-rs/core/src/rollout.rs), and DeepSeek Harness keeps sessions durable through [session persistence](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-persistence/README.md).
+Codex records each session as a [rollout](https://github.com/openai/codex/blob/main/codex-rs/core/src/rollout.rs), and DeepSeek Harness uses [session persistence](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-persistence/README.md).
 
 #### 6.3 Session Trees and Branching
 
@@ -790,12 +835,12 @@ session.append("Try patch B")
 session.history() # Active path: 0 → 1 → 3
 ```
 
-Branching changes the conversation history available to the model, while the underlying workspace remains unchanged.
+Branching changes only the conversation. The workspace still contains patch A, so we must restore the files before trying patch B, or keep a separate copy for each branch.
 
 
 ### 7. Memory Management
 
-In a new session, we ask our mini Codex: Why did we use a nonzero second argument in the addition test? Since Section 6 saves every session, why not simply feed the entire history back to the model?
+In a new session, we ask our mini Codex: *why did we use a nonzero second argument in the addition test?* Since Section 6 saves every session, why not feed the full history to the model?
 
 Even if the history fits in the context window, processing it is expensive. Consider a single layer of [multi-head self-attention](https://www.weideng.org/posts/inside_transformers/) with $N$ tokens and hidden dimension $d$, excluding linear projections.
 
@@ -807,7 +852,18 @@ Even if the history fits in the context window, processing it is expensive. Cons
 
 Prefill computes $O(N^2)$ attention scores per head. With a KV cache, each decoding step computes only $O(N)$ scores, but the cost still grows with the history.
 
-For our question, a single observation from the previous session is enough.
+For our question, a single observation from the previous session is enough. The rest of this section follows such an observation from the session log to the context.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 60, "padding": 6}, "themeVariables": {"fontSize": "13px"}}}%%
+flowchart LR
+    A[Session log] -->|"extract (7.1)"| B[(Memory)]
+    B -->|"reflect (7.1)"| P[Principle]
+    P -->|consolidate| B
+    B -->|"recall (7.2)"| C[Preview in context]
+    C -->|read_memory| E[Full record]
+    B -->|"expire, retract (7.3)"| D[No longer recalled]
+```
 
 #### 7.1 What should an agent remember?
 
@@ -848,29 +904,22 @@ Section 6 saved the episode. Here we extract a fact from it. If the testing proc
 | `project_A.md` | Project A | `calc.py` had a subtraction bug. |
 | `project_B.md` | Project B | `calc.py` uses NumPy. |
 
-The harness selects the memory files before searching.
-
-```python
-def recall(query, project):
-    return search(query, files=[
-        "memories/user.md",
-        f"memories/{project}.md",
-    ])
-```
+The harness selects the files before searching, so a question about Project A never reaches the notes of Project B. Our implementation below covers a single project.
 
 ##### 7.1.2 Extraction and Consolidation
 
-**Selection.** Not everything in a session deserves long-term memory. Consider what we observed while fixing `add`.
+**Selection.** Not everything in a session deserves long-term memory. Consider these observations.
 
 | Information | Worth Remembering? |
 |---|---|
 | Read `calc.py`. | No |
-| Ran `pytest`. | No |
+| Ran the tests. | No |
 | `add(2, 3)` returned `-1`. | Maybe |
 | `add(2, 0)` hides the subtraction bug. | Yes |
 | Fixed. All tests passed. | Usually not |
+| The user wants pages in the orders API to start at 1. | Yes |
 
-The final reply confirms success but offers little reusable knowledge. What matters is why some test inputs expose a bug while others do not. We retain the lesson and leave the remaining details in the session log.
+The final reply confirms success but teaches us little. We keep what the code cannot tell us later: why some inputs hide a bug, and what the user decided. The rest stays in the session log.
 
 **Automatic extraction.** Let us run both versions of `add` on the same two inputs.
 
@@ -956,26 +1005,22 @@ def reflect(memory, memory_ids, ask_llm):
     return ask_llm(prompt + "\n" + json.dumps(observations))
 ```
 
-Given the two memories,
+Given the two notes, the LLM may return the following principle.
 
 ```text
-Memory 1: Adding zero hides the subtraction bug.
-Memory 2: Multiplying by one hides the identity-function bug.
+calc.add:       A zero second argument hides the subtraction bug.
+calc.multiply:  Multiplying by one hides the identity-function bug.
 
-Reflection:
-Choose test inputs on which the faulty and correct
-implementations disagree.
+Reflection:     Choose inputs on which the faulty and correct functions disagree.
 ```
 
-Mathematically, for a correct implementation $f$ and a faulty implementation $\tilde{f}$, we seek inputs satisfying
+Mathematically, for a correct implementation $f$ and a faulty one $\tilde{f}$, we seek inputs satisfying
 
-$$
-\begin{align}
-f(x) \neq \tilde{f}(x).
-\end{align}
-$$
+$$\begin{align}
+f(x) \neq \tilde{f}(x).\notag
+\end{align}$$
 
-We then consolidate the resulting principle into long-term memory, keeping links to the original observations.
+We then store the principle in long-term memory, with links to the original observations.
 
 ```python
 def consolidate(memory, key, memory_ids, ask_llm):
@@ -992,17 +1037,16 @@ def consolidate(memory, key, memory_ids, ask_llm):
 | Reflection | Past observations | Generalized knowledge |
 | Consolidation | Generalized knowledge | Long-term memory with provenance |
 
-[Hindsight](https://github.com/hindsightai/hindsight) uses reflection to reason over past observations. Codex separates per-session extraction from [global consolidation](https://github.com/openai/codex/blob/main/codex-rs/memories/README.md).
-
+[Hindsight](https://github.com/hindsightai/hindsight) reflects on past observations. Codex separates extraction from [global consolidation](https://github.com/openai/codex/blob/main/codex-rs/memories/README.md).
 
 ##### 7.1.3 Storage, Indexing and Provenance
 
-**Storage.** We store each memory as a short note together with its source, evidence, and period of validity.
+**Storage.** We store each memory as a note with its source, evidence, and period of validity.
 
 | Field | Meaning | Example |
 |---|---|---|
 | `key` | Topic | `calc.add` |
-| `note` | Knowledge | Adding zero hides the subtraction bug. |
+| `note` | Knowledge | A zero second argument hides the subtraction bug. |
 | `source` | Origin | `repair-01` |
 | `evidence` | Supporting evidence | `[[0, 2, 2], [3, -1, 5]]` |
 | `since` | Valid from | `2026-01-01` |
@@ -1015,7 +1059,7 @@ import json
 import re
 from collections import Counter
 from datetime import date
-from math import sqrt
+from math import exp, sqrt
 from pathlib import Path
 
 class Memory:
@@ -1053,13 +1097,27 @@ class Memory:
         return self.rows[memory_id].copy()
 ```
 
+Here are the four memories used in the rest of this section.
+
+```python
+memory = Memory("project_notes.json")
+repair_id = record_comparison(memory, evidence, "repair-01")             # 0
+command_id = memory.remember("tests.command", "Run tests with unittest.",
+                             "setup", since="2026-01-01")                # 1
+multiply_id = memory.remember("calc.multiply",
+    "Multiplying by one hides the identity-function bug.", "repair-02")  # 2
+rule_id = memory.remember("testing.inputs",
+    "Choose inputs on which the faulty and correct functions disagree.",
+    "reflection", {"parents": [repair_id, multiply_id]})                 # 3
+```
+
 We assume a single writer and exclude secrets before storage. [MemPalace](https://github.com/MemPalace/mempalace) also preserves and indexes the original conversation text.
 
 **Indexing.** Suppose we have accumulated 100,000 memories and want to recall how to run tests. Scanning every record can be expensive. Two common indexing approaches are:
 
 | Index | Organization | Example |
 |---|---|---|
-| Inverted Index | Keywords → Memory IDs | `unittest` → `[0, 12, 98]` |
+| Inverted Index | Keywords → Memory IDs | `pagination` → `[5, 12, 98]` |
 | Vector Index | Embeddings → Memory IDs | Find semantically similar memories. |
 
 An inverted index for our running example might contain:
@@ -1074,7 +1132,7 @@ index = {
 }
 ```
 
-Searching for `subtraction` retrieves Memory 0 directly. A vector index can also retrieve it for a related question without exact keyword matches. For simplicity, our implementation scans the stored memories.
+Searching for `subtraction` retrieves Memory 0 directly. A vector index can also find it without exact keyword matches. For simplicity, our implementation scans the stored memories.
 
 **Provenance.** Where did a memory come from? An extracted memory points to its original session, while a consolidated memory can point to multiple earlier memories.
 
@@ -1083,7 +1141,8 @@ Memory 3: Choose inputs on which the faulty
           and correct functions disagree.
           evidence = {"parents": [0, 2]}
     │
-    ├── Memory 0: Adding zero hides the subtraction bug.
+    ├── Memory 0: A zero second argument hides the
+    │             subtraction bug.
     │             source = "repair-01"
     │
     └── Memory 2: Multiplying by one hides the
@@ -1091,15 +1150,7 @@ Memory 3: Choose inputs on which the faulty
                   source = "repair-02"
 ```
 
-If we question the consolidated rule, we can follow its parent IDs and inspect the original observations.
-
-```python
-# After consolidation:
-# memory.read_memory(rule_id)["evidence"]
-# {"parents": [0, 2]}
-```
-
-This allows the agent to verify a conclusion against its original evidence and trace derived memories back to their sources.
+If we question the rule, we can follow its parent IDs to the original observations.
 
 #### 7.2 What should an agent recall?
 
@@ -1107,7 +1158,7 @@ Our opening question never mentions the key `calc.add`. How can we find the righ
 
 ##### 7.2.1 Retrieval and Ranking
 
-**Keyword search.** We represent the query and each memory as binary word vectors. Their cosine similarity is
+**Keyword search.** The query and each memory become binary word vectors with cosine similarity
 
 $$\begin{align}
 \mathrm{s(q,m) = \frac{x_q^\top x_m}{\|x_q\|_2\|x_m\|_2}
@@ -1118,7 +1169,7 @@ where $Q$ and $M$ are the corresponding sets of words. A query about the subtrac
 
 **Semantic search.** What if we ask *which inputs distinguish the two implementations?* The wording has changed, but the note is still relevant. We encode the query and each memory as unit vectors and use their dot product as the cosine similarity.
 
-**Hybrid retrieval.** How should we compare a keyword score of 0.4 with an embedding score of 0.7? **Reciprocal rank fusion** (RRF) combines their rankings.
+**Hybrid retrieval.** Keywords suit exact names, such as `page_size`. Embeddings suit paraphrases, such as *why do clients miss orders?* How do we compare a keyword score of 0.4 with an embedding score of 0.7? **Reciprocal rank fusion** (RRF) combines their rankings.
 
 $$\begin{align}
 \mathrm{RRF}(m)=\sum_{r:\,m\in r}
@@ -1148,7 +1199,7 @@ For example, when designing an addition test, we might assign the following scor
 | Memory | Recency | Importance | Relevance | Total |
 |---|---:|---:|---:|---:|
 | Read `calc.py`. | 0.9 | 0.1 | 0.4 | 1.4 |
-| Adding zero hides the subtraction bug. | 0.5 | 0.9 | 1.0 | **2.4** |
+| A zero second argument hides the subtraction bug. | 0.5 | 0.9 | 1.0 | **2.4** |
 | Run tests with unittest. | 0.8 | 0.6 | 0.5 | 1.9 |
 
 With equal weights, an older but important and relevant memory can outrank a recent one.
@@ -1161,79 +1212,88 @@ R(m)=\exp(-\lambda\Delta t_m),\notag
 
 where $\Delta t_m$ is the time since the memory was last accessed. Importance can be assigned during extraction, while relevance comes from retrieval.
 
-```python
-# class Memory (continued)
-def recall(self, query, k=3, as_of=None, weights=(1, 1, 1)):
-    from math import exp
+Putting these pieces together, `recall` works as follows.
 
-    day = as_of or date.today().isoformat()
-
-    def words(text):
-        return set(re.findall(r"[a-z0-9]+", text.lower()))
-
-    q = words(query)
-    vector = self.embed(query) if self.embed else None
-    lexical, semantic = [], []
-
-    # 1. Retrieve relevant candidates.
-    for i, row in enumerate(self.rows):
-        if day < row["since"] or (row["until"] and day >= row["until"]):
-            continue
-
-        text = row["key"] + " " + row["note"]
-        tokens = words(text)
-
-        score = len(q & tokens) / sqrt(max(1, len(q) * len(tokens)))
-        if score >= 0.25:
-            lexical.append((score, i))
-
-        if vector is not None:
-            pairs = zip(vector, self.embed(text), strict=True)
-            similarity = sum(a * b for a, b in pairs)
-            if similarity >= 0.6:
-                semantic.append((similarity, i))
-
-    # 2. Fuse relevance rankings.
-    relevance = Counter()
-    for hits in (lexical, semantic):
-        for rank, (_, i) in enumerate(sorted(hits, reverse=True), 1):
-            relevance[i] += 1 / (60 + rank)
-
-    if not relevance:
-        return []
-
-    # 3. Combine recency, importance and relevance.
-    scores = {}
-    for i, score in relevance.items():
-        row = self.rows[i]
-        last = row.get("last_accessed", row["since"])
-        age = max(0, (date.fromisoformat(day)
-                     - date.fromisoformat(last)).days)
-
-        R = exp(-0.01 * age)
-        I = row.get("importance", 0.5)
-        C = score / max(relevance.values())
-
-        scores[i] = weights[0] * R + weights[1] * I + weights[2] * C
-
-    # 4. Return short previews and update access times.
-    ids = sorted(scores, key=scores.get, reverse=True)[:k]
-
-    if as_of is None:
-        for i in ids:
-            self.rows[i]["last_accessed"] = day
-        self.save()
-
-    return [{"id": i, "note": self.rows[i]["note"][:120]}
-            for i in ids]
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 30, "padding": 6}, "themeVariables": {"fontSize": "13px"}}}%%
+flowchart LR
+    A[Query] --> B[Skip expired]
+    B --> C[Keyword search]
+    B --> D[Semantic search]
+    C --> E[Fuse with RRF]
+    D --> E
+    E --> F[Add recency and importance]
+    F --> G[Top-k previews]
 ```
 
-Importance is optional and defaults to 0.5. We can assign it when extracting a memory or update it later.
+```python
+    # class Memory (continued)
+    def recall(self, query, k=3, as_of=None, weights=(1, 1, 1)):
+        day = as_of or date.today().isoformat()
+
+        def words(text):
+            return set(re.findall(r"[a-z0-9]+", text.lower()))
+
+        q = words(query)
+        vector = self.embed(query) if self.embed else None
+        lexical, semantic = [], []
+
+        # 1. Retrieve relevant candidates.
+        for i, row in enumerate(self.rows):
+            if day < row["since"] or (row["until"] and day >= row["until"]):
+                continue
+
+            text = row["key"] + " " + row["note"]
+            tokens = words(text)
+
+            score = len(q & tokens) / sqrt(max(1, len(q) * len(tokens)))
+            if score >= 0.25:
+                lexical.append((score, i))
+
+            if vector is not None:
+                pairs = zip(vector, self.embed(text), strict=True)
+                similarity = sum(a * b for a, b in pairs)
+                if similarity >= 0.6:
+                    semantic.append((similarity, i))
+
+        # 2. Fuse relevance rankings.
+        relevance = Counter()
+        for hits in (lexical, semantic):
+            for rank, (_, i) in enumerate(sorted(hits, reverse=True), 1):
+                relevance[i] += 1 / (60 + rank)
+
+        if not relevance:
+            return []
+
+        # 3. Combine recency, importance and relevance.
+        scores = {}
+        for i, score in relevance.items():
+            row = self.rows[i]
+            last = row.get("last_accessed", row["since"])
+            age = max(0, (date.fromisoformat(day)
+                         - date.fromisoformat(last)).days)
+
+            R = exp(-0.01 * age)
+            I = row.get("importance", 0.5)
+            C = score / max(relevance.values())
+
+            scores[i] = weights[0] * R + weights[1] * I + weights[2] * C
+
+        # 4. Return short previews and update access times.
+        ids = sorted(scores, key=scores.get, reverse=True)[:k]
+
+        if as_of is None:
+            for i in ids:
+                self.rows[i]["last_accessed"] = day
+            self.save()
+
+        return [{"id": i, "note": self.rows[i]["note"][:120]}
+                for i in ids]
+```
+
+Importance is optional and defaults to 0.5. We can set it during extraction or update it later.
 
 ```python
-memory = Memory("project_notes.json")
-repair_id = record_comparison(memory, evidence, "repair-01")
-
 memory.rows[repair_id]["importance"] = 0.9
 memory.save()
 
@@ -1262,7 +1322,7 @@ A reranker, such as a cross-encoder or an LLM, evaluates each shortlisted memory
 
 ##### 7.2.2 Memory Injection and Progressive Retrieval
 
-**Automatic injection.** Suppose we ask *why did we use a nonzero second argument in the addition test?* At the start of the turn, the harness calls `memory.recall(task)` and injects the retrieved previews into the context.
+**Automatic injection.** Suppose we ask our opening question again. At the start of the turn, the harness calls `memory.recall(task)` and injects the retrieved previews into the context.
 
 ```json
 [
@@ -1288,7 +1348,7 @@ The model can already answer the question from this preview.
 
 The model now knows that the old implementation returned `-1` for `add(2, 3)`.
 
-**Progressive disclosure.** We can organize memory access into three levels, much like skill loading in Section 4.
+**Progressive disclosure.** Memory access has three levels, much like skill loading in Section 4.
 
 | Level | Information | Access |
 |---|---|---|
@@ -1331,11 +1391,9 @@ def start_turn(rules, skills, session, memory, task, registry):
     return SessionContext(rules, skills, session, notes)
 ```
 
-Retrieving once per turn keeps memory previews stable across model calls and helps preserve the cached prompt prefix.
+Retrieving once per turn keeps the previews stable and preserves the cached prefix.
 
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/context/session-reference/README.md) also supports loading earlier sessions as bounded, read-only snapshots.
-
-
 
 #### 7.3 What should an agent forget?
 
@@ -1343,7 +1401,7 @@ A command that is outdated today might still be the right answer for February.
 
 ##### 7.3.1 Conflict Resolution and Temporal Validity
 
-Suppose the project switches from `unittest` to `pytest` on March 1. Both memories are correct for their respective dates.
+Suppose we switch from `unittest` to `pytest` on March 1. Each memory is correct for its time.
 
 | Memory | Since | Until |
 |---|---|---|
@@ -1376,24 +1434,11 @@ Should we forget the lesson about `add` just because we have not used it in six 
 
 Decay is already part of our recency score in Section 7.2.1. Expiration is implemented through `memory.expire()`. Both preserve the original record.
 
-Deletion also requires removing sensitive content from indexes, summaries and other stored copies.
+Deletion must also reach indexes, summaries and other copies.
 
 ##### 7.3.3 Dependency Invalidation
 
-Recall how we consolidated two arithmetic bugs into a general testing principle.
-
-```text
-Memory 3: Choose inputs on which the faulty
-          and correct functions disagree.
-          evidence = {"parents": [0, 2]}
-    │
-    ├── Memory 0: Adding zero hides the subtraction bug.
-    │
-    └── Memory 2: Multiplying by one hides the
-                  identity-function bug.
-```
-
-Suppose we discover that the evidence for Memory 2 came from the wrong implementation. We retract Memory 2 and flag Memory 3 for review.
+In Section 7.1.3, Memory 3 was derived from Memories 0 and 2. Suppose the evidence for Memory 2 came from the wrong implementation. We retract it and flag Memory 3 for review.
 
 | Memory | Before | After |
 |---|---|---|
@@ -1432,7 +1477,7 @@ if row.get("status", "active") != "active":
     continue
 ```
 
-Memory 3 may still be correct. We can revisit its supporting observations, run reflection again and update the consolidated knowledge.
+Memory 3 may still be correct. We can run reflection again on the remaining evidence.
 
 #### 7.4 Does memory actually help?
 
@@ -1440,7 +1485,7 @@ We evaluate memory on retrieval quality, task performance, and compute cost.
 
 ##### 7.4.1 Retrieval Quality
 
-**Recall@k** measures the fraction of relevant memories found among the top $k$ results.
+**Recall@k** measures the fraction of relevant memories found among the top $k$ results. We also check for irrelevant matches and temporal validity.
 
 ```python
 def recall_at_k(hits, relevant, k):
@@ -1452,8 +1497,6 @@ assert memory.recall("CSS") == []
 assert command_on("2026-02-28") == "Run tests with unittest."
 assert command_on("2026-03-01") == "Run tests with pytest."
 ```
-
-We check retrieval accuracy, irrelevant matches and temporal validity.
 
 ##### 7.4.2 Task Performance
 
@@ -1467,7 +1510,7 @@ We run the same task in three fresh sessions, keeping the model and workspace fi
 
 If oracle memory outperforms retrieved memory, retrieval may be the bottleneck.
 
-Can we verify that the model actually uses its memory? Ask *which two values did we try for the second argument?*
+Does the model actually use its memory? Ask *which two second arguments did we try?*
 
 | Experiment | Stored Evidence | Expected Answer |
 |---|---|---|
@@ -1492,18 +1535,18 @@ For each strategy, measure task accuracy, total input tokens and end-to-end late
 
 ### 8. Planning and Task Management
 
-Both tests pass. Are we done?
+Recall the two bugs from Section 7. The old `add` returned `a - b`, and the old `multiply` simply returned `a`. We give our mini Codex the following task.
+
+> Add a regression test for each bug. Show that each test catches the original bug. Keep the existing tests and leave `calc.py` unchanged.
+
+Here is its first draft of `test_calc.py`. Both tests pass. Are we done?
 
 ```python
 assert add(2, 3) == 5
 assert multiply(3, 1) == 3
 ```
 
-Recall the two bugs from Section 7. The old `add` returned `a - b`, and the old `multiply` simply returned `a`. Suppose we give our mini Codex the following task.
-
-> Add a regression test for each bug. Show that each test catches the original bug. Keep the existing tests and leave `calc.py` unchanged.
-
-The first assertion catches the subtraction bug. The second passes even if we put the multiplication bug back.
+The first assertion catches the subtraction bug. The second misses the multiplication bug.
 
 #### 8.1 What makes a good plan?
 
@@ -1533,8 +1576,6 @@ Here is one possible plan. A single task may take several model calls and tool c
 - [ ] Add regression tests for `add` and `multiply`.
 - [ ] Run the tests on both the old and current implementations.
 - [ ] Verify that `calc.py` remains unchanged.
-
-The user can approve the plan or request changes before execution.
 
 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/plan/plan-mode/README.md) presents the proposed plan through `exit_plan_mode`. The user can approve it or request changes. Its planning instructions leave the tools available, so we enforce file permissions separately, as in Section 3.
 
@@ -1583,7 +1624,7 @@ print(check(cases["multiply"]))  # (3, 3, False)
 
 We supply the expected values independently. With a real test runner we would also check which assertion failed. An import error can give us a nonzero exit code before the test even runs.
 
-**Task dependencies.** The two cases can be checked independently. For this example, we wait until both checks pass before running the full suite or reviewing the diff. We can then do those two tasks in either order.
+**Task dependencies.** The two cases can be checked independently. Here we wait until both checks pass before running the full suite or reviewing the diff. Those two can run in either order.
 
 ```python
 requires = {
@@ -1619,6 +1660,18 @@ flowchart TD
     style B fill:#fef3c7,stroke:#d97706,color:#92400e
 ```
 
+**A larger example.** The same `ready` function handles pagination in the orders API. Once the endpoint is verified, the web client and the docs can be updated in parallel. The release comes last.
+
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 30, "padding": 6}, "themeVariables": {"fontSize": "13px"}}}%%
+flowchart LR
+    A[Endpoint] --> B[Web client]
+    A --> C[Docs]
+    B --> D[End-to-end tests]
+    C --> E[Release]
+    D --> E
+```
+
 #### 8.4 When should we revise the plan?
 
 Running `multiply(3, 1)` again will give us the same result. The observation tells us what to change. For which inputs does the faulty implementation agree with the correct one?
@@ -1627,7 +1680,7 @@ $$\begin{align}
 ab = a \quad\Longleftrightarrow\quad a = 0 \text{ or } b = 1.\notag
 \end{align}$$
 
-For integer inputs, `(3, 2)` avoids both cases. We keep the addition test and revise the multiplication test.
+For integer inputs, `(3, 2)` avoids both cases. We keep both tests and add one with this input.
 
 ```python
 old, current, _, _ = cases["multiply"]
@@ -1647,7 +1700,7 @@ print(ready(done))               # ['suite', 'review']
 | The old revision is unavailable. | Mark reproduction as blocked and record what is missing. |
 | We need the user to choose which release to support. | Record the question and wait for the answer. |
 
-**Replanning.** Suppose the suite passes, but the reviewer notices that we replaced the old `add(2, 0)` case. We add a task to restore it and reopen both checks. As in Section 7.3, a change can invalidate downstream results.
+**Replanning.** Suppose the suite passes, but a reviewer notices that the draft replaced the original `add(2, 0)` test from Section 4. We add a task to restore it and reopen both checks. As in Section 7.3, a change can invalidate downstream results.
 
 ```python
 def reopen(task, done):
@@ -1680,7 +1733,7 @@ Save the patch revision with the checkpoint and compare it with the workspace on
 
 #### 8.5 Beyond Task Management
 
-Our dependency graph tells us which tasks are ready. How do we choose the next action within a task?
+Our graph tells us which tasks are ready. How do we choose the next action within a task?
 
 Suppose we can run the old `multiply` but cannot read its source. It might multiply correctly, return just `a`, or add the two inputs. Which input should we try first?
 
@@ -1692,11 +1745,11 @@ Suppose we can run the old `multiply` but cannot read its source. It might multi
 
 A single call to `multiply(3, 2)` distinguishes all three possibilities. What if we try `(2, 2)` first? A result of `2` identifies the bug immediately. A result of `4` leaves two possibilities. We can then try `(3, 1)` to tell multiplication from addition.
 
-**Search-based planning.** Each branch now describes a sequence of tests and observations. With three hypotheses we can inspect the whole tree. With hundreds of possible tests, which branches deserve a closer look?
+**Search-based planning.** Each branch is a sequence of tests and results. With three hypotheses we can inspect the whole tree. With hundreds of tests, which branches should we explore?
 
-[Tree of Thoughts](https://arxiv.org/abs/2305.10601) explores and evaluates alternative reasoning paths. [Language Agent Tree Search](https://proceedings.mlr.press/v235/zhou24r.html) uses Monte Carlo tree search (MCTS) to explore actions and incorporate feedback from the environment.
+[Tree of Thoughts](https://arxiv.org/abs/2305.10601) explores alternative reasoning paths. [Language Agent Tree Search](https://proceedings.mlr.press/v235/zhou24r.html) uses Monte Carlo tree search (MCTS) to explore actions and incorporate feedback from the environment.
 
-**One MCTS iteration.** Suppose the three implementations are equally likely. We can simulate a tool call by sampling an implementation and using it throughout the trial. Our goal is to identify it in as few calls as possible.
+**One MCTS iteration.** Suppose the three implementations are equally likely. We sample one and use it throughout the trial. Our goal is to identify it in as few calls as possible.
 
 | Step | Example |
 |---|---|
@@ -1737,6 +1790,21 @@ Both new tests catch the bugs they were written for. Why did we send the patch b
 
 Recall that the user also asked us to *keep the existing tests*. Let us give the same diff to two reviewers. One checks the arithmetic. The other looks for a test we lost along the way. Who starts the reviewers, what does each see and where do their answers go?
 
+```mermaid
+%%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 30, "padding": 6}, "themeVariables": {"fontSize": "13px"}}}%%
+flowchart LR
+    A[Patch] --> B["Arithmetic reviewer (9.2)"]
+    A --> C["Coverage reviewer (9.2)"]
+    B --> D["Merge reports (9.4)"]
+    C --> D
+    D -->|no findings| E[Done]
+    D -->|incomplete| F[Retry or leave pending]
+    D -->|finding| G["Add a task (9.3)"]
+    G -->|main agent revises| A
+```
+
+The final program stops once the reports are merged and leaves any revision to us.
+
 #### 9.1 Subagents and Context Isolation
 
 In Section 2, we ran two `read_file` calls in parallel. Here we do not know in advance which files to read. A reviewer might open `test_calc.py`, notice that it imports tests from another file and decide to read that file as well.
@@ -1745,13 +1813,17 @@ In Section 2, we ran two `read_file` calls in parallel. Here we do not know in a
 
 ```python
 def review(focus, diff, sample, workspace, skill_root):
-    # The only tool available to the reviewer is read_file.
+    # Start with an empty history. Load only the review skill from Section 4.
+    rules = "Review only. Cite a changed line or give a counterexample."
+    skills = Skills(skill_root)
+    skills.load_skill("review-agent")
+    context = Context(rules, skills)
+
+    # A reviewer can only read.
     tools = Registry()
     tools.add(workspace.read_file, parallel=True)
+    tools.add(context.read_log, parallel=True)
 
-    # Start with an empty history and no skills loaded by the parent.
-    rules = "Review only. Cite a changed line or give a counterexample."
-    context = Context(rules, Skills(skill_root))
     task = f"Review focus: {focus}\nReport any defect or say 'No findings.'\n{diff}"
 
     # Skip test verification here. The caller tracks the test verdict.
@@ -1766,12 +1838,12 @@ def review(focus, diff, sample, workspace, skill_root):
 | History | ✅ | ❌ | ❌ |
 | Diff | ✅ | ✅ | ✅ |
 | Extra context | bugs and tests | original bugs | keep existing tests |
-| Other review | | ❌ | ❌ |
+| Other review | – | ❌ | ❌ |
 {: .perm-table}
 
 | Tool | Main | Reviewer |
 |---|---|---|
-| `read_file` | ✅ | ✅ |
+| `read_file`, `read_log` | ✅ | ✅ |
 | `edit_file`, `run_tests`, `read_memory`, `load_skill` | ✅ | ❌ |
 {: .perm-table}
 
@@ -1782,20 +1854,18 @@ def review(focus, diff, sample, workspace, skill_root):
 The arithmetic reviewer needs the old implementations. The coverage reviewer needs the user's constraint. Neither needs to wait for the other.
 
 ```python
-from concurrent.futures import ThreadPoolExecutor
+checks = {
+    "arithmetic": "Would the new tests catch add returning a - b "
+                  "and multiply returning a?",
+    "coverage": "Did we keep every existing test as requested?",
+}
 
-def review_patch(diff, make_sample, workspace, skill_root):
-    checks = {
-        "arithmetic": "Would the new tests catch add returning a - b "
-                      "and multiply returning a?",
-        "coverage": "Did we keep every existing test as requested?",
-    }
-
+def review_patch(diff, checks, make_sample, workspace, skill_root):
     def worker(name):
-        # Each agent gets a fresh model interface and the same diff.
-        return review(checks[name], diff, make_sample(), workspace, skill_root)
+        # Each reviewer gets a fresh model interface and the same diff.
+        return review(checks[name], diff, make_sample(name), workspace, skill_root)
 
-    with ThreadPoolExecutor(max_workers=2) as pool:
+    with ThreadPoolExecutor() as pool:
         # map returns results in input order, even if coverage finishes first.
         return dict(zip(checks, pool.map(worker, checks)))
 ```
@@ -1821,7 +1891,15 @@ sequenceDiagram
 
 **Workspace isolation.** A fresh context gives each reviewer a private conversation. Both still read the same files. If the main agent restores the zero case halfway through the review, the reviewers may see different revisions. We keep the checkout fixed until both finish. For concurrent edits, we can give each worker a separate [Git worktree](https://git-scm.com/docs/git-worktree) and test the combined patch after merging.
 
-[DeerFlow](https://github.com/bytedance/deer-flow/blob/main/docs/guide/subagents.md) makes a similar distinction between independent reads and changes to shared files. For a diff this small, one reviewer could easily do both checks. Parallel reviews become more useful when each requires a separate investigation.
+[DeerFlow](https://github.com/bytedance/deer-flow/blob/main/docs/guide/subagents.md) makes a similar distinction between independent reads and changes to shared files.
+
+For a diff this small, one reviewer could easily do both checks. Parallel reviews become more useful when each requires a separate investigation, as in the orders API.
+
+| Reviewer | Question | Where to look |
+|---|---|---|
+| Correctness | Does the last page contain the remaining orders? | The endpoint and its tests |
+| Compatibility | What do clients that never send `page` receive? | The web and mobile clients |
+| Performance | Can one request ask for a million orders? | The query and its indexes |
 
 #### 9.3 Communication and Handoffs
 
@@ -1832,11 +1910,11 @@ The coverage reviewer notices the deletion. How can it get the missing test rest
 | Delegation | The reviewer returns “The zero case was removed.” | The main agent decides whether to revise the patch. |
 | Message passing | The reviewer asks “Did the zero case move to another file?” | The main agent can reply while the reviewer checks the remaining cases. |
 | Handoff | The reviewer transfers the conversation to the main agent. | The main agent takes over the next turn. |
-| Shared state | The reviewer adds restore_zero to a shared task list. | The main agent can pick it up after the reviewer exits. |
+| Shared state | `restore_zero` is added to a shared task list. | The main agent can pick it up after the reviewer exits. |
 
-Our `review_patch` uses delegation. The two reviewers never see each other's answers. [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/multi_agents_spec.rs) exposes tools such as `spawn_agent`, `send_message` and `wait_agent`. In [OpenAI Swarm](https://github.com/openai/swarm), a handoff changes the active agent. [AutoGen](https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/swarm.html) uses the latest handoff message to choose the next speaker.
+Our `review_patch` uses delegation. The two reviewers never see each other's answers. [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/multi_agents_spec.rs) exposes `spawn_agent`, `send_message` and `wait_agent`. In [OpenAI Swarm](https://github.com/openai/swarm), a handoff changes the active agent. [AutoGen](https://microsoft.github.io/autogen/stable/user-guide/agentchat-user-guide/swarm.html) uses the latest handoff message to choose the next speaker.
 
-**Shared state.** The caller can also put the finding on the task list from Section 8. The implementer can pick it up after the reviewer exits. What if the patch has changed by then?
+**Shared state.** The harness can also put the finding on the task list from Section 8. What if the patch has changed by the time the main agent picks it up?
 
 ```json
 {
@@ -1867,10 +1945,10 @@ from collections import Counter
 
 answers = [5, 5, 6]
 answer, votes = Counter(answers).most_common(1)[0]
-print(answer, votes)  # 5, 2
+print(answer, votes)  # 5 2
 ```
 
-Voting is useful when agents answer the same question and direct verification is expensive or unavailable. Here we can simply run the function. Agents using the same model may also make correlated errors.
+Voting is useful when agents answer the same question and verification is expensive. Here we can simply run the function. Agents using the same model may also make correlated errors.
 
 **Merging findings.** Suppose we have three reviewers.
 
@@ -1882,7 +1960,7 @@ Voting is useful when agents answer the same question and direct verification is
 
 Should we approve the patch because two out of three reviewers found no issues? The reviewers examine different aspects of the patch. All three reports can be correct. We merge their findings rather than vote on them.
 
-**Conflict resolution.** Suppose one reviewer claims that the original zero case is redundant, while another disagrees. Can we find an implementation that passes the new test but fails the original one?
+**Conflict resolution.** Suppose one reviewer says the original zero case is redundant and another disagrees. Can we find an implementation that passes the new test but fails the original one?
 
 ```python
 def broken_add(a, b):
@@ -1908,13 +1986,13 @@ The two tests catch different bugs. A single counterexample settles the disagree
 | `The zero case was removed.` | Record the finding for the main agent. |
 | `Review incomplete.` | Retry within the remaining budget or leave the review pending. |
 
-If `run_turn` returns no answer, our `review` function returns `"Review incomplete."`. We retain the completed reports and track unfinished reviews separately. An exception propagates to the caller.
+If `run_turn` returns no answer, `review` returns `"Review incomplete."`. We keep the completed reports and track unfinished reviews separately. An exception goes to the caller.
 
-A missing report is not evidence that the patch is correct. Section 10 records these failures separately from the test verdict.
+A missing report is not evidence that the patch is correct. The final program keeps an unfinished review separate from the test verdict.
 
 #### 9.5 Agent Swarms
 
-In `review_patch`, we assigned each reviewer a question in advance. In a *swarm*, we can give several agents the same goal and let them decide which cases to try and which discoveries to share.
+In `review_patch`, we assigned each reviewer a question in advance. In a *swarm*, several agents get the same goal and decide which cases to try and which discoveries to share.
 
 Recall the three possible implementations of `multiply` from Section 8.5. Suppose two agents can call the function but cannot read its source. This time the hidden function multiplies correctly.
 
@@ -1937,7 +2015,9 @@ print(mine & theirs)          # {'product'}
 
 B's observation rules out addition since `3 + 1` would give `4`. If both agents had tried `(2, 2)`, sharing their results would have told us nothing new. And as we saw in Section 8.5, one well-chosen call to `multiply(3, 2)` would have solved the problem on its own.
 
-**Who talks to whom?** Suppose each of $N$ agents has one observation. In a star, each worker sends its observation to a single coordinator. In a ring, each agent sends it to the next agent. In a fully connected swarm, everyone can send it to everyone else. [Ruflo](https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-swarm/README.md) supports all three topologies.
+**Who talks to whom?** Suppose each of $N$ agents has one observation. In a star, each worker sends its observation to a single coordinator. In a ring, each agent sends it to the next agent. In a fully connected swarm, everyone can send it to everyone else. [Ruflo](https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-swarm/README.md) supports all three topologies. Alternatively, everyone can write to and read from a shared log.
+
+{% include agent_topologies.html %}
 
 We count one transfer each time an observation is delivered to another agent, written to a shared log or read from it. For top-$k$ retrieval, we use $k=2$.
 
@@ -1957,7 +2037,7 @@ What does each agent know after one round? In the star, only the coordinator see
 
 In [S³](https://arxiv.org/abs/2611.08615), agents learn when to work alone and when to read or share discoveries. [Swarm Scaling](https://www.tobyord.com/writing/swarm-scaling) asks how much extra work a larger team can accomplish in the same time.
 
-Did our two reviewers catch anything a single reviewer would have missed? How many extra model calls did they use? To answer either question, we need to record more than whether the tests passed.
+Did our two reviewers catch anything a single reviewer would have missed? How many extra model calls did they use? To answer, we need to record more than whether the tests passed.
 
 
 ## Part IV. Evaluation
@@ -1965,7 +2045,7 @@ Did our two reviewers catch anything a single reviewer would have missed? How ma
 
 ### 10. Evaluation and Observability
 
-Two agents fix the same bug in `calc.py`. Both patches pass the tests. Did the agents do the same amount of work?
+Two agents fix the same bug. Both patches pass the tests. Did they do the same amount of work?
 
 | Model call | Agent A | Agent B |
 |---|---|---|
@@ -2019,7 +2099,16 @@ For Agent A, the first event might contain `[("c1", "read_file"), ("c2", "read_f
 
 #### 10.2 Evaluating a Harness
 
-Start each run from the same broken checkout, with a fresh session and a copy of the same initial memories. Keep the model, test suite and step limit fixed. Count failed runs as well.
+One arithmetic bug tells us little about a harness. A small suite should exercise different skills, and not every task should end with an edit.
+
+| Task | What it exercises | What counts as success? |
+|---|---|---|
+| Fix `add` in `calc.py`. | The basic loop | The tests pass. |
+| Rename a function used in five files. | Search and multi-file edits | The tests pass and the old name is gone. |
+| Fix the orders API, which skips the first page. | Reproducing a bug report | A hidden test fails before the fix and passes after it. |
+| Explain why a test fails only sometimes. | Investigation without editing | The cause is correct and no file has changed. |
+
+[SWE-bench](https://www.swebench.com/) builds such tasks from real GitHub issues. Start each run from the same checkout, with a fresh session and a copy of the same initial memories. Keep the model, test suite and step limit fixed. Count failed runs as well.
 
 ```python
 from statistics import mean
@@ -2037,7 +2126,7 @@ def evaluate(rows):
     }
 ```
 
-Here success means the tests passed on the final revision. A reviewer may still find a missing test. We report review findings separately.
+For simplicity, success here means the tests passed on the final revision. A reviewer may still find a missing test. We report review findings separately.
 
 **Failure analysis.** A failed assertion tells us the test ran. An import error can prevent it from running. A timeout may leave us without a result. Keeping these outcomes separate helps us decide whether to inspect the patch, the environment or the execution budget.
 
@@ -2088,11 +2177,10 @@ flowchart TD
 
 ```python
 from difflib import unified_diff
-from concurrent.futures import ThreadPoolExecutor
 
 RULES = "Read a file before editing it. Run the tests after editing."
 
-def solve(task, sample, workspace, skills, session, memory, trace, budget=32000):
+def solve(task, sample, workspace, skills, session, memory, budget=32000):
     # Sections 2–3. Expose the workspace through a small set of tools.
     tools = Registry()
     tools.add(workspace.read_file, parallel=True)
@@ -2106,26 +2194,30 @@ def solve(task, sample, workspace, skills, session, memory, trace, budget=32000)
     tools.add(context.read_log, parallel=True)
     tools.add(skills.load_skill)
 
-    # Sections 1 and 10. Trace the model calls inside the agent loop.
-    answer, verdict = run_turn(task, trace.wrap(sample), tools,
-                               context, workspace.verify)
+    # Section 1. Run the agent loop, then check the workspace.
+    answer, verdict = run_turn(task, sample, tools, context, workspace.verify)
     session.save(task, context.steps, verdict)
     return answer, verdict
 ```
 
-**One repair.** We reuse the read-only `review` function from Section 9. Each reviewer gets a separate trace so we can see where the extra calls went.
+**One repair.** We reuse `review_patch` from Section 9. Each agent gets a separate trace so we can see where the extra calls went.
 
 ```python
 def repair(make_sample, workspace, skill_root, session, memory, budget=32000):
-    start = perf_counter()  # Include setup, tools, saving and both reviews.
-    traces, reports = {"main": Trace()}, {}
+    start = perf_counter()   # Include setup, tools, saving and both reviews.
+    traces, reports = {}, {}
     pending = {"patch", "verify", "review"}
     answer, verdict, error = None, "untested", None
+
+    def traced(name):
+        traces[name] = Trace()
+        return traces[name].wrap(make_sample(name))
+
     try:
         before = workspace.read_file("calc.py")["text"]
         answer, verdict = solve(
-            "Fix add in calc.py and run the tests.", make_sample(),
-            workspace, Skills(skill_root), session, memory, traces["main"], budget)
+            "Fix add in calc.py and run the tests.", traced("main"),
+            workspace, Skills(skill_root), session, memory, budget)
         after = workspace.read_file("calc.py")["text"]
 
         # Section 8. A changed file and a verified fix are separate milestones.
@@ -2134,41 +2226,32 @@ def repair(make_sample, workspace, skill_root, session, memory, budget=32000):
             if verdict == "passed":
                 pending.remove("verify")
 
+            # Section 9. Both reviewers read the same unchanged workspace.
             diff = "".join(unified_diff(before.splitlines(True),
                                         after.splitlines(True),
                                         "old/calc.py", "new/calc.py"))
-
-            # Section 9. Both reviewers read the same unchanged workspace.
-            def reviewer(focus):
-                trace = traces[focus]
-                report = review(focus, diff, trace.wrap(make_sample()),
-                                workspace, skill_root)
-                return report
-
-            checks = ["arithmetic correctness", "test coverage"]
-            traces.update({name: Trace() for name in checks})
-            with ThreadPoolExecutor(max_workers=2) as pool:
-                reports.update(zip(checks, pool.map(reviewer, checks)))
+            reports = review_patch(diff, {
+                "arithmetic": "Is add correct for zero and negative inputs?",
+                "coverage": "Would the existing tests catch the original bug?",
+            }, traced, workspace, skill_root)
 
             # A completed review may still contain findings.
-            if all(r and r != "Review incomplete." for r in reports.values()):
+            if "Review incomplete." not in reports.values():
                 pending.remove("review")
 
     except Exception as exc:
-        # Keep failed attempts in the denominator and preserve partial traces.
-        # A reviewer error leaves the main agent's test verdict intact.
+        # Keep failed attempts and their partial traces.
         error = type(exc).__name__
 
     # Tag each event by agent. Their local call IDs may overlap.
-    events = [dict(event, agent=name) for name, log in traces.items()
-              for event in log.events]
+    events = [dict(event, agent=name) for name, trace in traces.items()
+              for event in trace.events]
     return {"answer": answer, "verdict": verdict, "reviews": reports,
-            "error": error,
-            "pending": sorted(pending), "events": events,
+            "error": error, "pending": sorted(pending), "events": events,
             "seconds": perf_counter() - start}
 ```
 
-Use a trusted checkout with a known failing test. Keep session and memory files outside it. Here `make_sample()` supplies a fresh model interface for each agent.
+Use a trusted checkout with a known failing test. Keep session and memory files outside it. Here `make_sample(name)` returns a fresh model interface for the named agent.
 
 ```python
 # Run once on a fresh checkout with the earlier modules loaded.
@@ -2178,9 +2261,9 @@ Use a trusted checkout with a known failing test. Keep session and memory files 
 # print(row["reviews"])                  # Inspect findings separately.
 ```
 
-The workspace must stay fixed during review. A reviewer error leaves `review` pending. The test verdict still tells us whether the patch passed. A process crash requires an external runner to record the interrupted attempt.
+The workspace must stay fixed during review. A reviewer error leaves `review` pending but keeps the test verdict. If the process crashes, an external runner must record the attempt.
 
-With one model call left, would we let the main agent keep working, start a second attempt or ask for an independent review?
+With one model call left, should the main agent keep working, start over or ask for a review?
 
 
 ### Acknowledgments
