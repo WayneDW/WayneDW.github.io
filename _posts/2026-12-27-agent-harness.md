@@ -1,7 +1,7 @@
 ---
 title: 'Inside the Agent Harness'
 subtitle: Learning notes on building a mini Codex
-date: 2026-12-25
+date: 2026-12-27
 permalink: /posts/agent-harness/
 categories: [Agent]
 ---
@@ -2044,23 +2044,25 @@ print(mine & theirs)          # {'product'}
 
 B's observation rules out addition since `3 + 1` would give `4`. If both agents had tried `(2, 2)`, sharing their results would have told us nothing new. And as we saw in Section 8.5, one well-chosen call to `multiply(3, 2)` would have solved the problem on its own.
 
-**Who talks to whom?** Suppose each of $N$ agents has one observation. In a star, each worker sends its observation to a single coordinator. In a ring, each agent sends it to the next agent. In a fully connected swarm, everyone can send it to everyone else. [Ruflo](https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-swarm/README.md) supports all three topologies. Alternatively, everyone can write to and read from a shared log.
+**Who talks to whom?** Suppose each of $N$ agents has one observation. In a star, each worker sends its observation to a single coordinator. A hierarchy adds managers, who merge their workers' reports before passing them up. In a ring, each agent sends its observation to the next agent. In a network, it goes to a few neighbors, and in a fully connected swarm, to everyone else. [Ruflo](https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-swarm/README.md) supports the star, ring and fully connected topologies. Alternatively, everyone can write to and read from a shared log.
 
 {% include agent_topologies.html %}
 
-We count one transfer each time an observation is delivered to another agent, written to a shared log or read from it. For top-$k$ retrieval, we use $k=2$.
+We count one transfer each time an observation or a merged report is delivered to another agent, written to a shared log or read from it. In the network, each agent has $d=3$ neighbors on average. For top-$k$ retrieval, we use $k=2$.
 
 | Communication Pattern | Cost per Round | $N=100$ |
 |---|---:|---:|
 | Star | $N-1$ | 99 |
+| Hierarchy | $N-1$ | 99 |
 | Ring | $N$ | 100 |
+| Network | $Nd$ | 300 |
 | Fully Connected | $N(N-1)$ | 9,900 |
 | Shared Log (read all) | $N^2$ | 10,000 |
 | Shared Log (top-$k$) | $N(1+k)$ | 300 |
 
 **Shared log.** Why does reading from a shared log cost more than sending every observation directly? Each agent writes once and reads the other 99 observations. That gives us 100 writes and 9,900 reads. If each agent retrieves only the two most relevant observations using Section 7's ranking methods, we have 100 writes and 200 reads. We omit the cost of ranking itself.
 
-What does each agent know after one round? In the star, only the coordinator sees all 100 observations. In the ring, each agent sees its own observation and its neighbor's. With top-$k$ retrieval, A can miss B's result if it ranks third.
+What does each agent know after one round? In the star, only the coordinator sees all 100 observations. In the hierarchy, the top agent sees only merged reports, so a manager may drop a detail. In a ring or a network, each agent sees only its own observation and those its neighbors send. With top-$k$ retrieval, A can miss B's result if it ranks third.
 
 **When should we stop?** One remaining hypothesis gives us an answer. An empty intersection means the observations contradict each other or our list of implementations is incomplete. If several possibilities remain, we can try another input. A shared call limit keeps agents from handing the same unresolved question back and forth indefinitely.
 
