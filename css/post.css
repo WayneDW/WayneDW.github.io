@@ -119,6 +119,112 @@
   font-size: 11px;
   text-anchor: middle;
 }
+.post-page .article .workflow-patterns {
+  margin: 0.8em 0 1.2em;
+  overflow-x: auto;
+  text-align: center;
+}
+.workflow-patterns svg {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+}
+.workflow-patterns line,
+.workflow-patterns .arc,
+.workflow-patterns .maybe {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1;
+  opacity: 0.6;
+}
+.workflow-patterns .maybe {
+  stroke-dasharray: 3 2;
+}
+.workflow-patterns marker path,
+.workflow-patterns .io,
+.workflow-patterns text {
+  fill: currentColor;
+}
+.workflow-patterns .llm {
+  fill: rgba(91, 141, 239, 0.3);
+  stroke: #5b8def;
+}
+.workflow-patterns .code {
+  fill: rgba(224, 145, 58, 0.3);
+  stroke: #e0913a;
+}
+.workflow-patterns text {
+  font-size: 13px;
+  text-anchor: middle;
+}
+.workflow-patterns .in {
+  font-size: 10.5px;
+}
+.workflow-patterns .sep {
+  opacity: 0.2;
+}
+.post-page .article .paper-figure {
+  margin: 0.8em 0 1.2em;
+  overflow-x: auto;
+  text-align: center;
+}
+.paper-figure svg {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+}
+.paper-figure .panel {
+  fill: rgba(127, 127, 127, 0.08);
+}
+.paper-figure .edge {
+  fill: none;
+  stroke: currentColor;
+  opacity: 0.55;
+}
+.paper-figure .head,
+.paper-figure text {
+  fill: currentColor;
+}
+.paper-figure text {
+  font-size: 11.5px;
+  text-anchor: middle;
+}
+.paper-figure .title {
+  font-size: 13px;
+  font-weight: 600;
+}
+.paper-figure .note {
+  font-size: 10.5px;
+  opacity: 0.75;
+}
+.paper-figure .io {
+  fill: rgba(120, 180, 235, 0.16);
+  stroke: rgba(120, 180, 235, 0.6);
+}
+.paper-figure .think {
+  fill: rgba(91, 141, 239, 0.25);
+  stroke: #5b8def;
+}
+.paper-figure .act {
+  fill: rgba(67, 176, 106, 0.25);
+  stroke: #43b06a;
+}
+.paper-figure .obs {
+  fill: rgba(224, 145, 58, 0.25);
+  stroke: #e0913a;
+}
+.paper-figure .mem {
+  fill: rgba(155, 114, 207, 0.25);
+  stroke: #9b72cf;
+}
+.paper-figure .cut {
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 3 2;
+  opacity: 0.45;
+}
 .post-page .article figcaption {
   font-size: 14px;
   color: #66717e;
