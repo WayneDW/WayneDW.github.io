@@ -19,7 +19,7 @@ Agents sit at the top of the LLM stack. The two layers below produce the model, 
     <figcaption> The LLM stack {% cite cs329z_2026 %}. </figcaption>
 </figure>
 
-After studying [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) {% cite deepseek_harness_github %} and [OpenAI Codex](https://github.com/openai/codex) {% cite openai_codex_github %}, I gathered the components that helped me most and rebuilt them as a mini Codex in Python. The notes fall into four parts, each making up for something the LLM lacks:
+After studying [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) {% cite deepseek_harness_github %} and [OpenAI Codex](https://github.com/openai/codex) {% cite openai_codex_github %}, and taking Stanford's [CS329Z](https://cs329z.stanford.edu/) {% cite cs329z_2026 %}, I gathered the components that helped me most and rebuilt them as a mini Codex in Python. The notes fall into four parts, each making up for something the LLM lacks:
 
 - **Part I.** [How an agent runs](#part-i-agent-fundamentals). An LLM cannot run code or open files by itself.
 - **Part II.** [How it manages context and knowledge](#part-ii-context-and-knowledge). An LLM has a limited supply of both.
