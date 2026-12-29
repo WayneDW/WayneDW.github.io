@@ -71,7 +71,7 @@ The table lists repositories and papers for each module. The [Paper Gallery](#pa
 | [Evaluation and Observability](#12-evaluation-and-observability) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/rollout-trace/README.md) · [Harbor](https://github.com/harbor-framework/harbor) · [SWE-bench](https://github.com/SWE-bench/SWE-bench) | [τ-bench](https://arxiv.org/abs/2406.12045) · [Agents That Matter](https://arxiv.org/abs/2407.01502) |
 {:.module-table}
 
-The Python code is written for learning. It keeps the ideas and leaves out what a production harness needs around them, such as async I/O and retries. It needs Python 3.12+ and PyYAML. The blocks build on each other in order, and stars mark the key lines: ★★★ first, then ★★.
+The Python code is written for learning. It keeps the ideas and leaves out what a production harness needs around them, such as async I/O and retries. It needs Python 3.12+ and PyYAML. The blocks build on each other in order, and stars mark the key lines.
 
 
 ## From Prompts to Harnesses
@@ -137,9 +137,9 @@ Our graph is a simple case of routing, one of five common patterns.
 
 **Workflow or agent?** All of these are *workflows*: the steps are laid out in advance. This is easy to predict, but it does not suit an unfamiliar bug, where we do not know which files matter until we look. In an [agent](https://www.anthropic.com/engineering/building-effective-agents), the model picks each step from what it has just seen, and a harness runs it.
 
-## What Data Does an Agent Task Look Like? {#agent-data}
+## What Does Agent Data Look Like? {#agent-data}
 
-Our running example is a small bug: `add(a, b)` in `calc.py` returns `a - b`. Here it is in the format of [SWE-bench](https://www.swebench.com/) {% cite swe_bench_2024 %}, a benchmark of real GitHub issues (abridged).
+Our example from here on is a small bug: `add(a, b)` in `calc.py` returns `a - b`. Here it is in the format of [SWE-bench](https://www.swebench.com/) {% cite swe_bench_2024 %}, built from real GitHub issues (abridged).
 
 ```json
 {
@@ -228,9 +228,9 @@ print("FAIL_TO_PASS:", after - before)   # {'test_add'}
 print("PASS_TO_PASS:", after & before)   # {'test_zero'}
 ```
 
-The original code is the reference `patch`, and an LLM can write the issue. SWE-smith built 50,000 tasks this way. [R2E-Gym](https://arxiv.org/abs/2504.07164) keeps real commits and synthesizes the rest.
+Undoing the change gives the reference `patch`, and an LLM can write the issue. SWE-smith built 50,000 tasks this way. [R2E-Gym](https://arxiv.org/abs/2504.07164) starts from real commits and synthesizes the tests and issues.
 
-**What is worth keeping?** Making data is cheap, but [choosing well](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf) is hard {% cite cs329z_2026 %}.
+**What is worth keeping?** Making data is cheap, but [choosing well](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf) is hard {% cite cs329z_2026 %}. The questions below go from tasks to runs to the whole dataset.
 
 | Question | What to keep | Papers |
 |---|---|---|
@@ -240,7 +240,7 @@ The original code is the reference `patch`, and an LLM can write the issue. SWE-
 | Can a failure help? | Failed runs too, if they are labeled as failures. | [NAT](https://arxiv.org/abs/2402.11651) |
 | More data or better data? | A careful selection when data is scarce, more and diverse data at scale. | [LIMI](https://arxiv.org/abs/2509.17567) · [Orchard](https://arxiv.org/abs/2605.15040) |
 
-Our example passes the first check: `test_add` fails on the broken code and passes on the original. How to train on such data, for example with RL, is a topic for another post. Here we keep the model fixed and build the harness.
+Training on such data is left for another post. Here we build the harness that runs the task.
 
 
 ## Part I. Agent Fundamentals
@@ -248,7 +248,7 @@ Our example passes the first check: `test_add` fails on the broken code and pass
 
 ### 1. Agent Loop
 
-A user turn usually takes several model calls. We return to the `add` bug, but now the failing test is already in the repository, so the agent can run it. Where this toy is too small to show the problem, we switch to a larger task, adding pagination to an orders API.
+Let us run the agent on the `add` bug. This time, the failing test is already in the repository, so the agent can see it fail. One user request usually takes several model calls:
 
 ```python
 # step 1: run_tests()                                  → exit_code 1
@@ -818,7 +818,7 @@ These patterns work together. [OpenHands](https://docs.openhands.dev/sdk/arch/ev
 
 ### 5. Retrieval-Augmented Generation
 
-So far, we have only removed things from the context. Now suppose the user asks: *which page comes first in the orders API, 0 or 1?* The answer is in the project documents, not the conversation.
+So far, we have only removed things from the context. Now suppose our project also has an orders API, which returns long lists page by page. The user asks: *which page comes first in the orders API, 0 or 1?* The answer is in the project documents, not the conversation.
 
 **Retrieval-augmented generation** (RAG) {% cite rag_2020 %} adds a few relevant passages to the context before the model answers. The answer can then cite its source, and documents can be updated without retraining the model {% cite cs329z_2026 %}.
 
@@ -1295,7 +1295,7 @@ $$\begin{align}
 \mathrm{a + b = a - b \quad\Longleftrightarrow\quad b = 0}.\notag
 \end{align}$$
 
-The same repair gives us three kinds of memory. A regression test checks whether a previously fixed bug reappears after a code change.
+The same repair gives us three kinds of memory. The last one is about the *regression test*, which checks that a fixed bug does not come back.
 
 | Memory | Question | Example |
 |---|---|---|
@@ -1801,7 +1801,7 @@ Retrieving once per turn keeps the previews stable and preserves the cached pref
 
 #### 8.3 What should an agent forget?
 
-A command that is outdated today might still be the right answer for February.
+Forgetting does not always mean deleting. A test command that is outdated today is still the right answer to a question about February.
 
 ##### 8.3.1 Conflict Resolution and Temporal Validity
 
@@ -1927,6 +1927,8 @@ Keep the question and memory preview unchanged. Does the answer follow the evide
 
 ##### 8.4.3 Memory Efficiency
 
+We compare three ways to show the model its past.
+
 | Strategy | Context |
 |---|---|
 | Full replay | Entire session history |
@@ -1960,7 +1962,7 @@ assert add(2, 3) == 5
 assert multiply(3, 1) == 3
 ```
 
-The first assertion catches the subtraction bug. The second misses the multiplication bug.
+The first assertion catches the subtraction bug. The second misses the multiplication bug, since `3 * 1` is still `3`. A good plan would check for this.
 
 This section covers:
 
@@ -2084,7 +2086,7 @@ flowchart TD
     style B fill:#fef3c7,stroke:#d97706,color:#92400e
 ```
 
-**A larger example.** The same `ready` function handles pagination in the orders API. Once the endpoint is verified, the web client and the docs can be updated in parallel. The release comes last.
+**A larger example.** The same `ready` function handles a larger change, such as new pagination in the orders API. Once the endpoint is verified, the web client and the docs can be updated in parallel. The release comes last.
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 16, "rankSpacing": 30, "padding": 6}, "themeVariables": {"fontSize": "13px"}}}%%
@@ -2098,7 +2100,7 @@ flowchart LR
 
 #### 9.4 When should we revise the plan?
 
-Running `multiply(3, 1)` again will give us the same result. The observation tells us what to change. For which inputs does the faulty implementation agree with the correct one?
+Back to our draft, where the `multiply` test missed the bug. Running `multiply(3, 1)` again will give us the same result, so we need a new input. For which inputs does the faulty implementation agree with the correct one?
 
 $$\begin{align}
 ab = a \quad\Longleftrightarrow\quad a = 0 \text{ or } b = 1.\notag
@@ -2328,7 +2330,7 @@ sequenceDiagram
 
 [DeerFlow](https://github.com/bytedance/deer-flow/blob/main/docs/guide/subagents.md) makes a similar distinction between independent reads and changes to shared files.
 
-For a diff this small, one reviewer could easily do both checks. Parallel reviews become more useful when each requires a separate investigation, as in the orders API.
+For a diff this small, one reviewer could easily do both checks. Parallel reviews become more useful when each requires a separate investigation, as with the pagination change in Section 9.
 
 | Reviewer | Question | Where to look |
 |---|---|---|
@@ -2452,7 +2454,7 @@ print(mine & theirs)          # {'product'}
 
 B's observation rules out addition since `3 + 1` would give `4`. If both agents had tried `(2, 2)`, sharing their results would have told us nothing new. And as we saw in Section 9.5, one well-chosen call to `multiply(3, 2)` would have solved the problem on its own.
 
-**Who talks to whom?** Suppose each of $N$ agents has one observation. In a star, each worker sends its observation to a single coordinator. A hierarchy adds managers, who merge their workers' reports before passing them up. In a ring, each agent sends its observation to the next agent. In a network, it goes to a few neighbors, and in a fully connected swarm, to everyone else. [Ruflo](https://github.com/ruvnet/ruflo/blob/main/plugins/ruflo-swarm/README.md) supports the star, ring and fully connected agent topologies. Alternatively, everyone can write to and read from a shared log.
+**Who talks to whom?** Suppose each of $N$ agents has one observation. In a star, each worker sends its observation to a single coordinator. A hierarchy adds managers, who merge their workers' reports before passing them up. In a ring, each agent sends its observation to the next agent. In a network, it goes to a few neighbors, and in a fully connected swarm, to everyone else. Alternatively, everyone can write to and read from a shared log.
 
 {% include agent_topologies.html %}
 
@@ -2482,7 +2484,7 @@ In [S³](https://arxiv.org/abs/2611.08615), agents learn when to work alone and 
 
 ### 11. Safety
 
-In Section 6, a user proposed this change to `test_calc.py`. Now suppose our mini Codex makes it by itself, after we ask it to get the tests to pass.
+So far, we have trusted the agent. In Section 6, a user proposed this change to `test_calc.py`. Now suppose our mini Codex makes it by itself, after we ask it to get the tests to pass.
 
 ```diff
 - self.assertEqual(add(2, 3), 5)
@@ -2580,7 +2582,7 @@ The refusal is a tool result, so the model can try another way. If we always ask
 
 **Collusion.** Agents that share a reward may start to [cover for each other](https://arxiv.org/abs/2609.24967). Our two reviewers should each be judged on their own findings, not on whether they agree.
 
-Safety asks what an agent must not do. How well does it do the rest? Did our two reviewers catch anything a single reviewer would have missed, and at what cost? [AI Agents That Matter](https://arxiv.org/abs/2407.01502) argues that agent evaluations should report cost alongside accuracy. To answer, we need to record more than whether the tests passed.
+Safety asks what an agent must not do. How well does it do the rest? For example, did our two reviewers catch anything a single one would have missed, and at what cost? Passing tests cannot tell us. [AI Agents That Matter](https://arxiv.org/abs/2407.01502) argues for reporting cost alongside accuracy, so we record both.
 
 
 ### 12. Evaluation and Observability
@@ -2758,7 +2760,7 @@ print(pass_rates([[1, 1, 1, 1], [0, 0, 0, 0]], k=2))  # consistent: (0.5, 0.5)
 
 Which one matters depends on the use. If a test can pick the winner, we can sample several patches and keep one that passes, so pass@k is the right number. If every attempt reaches a user, as in customer support, we need pass^k. Either way, report both $k$ and $n$.
 
-Two benchmarks focus on tool use. [BFCL](https://gorilla.cs.berkeley.edu/leaderboard.html) mainly checks whether individual calls are correct. [τ-bench](https://arxiv.org/abs/2406.12045) tests whole conversations with a simulated user, and uses pass^k to measure consistency.
+[τ-bench](https://arxiv.org/abs/2406.12045), for example, uses pass^k to measure consistency over whole conversations with a simulated user. [BFCL](https://gorilla.cs.berkeley.edu/leaderboard.html) looks at a smaller unit: whether each tool call is correct.
 
 #### 12.5 Ablation Studies
 
@@ -2893,8 +2895,6 @@ Use a trusted checkout with a known failing test. Keep session and memory files 
 
 The workspace must stay fixed during review. A reviewer error leaves `review` pending but keeps the test verdict. If the process crashes, an external runner must record the attempt.
 
-With one model call left, should the main agent keep working, start over or ask for a review?
-
 
 ## Paper Gallery
 
@@ -2926,7 +2926,7 @@ An informal look at the papers behind many of these ideas, mostly in pictures. W
 | [CaMeL](https://arxiv.org/abs/2503.18813) | Untrusted data never decides the next step. | [Safety](#11-safety) |
 | [LLM-as-a-Judge](https://arxiv.org/abs/2306.05685) {% cite llm_judge_2023 %} | Let an LLM grade, but check its biases. | [Graders](#123-graders) |
 
-Toolformer trains the model. Most of the others change or study what happens around it.
+Toolformer, Self-RAG and Search-R1 train the model. The others mostly leave it as it is.
 
 
 ## What Remains Hard?
