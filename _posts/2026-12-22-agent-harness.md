@@ -2944,11 +2944,11 @@ Toolformer, Self-RAG and Search-R1 train the model. The others mostly leave it a
 
 Building agents still faces five key challenges {% cite cs329z_2026 %}:
 
-- **Reliability.** One early mistake can spoil every step after it.
-- **Training.** Each run is slow and costly, and feedback often comes only at the end.
-- **Long tasks.** As the history grows, the agent can lose sight of the goal.
-- **Safety.** An agent can finish the job and still do harm along the way.
-- **Evaluation.** It is hard to decide what to measure, and how to score it.
+- **Reliability.** Small errors compound over many steps.
+- **Training.** Sparse rewards and expensive rollouts.
+- **Long horizon.** The context keeps growing, and the goal drifts.
+- **Safety.** A finished task is not always a safe one.
+- **Evaluation.** What should we measure, and how?
 
 
 ## What Comes Next? Proactive Agents
