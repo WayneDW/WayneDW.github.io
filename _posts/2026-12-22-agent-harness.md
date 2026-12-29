@@ -97,7 +97,20 @@ After:    Label the sentiment of the review. Watch for sarcasm: praise
           followed by a complaint is negative.
 ```
 
-**LangGraph: connect the steps.** [LangGraph](https://docs.langchain.com/oss/python/langgraph/graph-api) (2024) describes a workflow as a graph: nodes are functions that update a shared state, and edges decide which runs next. Here, each node calls a DSPy module, and only negative reviews get a reply.
+**LangChain: give the model tools.** [LangChain](https://docs.langchain.com/oss/python/langchain/overview) (2022) made it popular to chain LLM calls and tools. In its current version, a small coding agent takes one call:
+
+```python
+from langchain.agents import create_agent
+
+agent = create_agent(
+    model=model,
+    tools=[read_file, edit_file, run_tests],
+)
+```
+
+The model decides which tool to call and when to stop. The loop behind it is hidden, and we will build our own in Section 1. What if we want to fix the order of the steps ourselves?
+
+**LangGraph: connect the steps.** [LangGraph](https://docs.langchain.com/oss/python/langgraph/graph-api) (2024), which powers `create_agent`, describes a workflow as a graph: nodes are functions that update shared state, and edges pick the next one. For our reviews, each node calls a DSPy module, and only negative ones get a reply.
 
 ```python
 from typing import TypedDict
@@ -135,7 +148,7 @@ Our graph is a simple case of routing, one of five common patterns.
 
 **Archon: search for the workflow.** GEPA tunes a prompt; [Archon](https://arxiv.org/abs/2409.15254) (2024) tunes the workflow itself. Given several LLMs, a compute budget and a benchmark, it tries different ways to combine steps such as generating, ranking and merging answers, and keeps the design that scores best.
 
-**Workflow or agent?** All of these are *workflows*: the steps are laid out in advance. This is easy to predict, but it does not suit an unfamiliar bug, where we do not know which files matter until we look. In an [agent](https://www.anthropic.com/engineering/building-effective-agents), the model picks each step from what it has just seen, and a harness runs it.
+**Workflow or agent?** Except for `create_agent`, these are *workflows*: the steps are fixed in advance. This is predictable, but does not suit an unfamiliar bug, where we cannot know which files matter until we look. In an [agent](https://www.anthropic.com/engineering/building-effective-agents), the model picks each step as it goes, and a harness runs it.
 
 ## What Does Agent Data Look Like? {#agent-data}
 
@@ -222,7 +235,7 @@ def passing(code):
 working = "def add(a, b): return a + b"
 broken = working.replace("+", "-")   # inject the bug
 
-# ★★ The tests that break tell us what the agent has to repair.
+# ★ The tests that break tell us what the agent has to repair.
 before, after = passing(broken), passing(working)
 print("FAIL_TO_PASS:", after - before)   # {'test_add'}
 print("PASS_TO_PASS:", after & before)   # {'test_zero'}
@@ -354,7 +367,7 @@ def run_turn(task, sample, registry, context, verify, max_steps=12):
     return answer, verify()
 ```
 
-DeepSeek Harness separates the [Agent handle](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent/README.md), which supports input, steering and cancellation, from the driver in `dsh-agent-loop`. In Codex, [regular.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tasks/regular.rs) invokes the turn loop in [turn.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/session/turn.rs), where `needs_follow_up` decides whether another model request is needed, e.g. after tool results.
+Both [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent-loop/README.md) and [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/session/turn.rs) run this loop. After a reply that asks for tools, they run the tools and call the model again with the results.
 
 
 ### 2. Tool Engineering
@@ -511,9 +524,7 @@ With hundreds of tools, the schemas fill the context and similar tools are easy 
 
 ### 3. Execution Environment
 
-**Agents need environments to actually interact with.** Reading a chemistry textbook is not the same as running an experiment. The web is the textbook, and the environment is [the lab](https://www.youtube.com/watch?v=HbgZFwWj4vY&t=539s) {% cite cs329z_2026 %}. From GitHub, a model learns what code looks like. In an environment, it can take an action, observe the result and try again.
-
-The execution environment sits behind every tool call. A tool says what to do; the environment decides where it runs, whether it may, and which file version the result refers to. Our `Workspace` is this layer, and its methods are the tools. [SWE-agent](https://arxiv.org/abs/2405.15793) {% cite swe_agent_2024 %} shows that tools designed for an agent, rather than for a person, raise its success rate.
+**Agents need environments to actually interact with {% cite cs329z_2026 %}.** The execution environment sits behind every tool call. A tool says what to do; the environment decides where it runs, whether it may, and which file version the result refers to. Our `Workspace` is this layer, and its methods are the tools.
 
 #### 3.1 Workspace and Boundaries
 
@@ -630,7 +641,7 @@ This section covers:
 
 #### 4.1 Tool Output Compression
 
-**Filtering.** [RTK](https://github.com/rtk-ai/rtk) uses a [different filter for each command](https://www.rtk-ai.app/docs/resources/what-rtk-covers/). It keeps failures from `pytest`, groups `grep` matches by file, and removes duplicate lines from `docker logs`. We can do something similar for `run_tests` by looking for failed tests and assertions in the `unittest` output.
+**Filtering.** A filter keeps the useful lines of a long output and drops the rest. What is useful depends on the command, so [RTK](https://github.com/rtk-ai/rtk) has [a filter for each](https://www.rtk-ai.app/docs/resources/what-rtk-covers/). It keeps failures from `pytest`, groups `grep` matches by file, and removes duplicate lines from `docker logs`. We can do something similar for `run_tests` by looking for failed tests and assertions in the `unittest` output.
 
 ```python
 class Context:
