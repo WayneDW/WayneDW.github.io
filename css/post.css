@@ -298,3 +298,6 @@
     padding: 32px 0 22px;
   }
 }
+.post-page .article table.module-table {
+  font-size: 13.5px;
+}

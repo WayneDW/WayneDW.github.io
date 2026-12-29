@@ -1,7 +1,7 @@
 ---
 title: 'Inside the Agent Harness'
 subtitle: Learning notes on building a mini Codex
-date: 2026-12-27
+date: 2026-12-28
 permalink: /posts/agent-harness/
 categories: [Agent]
 ---
@@ -55,20 +55,21 @@ The table lists repositories and papers for each module. The [Paper Gallery](#pa
 | [Agent Tasks and Data](#agent-data) | [SWE-bench](https://github.com/SWE-bench/SWE-bench) · [SWE-smith](https://github.com/SWE-bench/SWE-smith) · [R2E-Gym](https://github.com/R2E-Gym/R2E-Gym) | [SWE-bench](https://arxiv.org/abs/2310.06770) · [SWE-smith](https://arxiv.org/abs/2504.21798) |
 | **Part I. Agent Fundamentals** | | |
 | [Agent Loop](#1-agent-loop) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent-loop/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/session/turn.rs) · [OpenCode](https://github.com/anomalyco/opencode) · [Pi](https://github.com/earendil-works/pi) | [ReAct](https://arxiv.org/abs/2210.03629) |
-| [Tool Engineering](#2-tool-engineering) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tools/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/router.rs) | [Toolformer](https://arxiv.org/abs/2302.04761) · [ToolLLM](https://arxiv.org/abs/2307.16789) · [Gorilla](https://arxiv.org/abs/2305.15334) |
+| [Tool Engineering](#2-tool-engineering) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tools/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/router.rs) | [Toolformer](https://arxiv.org/abs/2302.04761) · [ToolLLM](https://arxiv.org/abs/2307.16789) |
 | [Execution Environment](#3-execution-environment) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/shell/tool-bash/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/orchestrator.rs) | [SWE-agent](https://arxiv.org/abs/2405.15793) |
 | **Part II. Context and Knowledge** | | |
-| [Context Engineering](#4-context-engineering) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/context_manager/history.rs) · [RTK](https://github.com/rtk-ai/rtk) · [Pi](https://github.com/earendil-works/pi) | [Lost in the Middle](https://arxiv.org/abs/2307.03172) · [Complexity Trap](https://arxiv.org/abs/2508.21433) |
-| [Retrieval-Augmented Generation](#5-retrieval-augmented-generation) | [LlamaIndex](https://github.com/run-llama/llama_index) · [ColBERT](https://github.com/stanford-futuredata/ColBERT) | [RAG](https://arxiv.org/abs/2005.11401) · [ColBERT](https://arxiv.org/abs/2004.12832) · [RAPTOR](https://arxiv.org/abs/2401.18059) · [Self-RAG](https://arxiv.org/abs/2310.11511) · [Search-R1](https://arxiv.org/abs/2503.09516) |
+| [Context Engineering](#4-context-engineering) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/context_manager/history.rs) · [RTK](https://github.com/rtk-ai/rtk) · [Pi](https://github.com/earendil-works/pi) | [Complexity Trap](https://arxiv.org/abs/2508.21433) |
+| [Retrieval-Augmented Generation](#5-retrieval-augmented-generation) | [LlamaIndex](https://github.com/run-llama/llama_index) · [ColBERT](https://github.com/stanford-futuredata/ColBERT) | [RAG](https://arxiv.org/abs/2005.11401) · [Self-RAG](https://arxiv.org/abs/2310.11511) · [Search-R1](https://arxiv.org/abs/2503.09516) |
 | [Agent Skills](#6-agent-skills) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) · [Codex](https://developers.openai.com/codex/skills) · [Superpowers](https://github.com/obra/superpowers) · [Anthropic Skills](https://github.com/anthropics/skills) | [Voyager](https://arxiv.org/abs/2305.16291) |
 | [Session Management](#7-session-management) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-persistence/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/rollout.rs) · [Pi](https://github.com/earendil-works/pi) | – |
 | [Memory Management](#8-memory-management) | [Codex](https://github.com/openai/codex/blob/main/codex-rs/memories/README.md) · [Claude-Mem](https://github.com/thedotmack/claude-mem) · [Hindsight](https://github.com/hindsightai/hindsight) · [Mem0](https://github.com/mem0ai/mem0) · [MemPalace](https://github.com/MemPalace/mempalace) | [Reflexion](https://arxiv.org/abs/2303.11366) · [Generative Agents](https://arxiv.org/abs/2304.03442) · [MemGPT](https://arxiv.org/abs/2310.08560) · [Sleep-time Compute](https://arxiv.org/abs/2504.13171) |
 | **Part III. Planning and Coordination** | | |
 | [Planning and Task Management](#9-planning-and-task-management) | [DeepSeek plan](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/plan/plan-mode/README.md) · [DeepSeek todo](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/todo/tool-todo/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/plan_spec.rs) · [Superpowers](https://github.com/obra/superpowers) · [Agency Agents](https://github.com/msitarzewski/agency-agents) · [DeerFlow](https://github.com/bytedance/deer-flow) | [Tree of Thoughts](https://arxiv.org/abs/2305.10601) · [LATS](https://arxiv.org/abs/2310.04406) |
-| [Multi-Agent Orchestration](#10-multi-agent-orchestration) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/multi_agents_spec.rs) · [Superpowers](https://github.com/obra/superpowers) · [MiroFish](https://github.com/666ghj/MiroFish) · [DeerFlow](https://github.com/bytedance/deer-flow) · [Ruflo](https://github.com/ruvnet/ruflo) · [MetaGPT](https://github.com/FoundationAgents/MetaGPT) · [CrewAI](https://github.com/crewAIInc/crewAI) · [AutoGen](https://github.com/microsoft/autogen) | [Self-Refine](https://arxiv.org/abs/2303.17651) · [AutoGen](https://arxiv.org/abs/2308.08155) · [S³](https://arxiv.org/abs/2611.08615) · [Why MAS Fail](https://arxiv.org/abs/2503.13657) · [Scaling Agent Systems](https://arxiv.org/abs/2512.08296) |
+| [Multi-Agent Orchestration](#10-multi-agent-orchestration) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/multi_agents_spec.rs) · [Superpowers](https://github.com/obra/superpowers) · [DeerFlow](https://github.com/bytedance/deer-flow) · [MetaGPT](https://github.com/FoundationAgents/MetaGPT) · [CrewAI](https://github.com/crewAIInc/crewAI) · [AutoGen](https://github.com/microsoft/autogen) | [Self-Refine](https://arxiv.org/abs/2303.17651) · [AutoGen](https://arxiv.org/abs/2308.08155) · [S³](https://arxiv.org/abs/2611.08615) · [Why MAS Fail](https://arxiv.org/abs/2503.13657) · [Scaling Agents](https://arxiv.org/abs/2512.08296) |
 | **Part IV. Safety and Evaluation** | | |
-| [Safety](#11-safety) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/sandbox/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/linux-sandbox/README.md) · [AgentDojo](https://github.com/ethz-spylab/agentdojo) · [CaMeL](https://github.com/google-research/camel-prompt-injection) | [AgentDojo](https://arxiv.org/abs/2406.13352) · [CaMeL](https://arxiv.org/abs/2503.18813) |
-| [Evaluation and Observability](#12-evaluation-and-observability) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/rollout-trace/README.md) · [Harbor](https://github.com/harbor-framework/harbor) · [SWE-bench](https://github.com/SWE-bench/SWE-bench) | [LLM-as-a-Judge](https://arxiv.org/abs/2306.05685) · [τ-bench](https://arxiv.org/abs/2406.12045) · [Terminal-Bench](https://arxiv.org/abs/2601.11868) · [AI Agents That Matter](https://arxiv.org/abs/2407.01502) |
+| [Safety](#11-safety) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/sandbox/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/linux-sandbox/README.md) · [CaMeL](https://github.com/google-research/camel-prompt-injection) | [CaMeL](https://arxiv.org/abs/2503.18813) |
+| [Evaluation and Observability](#12-evaluation-and-observability) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/rollout-trace/README.md) · [Harbor](https://github.com/harbor-framework/harbor) · [SWE-bench](https://github.com/SWE-bench/SWE-bench) | [τ-bench](https://arxiv.org/abs/2406.12045) · [Agents That Matter](https://arxiv.org/abs/2407.01502) |
+{:.module-table}
 
 The Python code is written for learning. It keeps the ideas and leaves out what a production harness needs around them, such as async I/O and retries. It needs Python 3.12+ and PyYAML. The blocks build on each other in order, and stars mark the key lines: ★★★ first, then ★★.
 
@@ -134,7 +135,7 @@ Our graph is a simple case of routing, one of five common patterns.
 
 **Archon: search for the workflow.** GEPA tunes a prompt; [Archon](https://arxiv.org/abs/2409.15254) (2024) tunes the workflow itself. Given several LLMs, a compute budget and a benchmark, it tries different ways to combine steps such as generating, ranking and merging answers, and keeps the design that scores best.
 
-**Workflow or agent?** All of these are *workflows*: the steps are laid out in advance. This is easy to predict, but it does not suit an unfamiliar bug, where we do not know which files matter until we look. In an [agent](https://www.anthropic.com/engineering/building-effective-agents), the model picks each step from what it has just seen, and a harness runs it. 
+**Workflow or agent?** All of these are *workflows*: the steps are laid out in advance. This is easy to predict, but it does not suit an unfamiliar bug, where we do not know which files matter until we look. In an [agent](https://www.anthropic.com/engineering/building-effective-agents), the model picks each step from what it has just seen, and a harness runs it.
 
 ## What Data Does an Agent Task Look Like? {#agent-data}
 
@@ -512,7 +513,7 @@ With hundreds of tools, the schemas fill the context and similar tools are easy 
 
 **Agents need environments to actually interact with.** Reading a chemistry textbook is not the same as running an experiment. The web is the textbook, and the environment is [the lab](https://www.youtube.com/watch?v=HbgZFwWj4vY&t=539s) {% cite cs329z_2026 %}. From GitHub, a model learns what code looks like. In an environment, it can take an action, observe the result and try again.
 
-The execution environment sits behind every tool call. A tool says what to do; the environment decides where it runs, whether it may, and which file version the result refers to. Our `Workspace` is this layer, and its methods are the tools.
+The execution environment sits behind every tool call. A tool says what to do; the environment decides where it runs, whether it may, and which file version the result refers to. Our `Workspace` is this layer, and its methods are the tools. [SWE-agent](https://arxiv.org/abs/2405.15793) {% cite swe_agent_2024 %} shows that tools designed for an agent, rather than for a person, raise its success rate.
 
 #### 3.1 Workspace and Boundaries
 
@@ -810,7 +811,7 @@ S3  edit_file(a - b → a + b)  → new revision
 S4  run_tests()               → exit_code=0
 ```
 
-The model still sees what it did, and it can read the file again. Unlike an LLM summary, masking needs no extra model call. On SWE-bench Verified, [one study](https://arxiv.org/abs/2508.21433) found that it halved the cost of keeping everything and solved about as many tasks as LLM summaries did.
+The model still sees what it did, and it can read the file again. Unlike an LLM summary, masking needs no extra model call. On SWE-bench Verified, [the Complexity Trap](https://arxiv.org/abs/2508.21433) found that masking halved the cost of keeping everything and solved about as many tasks as LLM summaries.
 
 These patterns work together. [OpenHands](https://docs.openhands.dev/sdk/arch/events), for example, never edits its event log, so the full history survives even when the model sees a shortened version.
 
@@ -850,7 +851,7 @@ An unknown ID returns status 404.
 
 On its own, *the first page is 1* does not say which endpoint it describes. We therefore store the file name and heading with each chunk. [Contextual retrieval](https://www.anthropic.com/engineering/contextual-retrieval) goes further: an LLM writes a short context for each chunk before indexing.
 
-**Summaries.** Some answers are spread over many chunks, as in *how does the API report failures?* [RAPTOR](https://arxiv.org/abs/2401.18059) groups similar chunks, summarizes each group with an LLM and repeats on the summaries. A broad question can then match a summary, and a narrow one a single chunk.
+**Hierarchical indexing.** Some answers are spread over many chunks, as in *how does the API report failures?* [RAPTOR](https://arxiv.org/abs/2401.18059) groups similar chunks, summarizes each group with an LLM and repeats on the summaries. A broad question can then match a summary, and a narrow one a single chunk.
 
 #### 5.2 Retrieval: Which Passages Match?
 
@@ -1401,7 +1402,7 @@ The LLM may extract:
 
 [Claude-Mem](https://github.com/thedotmack/claude-mem) captures tool activity through hooks and extracts observations using a separate model. [Codex](https://github.com/openai/codex/blob/main/codex-rs/memories/README.md) extracts memories from past sessions in the background.
 
-**Consolidation and reflection.** Suppose we encounter another bug where `multiply(a, b)` incorrectly returns `a`. Both repairs reveal a similar problem.
+**Consolidation and reflection.** [Reflexion](https://arxiv.org/abs/2303.11366) {% cite reflexion_2023 %} has an agent write down why an attempt failed, so the next try can use that lesson. Suppose we encounter another bug where `multiply(a, b)` incorrectly returns `a`. Both repairs reveal a similar problem.
 
 | Function | Correct | Faulty | When the Bug Is Hidden |
 |---|---|---|---|
@@ -2579,7 +2580,7 @@ The refusal is a tool result, so the model can try another way. If we always ask
 
 **Collusion.** Agents that share a reward may start to [cover for each other](https://arxiv.org/abs/2609.24967). Our two reviewers should each be judged on their own findings, not on whether they agree.
 
-Safety asks what an agent must not do. How well does it do the rest? Did our two reviewers catch anything a single reviewer would have missed, and at what cost? To answer, we need to record more than whether the tests passed.
+Safety asks what an agent must not do. How well does it do the rest? Did our two reviewers catch anything a single reviewer would have missed, and at what cost? [AI Agents That Matter](https://arxiv.org/abs/2407.01502) argues that agent evaluations should report cost alongside accuracy. To answer, we need to record more than whether the tests passed.
 
 
 ### 12. Evaluation and Observability
@@ -2908,8 +2909,10 @@ An informal look at the papers behind many of these ideas, mostly in pictures. W
 | [ReAct](https://arxiv.org/abs/2210.03629) {% cite react_2023 %} | Think, act, observe, repeat. | [Agent loop](#1-agent-loop) |
 | [Toolformer](https://arxiv.org/abs/2302.04761) {% cite toolformer_2023 %} | Learn when a tool call helps. | [Tools](#2-tool-engineering) |
 | [SWE-agent](https://arxiv.org/abs/2405.15793) {% cite swe_agent_2024 %} | Design tools for the agent, not for people. | [Environment](#3-execution-environment) |
-| [Lost in the Middle](https://arxiv.org/abs/2307.03172) {% cite lost_in_the_middle_2024 %} | Put what matters at the start or the end. | [Context](#4-context-engineering) |
+| [Lost in the Middle](https://arxiv.org/abs/2307.03172) {% cite lost_in_the_middle_2024 %} | Put what matters at the start or the end. | [RAG](#54-what-can-go-wrong) |
 | [RAG](https://arxiv.org/abs/2005.11401) {% cite rag_2020 %} | Look it up before you answer. | [RAG](#5-retrieval-augmented-generation) |
+| [Self-RAG](https://arxiv.org/abs/2310.11511) {% cite self_rag_2024 %} | Retrieve when needed, and check the result. | [RAG](#53-agentic-rag) |
+| [Search-R1](https://arxiv.org/abs/2503.09516) {% cite search_r1_2025 %} | Learn when to search, and for what, with RL. | [RAG](#53-agentic-rag) |
 | [Voyager](https://arxiv.org/abs/2305.16291) {% cite voyager_2024 %} | Open-ended worlds: explore to learn, and learn to explore. | [Skills](#64-skill-evaluation) |
 | [Reflexion](https://arxiv.org/abs/2303.11366) {% cite reflexion_2023 %} | Write down why you failed, then try again. | [Memory](#8-memory-management) |
 | [Generative Agents](https://arxiv.org/abs/2304.03442) {% cite generative_agents_2023 %} | Remember, reflect and plan. | [Memory](#8-memory-management) |
