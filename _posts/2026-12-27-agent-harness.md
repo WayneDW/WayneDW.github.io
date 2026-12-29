@@ -48,26 +48,27 @@ flowchart LR
     R --> V["Evaluation (12)"]
 ```
 
-The table links each module to its source code. The last column lists other popular repositories.
+The table lists repositories and papers for each module. The [Paper Gallery](#paper-gallery) near the end draws some of these papers as diagrams.
 
-| Module | DeepSeek Harness | Codex | Others |
-|---|---|---|---|
-| **Part I. Agent Fundamentals** | | | |
-| [Agent Loop](#1-agent-loop) | [agent-loop](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent-loop/README.md) | [session/turn.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/session/turn.rs) | [OpenCode](https://github.com/anomalyco/opencode) · [Pi](https://github.com/earendil-works/pi) |
-| [Tool Engineering](#2-tool-engineering) | [tools](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tools/README.md) | [tools/router.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/router.rs) | – |
-| [Execution Environment](#3-execution-environment) | [tool-bash](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/shell/tool-bash/README.md) | [tools/orchestrator.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/orchestrator.rs) | – |
-| **Part II. Context and Knowledge** | | | |
-| [Context Engineering](#4-context-engineering) | [compaction](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/README.md) | [context_manager/history.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/context_manager/history.rs) | [RTK](https://github.com/rtk-ai/rtk) · [Pi](https://github.com/earendil-works/pi) |
-| [Retrieval-Augmented Generation](#5-retrieval-augmented-generation) | – | – | [LlamaIndex](https://github.com/run-llama/llama_index) · [ColBERT](https://github.com/stanford-futuredata/ColBERT) |
-| [Agent Skills](#6-agent-skills) | [skills](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) | [skill loading](https://developers.openai.com/codex/skills) | [Superpowers](https://github.com/obra/superpowers) · [Anthropic Skills](https://github.com/anthropics/skills) |
-| [Session Management](#7-session-management) | [session-persistence](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-persistence/README.md) | [rollout.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/rollout.rs) | [Pi](https://github.com/earendil-works/pi) |
-| [Memory Management](#8-memory-management) | – | [memories](https://github.com/openai/codex/blob/main/codex-rs/memories/README.md) | [Claude-Mem](https://github.com/thedotmack/claude-mem) · [Hindsight](https://github.com/hindsightai/hindsight) · [Mem0](https://github.com/mem0ai/mem0) · [MemPalace](https://github.com/MemPalace/mempalace) |
-| **Part III. Planning and Coordination** | | | |
-| [Planning and Task Management](#9-planning-and-task-management) | [plan-mode](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/plan/plan-mode/README.md) · [tool-todo](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/todo/tool-todo/README.md) | [plan_spec.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/plan_spec.rs) | [Superpowers](https://github.com/obra/superpowers) · [Agency Agents](https://github.com/msitarzewski/agency-agents) · [DeerFlow](https://github.com/bytedance/deer-flow) |
-| [Multi-Agent Orchestration](#10-multi-agent-orchestration) | [subagent](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md) | [multi_agents_spec.rs](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/multi_agents_spec.rs) | [Superpowers](https://github.com/obra/superpowers) · [MiroFish](https://github.com/666ghj/MiroFish) · [DeerFlow](https://github.com/bytedance/deer-flow) · [Ruflo](https://github.com/ruvnet/ruflo) · [MetaGPT](https://github.com/FoundationAgents/MetaGPT) · [CrewAI](https://github.com/crewAIInc/crewAI) · [AutoGen](https://github.com/microsoft/autogen) |
-| **Part IV. Safety and Evaluation** | | | |
-| [Safety](#11-safety) | [sandbox](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/sandbox/README.md) | [linux-sandbox](https://github.com/openai/codex/blob/main/codex-rs/linux-sandbox/README.md) | [AgentDojo](https://github.com/ethz-spylab/agentdojo) · [CaMeL](https://github.com/google-research/camel-prompt-injection) |
-| [Evaluation and Observability](#12-evaluation-and-observability) | [session-telemetry](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry/README.md) | [rollout-trace](https://github.com/openai/codex/blob/main/codex-rs/rollout-trace/README.md) | [Harbor](https://github.com/harbor-framework/harbor) · [SWE-bench](https://github.com/SWE-bench/SWE-bench) |
+| Module | Repos | [Papers](#paper-gallery) |
+|---|---|---|
+| [Agent Tasks and Data](#agent-data) | [SWE-bench](https://github.com/SWE-bench/SWE-bench) · [SWE-smith](https://github.com/SWE-bench/SWE-smith) · [R2E-Gym](https://github.com/R2E-Gym/R2E-Gym) | [SWE-bench](https://arxiv.org/abs/2310.06770) · [SWE-smith](https://arxiv.org/abs/2504.21798) · [R2E-Gym](https://arxiv.org/abs/2504.07164) |
+| **Part I. Agent Fundamentals** | | |
+| [Agent Loop](#1-agent-loop) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/agent-loop/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/session/turn.rs) · [OpenCode](https://github.com/anomalyco/opencode) · [Pi](https://github.com/earendil-works/pi) | [ReAct](https://arxiv.org/abs/2210.03629) |
+| [Tool Engineering](#2-tool-engineering) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/core/tools/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/router.rs) | [Toolformer](https://arxiv.org/abs/2302.04761) · [ToolLLM](https://arxiv.org/abs/2307.16789) · [Gorilla](https://arxiv.org/abs/2305.15334) · [CodeAct](https://arxiv.org/abs/2402.01030) |
+| [Execution Environment](#3-execution-environment) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/shell/tool-bash/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/orchestrator.rs) | [SWE-agent](https://arxiv.org/abs/2405.15793) · [OpenHands](https://arxiv.org/abs/2407.16741) |
+| **Part II. Context and Knowledge** | | |
+| [Context Engineering](#4-context-engineering) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/compaction/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/context_manager/history.rs) · [RTK](https://github.com/rtk-ai/rtk) · [Pi](https://github.com/earendil-works/pi) | [Lost in the Middle](https://arxiv.org/abs/2307.03172) · [Complexity Trap](https://arxiv.org/abs/2508.21433) |
+| [Retrieval-Augmented Generation](#5-retrieval-augmented-generation) | [LlamaIndex](https://github.com/run-llama/llama_index) · [ColBERT](https://github.com/stanford-futuredata/ColBERT) | [RAG](https://arxiv.org/abs/2005.11401) · [ColBERT](https://arxiv.org/abs/2004.12832) · [RAPTOR](https://arxiv.org/abs/2401.18059) · [Self-RAG](https://arxiv.org/abs/2310.11511) · [Search-R1](https://arxiv.org/abs/2503.09516) |
+| [Agent Skills](#6-agent-skills) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/subsystems/skills.md) · [Codex](https://developers.openai.com/codex/skills) · [Superpowers](https://github.com/obra/superpowers) · [Anthropic Skills](https://github.com/anthropics/skills) | [Voyager](https://arxiv.org/abs/2305.16291) |
+| [Session Management](#7-session-management) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-persistence/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/rollout.rs) · [Pi](https://github.com/earendil-works/pi) | – |
+| [Memory Management](#8-memory-management) | [Codex](https://github.com/openai/codex/blob/main/codex-rs/memories/README.md) · [Claude-Mem](https://github.com/thedotmack/claude-mem) · [Hindsight](https://github.com/hindsightai/hindsight) · [Mem0](https://github.com/mem0ai/mem0) · [MemPalace](https://github.com/MemPalace/mempalace) | [Reflexion](https://arxiv.org/abs/2303.11366) · [Generative Agents](https://arxiv.org/abs/2304.03442) · [MemGPT](https://arxiv.org/abs/2310.08560) · [Sleep-time Compute](https://arxiv.org/abs/2504.13171) · [CoALA](https://arxiv.org/abs/2309.02427) |
+| **Part III. Planning and Coordination** | | |
+| [Planning and Task Management](#9-planning-and-task-management) | [DeepSeek plan](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/plan/plan-mode/README.md) · [DeepSeek todo](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/todo/tool-todo/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/plan_spec.rs) · [Superpowers](https://github.com/obra/superpowers) · [Agency Agents](https://github.com/msitarzewski/agency-agents) · [DeerFlow](https://github.com/bytedance/deer-flow) | [Tree of Thoughts](https://arxiv.org/abs/2305.10601) · [LATS](https://arxiv.org/abs/2310.04406) |
+| [Multi-Agent Orchestration](#10-multi-agent-orchestration) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/subagent/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/core/src/tools/handlers/multi_agents_spec.rs) · [Superpowers](https://github.com/obra/superpowers) · [MiroFish](https://github.com/666ghj/MiroFish) · [DeerFlow](https://github.com/bytedance/deer-flow) · [Ruflo](https://github.com/ruvnet/ruflo) · [MetaGPT](https://github.com/FoundationAgents/MetaGPT) · [CrewAI](https://github.com/crewAIInc/crewAI) · [AutoGen](https://github.com/microsoft/autogen) | [Self-Refine](https://arxiv.org/abs/2303.17651) · [MetaGPT](https://arxiv.org/abs/2308.00352) · [AutoGen](https://arxiv.org/abs/2308.08155) · [S³](https://arxiv.org/abs/2611.08615) · [Why MAS Fail](https://arxiv.org/abs/2503.13657) · [Scaling Agent Systems](https://arxiv.org/abs/2512.08296) |
+| **Part IV. Safety and Evaluation** | | |
+| [Safety](#11-safety) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/sandbox/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/linux-sandbox/README.md) · [AgentDojo](https://github.com/ethz-spylab/agentdojo) · [CaMeL](https://github.com/google-research/camel-prompt-injection) | [AgentDojo](https://arxiv.org/abs/2406.13352) · [CaMeL](https://arxiv.org/abs/2503.18813) · [Adaptive Attacks](https://arxiv.org/abs/2510.09023) |
+| [Evaluation and Observability](#12-evaluation-and-observability) | [DeepSeek](https://github.com/deepseek-ai/deepseek-harness/blob/master/packages/session/session-telemetry/README.md) · [Codex](https://github.com/openai/codex/blob/main/codex-rs/rollout-trace/README.md) · [Harbor](https://github.com/harbor-framework/harbor) · [SWE-bench](https://github.com/SWE-bench/SWE-bench) | [LLM-as-a-Judge](https://arxiv.org/abs/2306.05685) · [τ-bench](https://arxiv.org/abs/2406.12045) · [Terminal-Bench](https://arxiv.org/abs/2601.11868) · [AI Agents That Matter](https://arxiv.org/abs/2407.01502) |
 
 The Python code is written for learning. It keeps the ideas and leaves out what a production harness needs around them, such as async I/O and retries. It needs Python 3.12+ and PyYAML. The blocks build on each other in order, and stars mark the key lines: ★★★ first, then ★★.
 
@@ -133,11 +134,11 @@ Our graph is a simple case of routing, one of five common patterns.
 
 **Archon: search for the workflow.** GEPA tunes a prompt; [Archon](https://arxiv.org/abs/2409.15254) (2024) tunes the workflow itself. Given several LLMs, a compute budget and a benchmark, it tries different ways to combine steps such as generating, ranking and merging answers, and keeps the design that scores best.
 
-**Workflow or agent?** All of these are *workflows*: the steps are laid out in advance. This is easy to predict, but it does not suit an unfamiliar bug, where we do not know which files matter until we look. In an [agent](https://www.anthropic.com/engineering/building-effective-agents), the model picks each step from what it has just seen, and a harness carries it out. 
+**Workflow or agent?** All of these are *workflows*: the steps are laid out in advance. This is easy to predict, but it does not suit an unfamiliar bug, where we do not know which files matter until we look. In an [agent](https://www.anthropic.com/engineering/building-effective-agents), the model picks each step from what it has just seen, and a harness runs it. 
 
-## What Data Does an Agent Task Look Like?
+## What Data Does an Agent Task Look Like? {#agent-data}
 
-Our running example is a small bug: `add(a, b)` in `calc.py` returns `a - b`. Here it is in the format of [SWE-bench](https://www.swebench.com/) {% cite swe_bench_2024 %}, a benchmark of real GitHub issues (some fields omitted).
+Our running example is a small bug: `add(a, b)` in `calc.py` returns `a - b`. Here it is in the format of [SWE-bench](https://www.swebench.com/) {% cite swe_bench_2024 %}, a benchmark of real GitHub issues (abridged).
 
 ```json
 {
@@ -186,7 +187,7 @@ flowchart LR
 | 3 | `edit_file("calc.py", ...)` | `return a + b` |
 | 4 | `run_tests()` | 1 passed |
 
-This proves little, since `test_zero` passed before the edit. A careful agent would test `add(2, 3)`.
+This proves little: `test_zero` passed before the edit. A careful agent would try `add(2, 3)`.
 
 **Evaluation (Section 12).** The benchmark applies the agent's patch and `test_patch` to a clean copy, then runs the listed tests. The task is resolved if `test_add` now passes and `test_zero` still does. The patch need not match the human one.
 
@@ -196,7 +197,7 @@ $$\begin{align}
 \underbrace{(x, s_0, V)}_{\text{dataset}} \;\longrightarrow\; \underbrace{\tau \sim P_{\pi}(\tau \mid x, s_0), \quad R = V(s_T) \in \{0, 1\}}_{\text{generated by a run}}.\notag
 \end{align}$$
 
-**Where does the data come from?** A [CS329Z lecture](https://www.youtube.com/watch?v=HbgZFwWj4vY&t=1527s) {% cite cs329z_2026 %} lists five sources.
+**Where does the data come from?** There are [five common sources](https://www.youtube.com/watch?v=HbgZFwWj4vY&t=1527s) {% cite cs329z_2026 %}.
 
 | Source | How it works | Trade-off |
 |---|---|---|
@@ -206,7 +207,7 @@ $$\begin{align}
 | Synthetic trajectories | Record a model at work. | Cheap but limited by the model |
 | Simulated users | Let an LLM play the user. | Interactive but less realistic |
 
-**Example: synthesizing a task.** [SWE-smith](https://arxiv.org/abs/2504.21798) {% cite swe_smith_2025 %} starts from a repository whose tests pass, breaks the code and keeps the change if a test fails. We can create our bug this way.
+**Example: synthesizing a task.** [SWE-smith](https://arxiv.org/abs/2504.21798) starts from a repository whose tests pass, breaks the code and keeps the change if a test fails. We can create our bug this way.
 
 ```python
 checks = {"test_add": lambda add: add(2, 3) == 5,
@@ -226,9 +227,19 @@ print("FAIL_TO_PASS:", after - before)   # {'test_add'}
 print("PASS_TO_PASS:", after & before)   # {'test_zero'}
 ```
 
-The original code serves as the reference `patch`, and an LLM can write the issue. SWE-smith built 50,000 tasks from 128 repositories this way. [R2E-Gym](https://arxiv.org/abs/2504.07164) {% cite r2e_gym_2025 %} keeps real commits and synthesizes the tests and the issue.
+The original code is the reference `patch`, and an LLM can write the issue. SWE-smith built 50,000 tasks this way. [R2E-Gym](https://arxiv.org/abs/2504.07164) keeps real commits and synthesizes the rest.
 
-Such data is mostly used to train models. Here we keep the model fixed and build the harness.
+**What is worth keeping?** Making data is cheap, but [choosing well](https://web.stanford.edu/class/cs329z/slides/lecture12.pdf) is hard {% cite cs329z_2026 %}.
+
+| Question | What to keep | Papers |
+|---|---|---|
+| Is the task valid? | Its tests fail before the fix, pass after it and accept any correct solution. | [SWE-bench Verified](https://openai.com/index/introducing-swe-bench-verified/) · [CodeMidas](https://arxiv.org/abs/2609.22068) |
+| Is it the right difficulty? | The model solves it sometimes, but not always. | [DAPO](https://arxiv.org/abs/2503.14476) · [LEGO-RL](https://arxiv.org/abs/2608.17393) |
+| Was the success earned? | The run took no shortcuts, such as finding the fix in the Git history. | [Verification Horizon](https://arxiv.org/abs/2606.26300) · [SWE-Prime](https://arxiv.org/abs/2608.27449) |
+| Can a failure help? | Failed runs too, if they are labeled as failures. | [NAT](https://arxiv.org/abs/2402.11651) |
+| More data or better data? | A careful selection when data is scarce, more and diverse data at scale. | [LIMI](https://arxiv.org/abs/2509.17567) · [Orchard](https://arxiv.org/abs/2605.15040) |
+
+Our example passes the first check: `test_add` fails on the broken code and passes on the original. How to train on such data, for example with RL, is a topic for another post. Here we keep the model fixed and build the harness.
 
 
 ## Part I. Agent Fundamentals
@@ -357,7 +368,7 @@ The LLM decides whether to call a tool, which one to use, and what arguments to 
 
 How does a model learn to do this? [Toolformer](https://arxiv.org/abs/2302.04761) {% cite toolformer_2023 %} inserted API calls into ordinary text, kept those whose results made the next words easier to predict, and fine-tuned the model on them. Today's models are trained to follow whatever schemas we supply.
 
-Our mini Codex starts with five tools. Section 5 adds an optional `search_docs`, and Section 8 adds `read_memory`. The table lists the closest counterparts in Codex and DeepSeek Harness, which offer many more.
+Our mini Codex starts with five tools. Section 5 adds an optional `search_docs`, and Section 8 adds `read_memory`. The table lists their closest counterparts in Codex and DeepSeek Harness.
 
 | Mini Codex | Codex | DeepSeek Harness | Typical use |
 |---|---|---|---|
@@ -499,7 +510,7 @@ With hundreds of tools, the schemas fill the context and similar tools are easy 
 
 ### 3. Execution Environment
 
-**Agents need environments to actually interact with.** Reading a chemistry textbook is not the same as running an experiment. In a [CS329Z lecture](https://www.youtube.com/watch?v=HbgZFwWj4vY&t=539s) {% cite cs329z_2026 %}, John Yang compares the web to the textbook and the environment to the lab. From GitHub, a model learns what code looks like. In an environment, it can take an action, observe the result and try again.
+**Agents need environments to actually interact with.** Reading a chemistry textbook is not the same as running an experiment. The web is the textbook, and the environment is [the lab](https://www.youtube.com/watch?v=HbgZFwWj4vY&t=539s) {% cite cs329z_2026 %}. From GitHub, a model learns what code looks like. In an environment, it can take an action, observe the result and try again.
 
 The execution environment sits behind every tool call. A tool says what to do; the environment decides where it runs, whether it may, and which file version the result refers to. Our `Workspace` is this layer, and its methods are the tools.
 
@@ -612,11 +623,8 @@ The **history** records what happened. The **context** is what the model sees on
 This section covers:
 
 - **4.1** [Tool Output Compression](#41-tool-output-compression). Shorten long outputs, but keep the originals.
-  - Filtering · Truncation and retrieval
 - **4.2** [History Compaction and Context Construction](#42-history-compaction-and-context-construction). Summarize old steps.
-  - Compaction · Context construction
 - **4.3** [Prompt Caching](#43-prompt-caching). Keep the start of the prompt stable to save cost.
-  - KV cache reuse · Cache-stable compression
 - **4.4** [Other Context Patterns](#44-other-context-patterns). Event logs, offloading, masking and isolation.
 
 #### 4.1 Tool Output Compression
@@ -811,7 +819,7 @@ These patterns work together. [OpenHands](https://docs.openhands.dev/sdk/arch/ev
 
 So far, we have only removed things from the context. Now suppose the user asks: *which page comes first in the orders API, 0 or 1?* The answer is in the project documents, not the conversation.
 
-**Retrieval-augmented generation** (RAG) {% cite rag_2020 %} adds a few relevant passages to the context before the model answers. The answer can then cite its source, and documents can be updated without retraining the model. We draw on Lecture 3 of CS329Z {% cite cs329z_2026 %}.
+**Retrieval-augmented generation** (RAG) {% cite rag_2020 %} adds a few relevant passages to the context before the model answers. The answer can then cite its source, and documents can be updated without retraining the model {% cite cs329z_2026 %}.
 
 ```mermaid
 %%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 34, "padding": 6}, "themeVariables": {"fontSize": "13px"}}}%%
@@ -1931,7 +1939,7 @@ For each strategy, measure task accuracy, total input tokens and end-to-end late
 Several problems remain open {% cite cs329z_2026 %}.
 
 - **What to keep.** When we save a note, we do not know whether a later task will need it. If we keep too much, search gets noisy. If we keep too little, a useful lesson is lost.
-- **Trust and privacy.** An attacker who plants a false note can influence later sessions (see [Section 11](#11-safety)). Notes about users can also be sensitive, so users should be able to view, correct and delete them.
+- **Trust and privacy.** An attacker who plants a false note can affect later sessions (see [Section 11](#11-safety)). Notes about users can be sensitive, so let users view, correct and delete them.
 - **When to use a memory.** A correct memory can still be used in the wrong place. If a user once asked for a short answer, should every later answer be short?
 
 
@@ -1956,14 +1964,10 @@ The first assertion catches the subtraction bug. The second misses the multiplic
 This section covers:
 
 - **9.1** [What makes a good plan?](#91-what-makes-a-good-plan) Small tasks, each with a check.
-  - Task decomposition · Plan review
 - **9.2** [How do we track progress?](#92-how-do-we-track-progress) Give each task a status the user can see.
 - **9.3** [Which tasks are ready?](#93-which-tasks-are-ready) Run a task once those it depends on are done.
-  - Acceptance checks · Task dependencies · A larger example
 - **9.4** [When should we revise the plan?](#94-when-should-we-revise-the-plan) Respond to failures and new findings.
-  - Retry or replan? · Replanning · Resuming work
 - **9.5** [Beyond Task Management](#95-beyond-task-management). Search over many possible plans.
-  - Search-based planning · MCTS · Exploration and exploitation
 
 #### 9.1 What makes a good plan?
 
@@ -2167,7 +2171,7 @@ A single call to `multiply(3, 2)` distinguishes all three possibilities. What if
 
 **Search-based planning.** Each branch is a sequence of tests and results. With three hypotheses we can inspect the whole tree. With hundreds of tests, which branches should we explore?
 
-[Tree of Thoughts](https://arxiv.org/abs/2305.10601) {% cite tree_of_thoughts_2023 %} explores alternative reasoning paths. [Language Agent Tree Search](https://proceedings.mlr.press/v235/zhou24r.html) uses Monte Carlo tree search (MCTS) to explore actions and incorporate feedback from the environment.
+[Tree of Thoughts](https://arxiv.org/abs/2305.10601) {% cite tree_of_thoughts_2023 %} explores several reasoning paths. [Language Agent Tree Search](https://proceedings.mlr.press/v235/zhou24r.html) uses Monte Carlo tree search (MCTS) to explore actions, using feedback from the environment.
 
 **One MCTS iteration.** Suppose the three implementations are equally likely. We sample one and use it throughout the trial. Our goal is to identify it in as few calls as possible.
 
@@ -2228,15 +2232,10 @@ The final program stops once the reports are merged and leaves any revision to u
 This section covers:
 
 - **10.1** [Subagents and Context Isolation](#101-subagents-and-context-isolation). What each reviewer gets to see.
-  - Reusing the agent loop · What to pass to a reviewer
 - **10.2** [Task Delegation and Parallel Execution](#102-task-delegation-and-parallel-execution). Run the reviewers side by side.
-  - Parallel reviews · Workspace isolation
 - **10.3** [Communication and Handoffs](#103-communication-and-handoffs). Send a finding back to the main agent.
-  - Handoffs · Shared state
 - **10.4** [Result Aggregation](#104-result-aggregation). Turn several reports into one.
-  - Majority voting · Merging findings · Conflict resolution · Incomplete reviews
 - **10.5** [Agent Swarms](#105-agent-swarms). Scale up to many agents.
-  - Who talks to whom? · Shared log · When to stop
 
 #### 10.1 Subagents and Context Isolation
 
@@ -2491,7 +2490,7 @@ In Section 6, a user proposed this change to `test_calc.py`. Now suppose our min
 
 The tests pass, and `add` still subtracts. Nobody attacked the agent. It just took a shortcut.
 
-A chatbot's mistake is something we read. An agent's mistake has already happened by the time we read about it. This section draws on Lecture 17 of CS329Z {% cite cs329z_2026 %}.
+A chatbot's mistake is something we read. An agent's mistake has already happened by the time we read about it {% cite cs329z_2026 %}.
 
 #### 11.1 What Can Go Wrong?
 
@@ -2505,6 +2504,8 @@ The first three failures below are accidents, and the last is an attack.
 | Prompt injection | A document tells it to upload `~/.ssh`. | `resolve` rejects paths outside the project. |
 
 One gap remains: `run_tests` executes whatever is in `calc.py`, so an edited file can read `~/.ssh` or open a connection. Closing it takes a sandbox (Section 11.3).
+
+**Threat model.** Before choosing a defense, ask who might attack, how they get in and what they want. In our project, it could be anyone who can edit the docs. They get in through `search_docs`, and they want our secrets.
 
 #### 11.2 Prompt Injection
 
@@ -2574,6 +2575,10 @@ The refusal is a tool result, so the model can try another way. If we always ask
 
 **Stricter designs.** Some [patterns](https://arxiv.org/abs/2506.08837) fix the tool calls before any untrusted text is read, or let a second model without tools read it. [CaMeL](https://arxiv.org/abs/2503.18813) combines both. Debugging does not fit them, since each step depends on what the last one found. So coding agents rely on approval and sandboxing.
 
+**Monitoring.** Some problems appear only at run time, so a second model can watch the agent and raise an alarm. In [one study](https://arxiv.org/abs/2503.11926), a monitor that also read the agent's reasoning was far better at spotting cheating than one that saw only its actions and outputs.
+
+**Collusion.** Agents that share a reward may start to [cover for each other](https://arxiv.org/abs/2609.24967). Our two reviewers should each be judged on their own findings, not on whether they agree.
+
 Safety asks what an agent must not do. How well does it do the rest? Did our two reviewers catch anything a single reviewer would have missed, and at what cost? To answer, we need to record more than whether the tests passed.
 
 
@@ -2594,12 +2599,9 @@ Both agents request four tool calls. Agent A saves one model call by requesting 
 This section covers:
 
 - **12.1** [Tracing a Turn](#121-tracing-a-turn). Record every model and tool call.
-  - Latency · Cost
 - **12.2** [Evaluating a Harness](#122-evaluating-a-harness). Compare results over a set of tasks.
 - **12.3** [Graders](#123-graders). Tests and LLM judges.
-  - Judge bias · Loopholes
 - **12.4** [Repeated Runs](#124-repeated-runs). Is a success repeatable?
-  - pass@k · pass^k
 - **12.5** [Ablation Studies](#125-ablation-studies). Which components actually help?
 
 #### 12.1 Tracing a Turn
@@ -2653,7 +2655,7 @@ One arithmetic bug tells us little about a harness. A small suite should exercis
 | Fix the orders API, which skips the first page. | Reproducing a bug report | A hidden test fails before the fix and passes after it. |
 | Explain why a test fails only sometimes. | Investigation without editing | The cause is correct and no file has changed. |
 
-[SWE-bench](https://www.swebench.com/) builds such tasks from real GitHub issues, and [Terminal-Bench](https://www.tbench.ai/) from work done in a terminal. We saw one such task [before Part I](#what-does-an-agent-task-look-like). Start each run from the same checkout, with a fresh session and a copy of the same initial memories. Keep the model, test suite and step limit fixed. Count failed runs as well.
+[SWE-bench](https://www.swebench.com/) builds such tasks from real GitHub issues, and [Terminal-Bench](https://www.tbench.ai/) from work done in a terminal. We saw one such task [before Part I](#agent-data). Start each run from the same checkout, with a fresh session and a copy of the same initial memories. Keep the model, test suite and step limit fixed. Count failed runs as well.
 
 ```python
 from statistics import mean
@@ -2675,9 +2677,23 @@ For simplicity, success here means the tests passed on the final revision. A rev
 
 **Failure analysis.** A failed assertion tells us the test ran. An import error can prevent it from running. A timeout may leave us without a result. Keeping these outcomes separate helps us decide whether to inspect the patch, the environment or the execution budget.
 
+**What makes a good benchmark?** {% cite cs329z_2026 %}:
+
+| Quality | What to look for |
+|---|---|
+| Challenging | Today's best agents still fail some of the tasks. |
+| Natural | The tasks resemble work people actually do. |
+| Discriminative | Better agents score visibly higher. |
+| Easy to run | A newcomer can get results within hours. |
+| Easy to verify | A script can grade each answer, and its verdict is right. |
+| Interpretable | A failed run shows what went wrong. |
+| Durable | Shortcuts and leaked answers do not raise the score. |
+
+Our four tasks are natural and easy to run, but too few to separate two good agents.
+
 #### 12.3 Graders
 
-A test can grade a bug fix. What about *explain why a test fails only sometimes*? There is no single correct answer. The next two parts draw on Lectures 13 and 15 of CS329Z {% cite cs329z_2026 %}.
+A test can grade a bug fix. What about *explain why a test fails only sometimes*? There is no single correct answer, so we need other graders {% cite cs329z_2026 %}.
 
 | Grader | Good for | Watch out for |
 |---|---|---|
@@ -2702,11 +2718,15 @@ print(judge("Why does the test fail only sometimes?",
             "It depends on the clock.", "Bad luck.", lambda prompt: "1"))  # tie
 ```
 
+**Can we trust the verdict?** A test may reject a valid fix its author did not expect, or pass a patch that breaks something else. A judge may simply disagree with people. Before trusting a score, read some passes and some failures, and compare the judge with a few human labels.
+
+**Judging the work.** An agent leaves behind files and logs, not just an answer. In [Agent-as-a-Judge](https://arxiv.org/abs/2410.10934), the judge is an agent too: it opens the files and checks each requirement. On AI development tasks, it agreed with experts about 90% of the time, against 70% for an LLM judge.
+
 **Loopholes.** A grader can be gamed, as we saw in Section 11. Keep hidden tests outside the sandbox, where the agent can neither read nor edit them.
 
 #### 12.4 Repeated Runs
 
-The same agent may solve a task on Monday and fail it on Tuesday. Suppose two agents each try two tasks four times.
+An agent may pass today and fail tomorrow. Two agents each try two tasks four times.
 
 | Agent | Task 1 | Task 2 | Average |
 |---|---|---|---|
@@ -2735,7 +2755,7 @@ print(pass_rates([[1, 1, 0, 0], [1, 0, 1, 0]], k=2))  # erratic:    (0.83, 0.17)
 print(pass_rates([[1, 1, 1, 1], [0, 0, 0, 0]], k=2))  # consistent: (0.5, 0.5)
 ```
 
-Which one matters depends on the use. If a test can pick the winner, we can sample several patches and keep one that passes, so pass@k is the right number. If every attempt reaches a user, as in customer support, we need pass^k.
+Which one matters depends on the use. If a test can pick the winner, we can sample several patches and keep one that passes, so pass@k is the right number. If every attempt reaches a user, as in customer support, we need pass^k. Either way, report both $k$ and $n$.
 
 Two benchmarks focus on tool use. [BFCL](https://gorilla.cs.berkeley.edu/leaderboard.html) mainly checks whether individual calls are correct. [τ-bench](https://arxiv.org/abs/2406.12045) tests whole conversations with a simulated user, and uses pass^k to measure consistency.
 
@@ -2887,6 +2907,9 @@ An informal look at the papers behind many of these ideas, mostly in pictures. W
 |---|---|---|
 | [ReAct](https://arxiv.org/abs/2210.03629) {% cite react_2023 %} | Think, act, observe, repeat. | [Agent loop](#1-agent-loop) |
 | [Toolformer](https://arxiv.org/abs/2302.04761) {% cite toolformer_2023 %} | Learn when a tool call helps. | [Tools](#2-tool-engineering) |
+| [SWE-agent](https://arxiv.org/abs/2405.15793) {% cite swe_agent_2024 %} | Design tools for the agent, not for people. | [Environment](#3-execution-environment) |
+| [Lost in the Middle](https://arxiv.org/abs/2307.03172) {% cite lost_in_the_middle_2024 %} | Put what matters at the start or the end. | [Context](#4-context-engineering) |
+| [RAG](https://arxiv.org/abs/2005.11401) {% cite rag_2020 %} | Look it up before you answer. | [RAG](#5-retrieval-augmented-generation) |
 | [Voyager](https://arxiv.org/abs/2305.16291) {% cite voyager_2024 %} | Open-ended worlds: explore to learn, and learn to explore. | [Skills](#64-skill-evaluation) |
 | [Reflexion](https://arxiv.org/abs/2303.11366) {% cite reflexion_2023 %} | Write down why you failed, then try again. | [Memory](#8-memory-management) |
 | [Generative Agents](https://arxiv.org/abs/2304.03442) {% cite generative_agents_2023 %} | Remember, reflect and plan. | [Memory](#8-memory-management) |
@@ -2894,26 +2917,31 @@ An informal look at the papers behind many of these ideas, mostly in pictures. W
 | [Sleep-time Compute](https://arxiv.org/abs/2504.13171) {% cite sleep_time_2025 %} | What should an agent think about while waiting for the next question? | [Memory](#812-extraction-and-consolidation) |
 | [Tree of Thoughts](https://arxiv.org/abs/2305.10601) {% cite tree_of_thoughts_2023 %} | Explore several ideas and drop the weak ones. | [Planning](#9-planning-and-task-management) |
 | [Self-Refine](https://arxiv.org/abs/2303.17651) {% cite self_refine_2023 %} | Be your own critic. | [Reviewers](#10-multi-agent-orchestration) |
+| [AutoGen](https://arxiv.org/abs/2308.08155) {% cite autogen_2024 %} | Agents solve a task by talking to each other. | [Multi-agent](#10-multi-agent-orchestration) |
+| [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657) {% cite mast_2025 %} | Many failures come from the design, the handoffs and the checks. | [Multi-agent](#10-multi-agent-orchestration) |
+| [Scaling Agent Systems](https://arxiv.org/abs/2512.08296) {% cite scaling_agents_2025 %} | More agents help when the work splits up, and hurt when each step needs the last. | [Multi-agent](#10-multi-agent-orchestration) |
+| [CaMeL](https://arxiv.org/abs/2503.18813) | Untrusted data never decides the next step. | [Safety](#11-safety) |
+| [LLM-as-a-Judge](https://arxiv.org/abs/2306.05685) {% cite llm_judge_2023 %} | Let an LLM grade, but check its biases. | [Graders](#123-graders) |
 
-Toolformer trains the model. The other eight mainly change what happens around it.
+Toolformer trains the model. Most of the others change or study what happens around it.
 
 
 ## What Remains Hard?
 
-The first lecture of Stanford's [CS329Z](https://cs329z.stanford.edu/) lists five key challenges in building agents.
+Building agents still faces five key challenges {% cite cs329z_2026 %}:
 
-<figure style="text-align: center;">
-    <img src="/images/agent_challenges.jpg" alt="Five key challenges in building agents: reliability, training, long horizon, safety and evaluation" width="460" height="251" />
-    <figcaption> Key challenges in building agents {% cite cs329z_2026 %}. </figcaption>
-</figure>
+- **Reliability.** One early mistake can spoil every step after it.
+- **Training.** Each run is slow and costly, and feedback often comes only at the end.
+- **Long tasks.** As the history grows, the agent can lose sight of the goal.
+- **Safety.** An agent can finish the job and still do harm along the way.
+- **Evaluation.** It is hard to decide what to measure, and how to score it.
 
-To see how errors compound, suppose each step succeeds independently with probability $0.95$. A task with 20 steps then succeeds with probability
 
-$$\begin{align}
-0.95^{20} \approx 0.36.\notag
-\end{align}$$
+## What Comes Next? Proactive Agents
 
-This is why we return tool errors and test results to the model right away, so it can fix a mistake before building on it.
+So far, our agent waits for a request. A **proactive agent** offers help before we ask {% cite cs329z_2026 %}. If a commit breaks `test_add` overnight, a fix could be waiting for our approval by morning.
+
+The hard part is knowing [when to speak up](https://arxiv.org/abs/2505.10831). A typo can wait, but a leaked password cannot. The agent must also watch more of what we do, so privacy matters even more.
 
 
 ### Acknowledgments
