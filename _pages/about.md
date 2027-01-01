@@ -1,7 +1,7 @@
 ---
 permalink: /
 title: "A Sampler's Odyssey"
-subtitle: "On the discipline of exploration, the wisdom of selection, the harmony of coupling, the dynamics of swarms, and the limits of intelligence."
+subtitle: "On the discipline of exploration, the wisdom of selection, the geometry of coupling, the harmony of interactions, and the limits of intelligence."
 excerpt: "what is this?"
 author_profile: true
 layout: home
@@ -63,7 +63,7 @@ layout: home
 
 <!---   The blogger is interested in inference-time reasoning and agents for LLMs. He also shares research ideas he finds insightful and occasional updates on his own work.--> 
 
-<p class="intro">I design principled samplers that harness sample diversity and complementary strengths to unlock stronger and faster reasoning, more capable agents, and safer AI systems.</p>
+<!-- <p class="intro">I design principled samplers that harness sample diversity and complementary strengths to unlock stronger and faster reasoning, more capable agents, and safer AI systems.</p> -->
 
 <div class="section highlight">
   <p class="section-label">Research Highlight</p>
