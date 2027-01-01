@@ -2962,10 +2962,10 @@ The hard part is knowing [when to speak up](https://arxiv.org/abs/2505.10831). A
 
 I used GPT and Claude extensively to organize these notes and refine the examples and the code.
 
+<!-- 
+<br><br><br> -->
 
-<br><br><br>
-
-### Citation
+<!-- ### Citation
 
 {% raw %}
 ```bibtex
@@ -2977,4 +2977,4 @@ I used GPT and Claude extensively to organize these notes and refine the example
   howpublished = {\url{https://www.weideng.org/posts/agent-harness/}}
 }
 ```
-{% endraw %}
+{% endraw %} -->
